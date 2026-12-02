@@ -24,9 +24,9 @@ role_v2:
     internal-label: User
   - id: ff6a42d2-313e-452e-93a6-792e4fad9ff8
     internal-label: Developer
-source-git-commit: 1b62d0d980c9916d03ed6a14d7e42a4923967243
+source-git-commit: c86e7e4775aa1172534730228f065db573e40e10
 workflow-type: tm+mt
-source-wordcount: '10979'
+source-wordcount: '11577'
 ht-degree: 1%
 ---
 # 安裝和設定檔案服務 {#installing-and-configuring-document-services}
@@ -225,6 +225,8 @@ AEM Forms附加元件套件是部署至AEM的應用程式。 一般而言，您�
 
 ### 安裝Adobe Acrobat Pro DC
 
+本節中的程式說明&#x200B;**Adobe Acrobat Pro DC**&#x200B;的功能限制授權(FRL)。 如需有關FRL的詳細資訊，請參閱[FRL離線部署指南](https://helpx.adobe.com/tw/business/enterprise/deploy-apps-updates/manage-feature-restricted-licenses/frl-offline-deployment-guide.html)。
+
 #### 先決條件
 
 安裝Acrobat之前，請先檢閱這些基本需求。 您應該有：
@@ -285,6 +287,10 @@ Backup solution for existing Acrobat settings
 
 若要執行這些步驟，必須有&#x200B;*系統管理員*&#x200B;的Adobe Admin Console存取權。
 
+>[!NOTE]
+>
+>FRL套件通常在年度（1年）訂閱續約週期執行。 當授權到期需要續約時，請建立新的FRL套件，從AEM Forms伺服器移除過期的授權，然後部署和啟用新套件。 如需詳細步驟，請參閱[AEM Forms伺服器](#troubleshooting)上的Adobe Acrobat授權已過期或已停用。
+
 ###### 步驟1：登入Adobe Admin Console
 
 1. 開啟網頁瀏覽器，並導覽至[Adobe Admin Console](https://adminconsole.adobe.com/)
@@ -294,7 +300,7 @@ Backup solution for existing Acrobat settings
 ###### 步驟2：建立FRL套件
 
 1. 在Admin Console中，導覽至「套件」索引標籤。 這是Adobe Admin Console套件，而非AEM套件。
-1. 選取&#x200B;**功能限制授權**&#x200B;卡片，然後按一下&#x200B;**開始使用**&#x200B;按鈕。 請確定您選取正確的授權型別。
+1. Select **功能限制授權**&#x200B;卡，然後按一下&#x200B;**開始使用**&#x200B;按鈕。 請確定您選取正確的授權型別。
 1. 在&#x200B;**建立封裝**&#x200B;畫面上，設定封裝設定：
 
    | 設定 | 建議值 | 備註 |
@@ -340,7 +346,7 @@ Backup solution for existing Acrobat settings
 1. 開啟Windows控制檯。
 2. 瀏覽至&#x200B;**設定**&#x200B;並開啟&#x200B;**應用程式**。
 3. 在已安裝程式清單中找到&#x200B;**Adobe Acrobat**
-4. 選取&#x200B;**解除安裝**，然後依照提示移除應用程式。 如果出現提示，請重新啟動伺服器
+4. Select **解除安裝**，然後依照提示移除應用程式。 如果出現提示，請重新啟動伺服器
 5. 請確定已解除安裝程式的所有Classic版本。 如需完全移除，請使用[Adobe Acrobat清潔工具](https://helpx.adobe.com/acrobat/kb/remove-reader-dc-acrobat-dc.html)。
 
 ###### 步驟6：下載並安裝Adobe Acrobat Pro
@@ -435,6 +441,10 @@ Backup solution for existing Acrobat settings
 
 若要執行這些步驟，必須有&#x200B;*系統管理員*&#x200B;的Adobe Admin Console存取權。
 
+>[!NOTE]
+>
+>FRL套件通常在年度（1年）訂閱續約週期執行。 當授權到期需要續約時，請建立新的FRL套件，從AEM Forms伺服器移除過期的授權，然後部署和啟用新套件。 如需詳細步驟，請參閱[AEM Forms伺服器](#troubleshooting)上的Adobe Acrobat授權已過期或已停用。
+
 ###### 步驟1：登入Adobe Admin Console
 
 1. 開啟網頁瀏覽器，並導覽至[Adobe Admin Console](https://adminconsole.adobe.com/)
@@ -444,7 +454,7 @@ Backup solution for existing Acrobat settings
 ###### 步驟2：建立FRL套件
 
 1. 在Admin Console中，導覽至「套件」索引標籤。 這是Adobe Admin Console套件，而非AEM套件。
-1. 選取&#x200B;**功能限制授權**&#x200B;卡片，然後按一下&#x200B;**開始使用**&#x200B;按鈕。 請確定您選取正確的授權型別。
+1. Select **功能限制授權**&#x200B;卡，然後按一下&#x200B;**開始使用**&#x200B;按鈕。 請確定您選取正確的授權型別。
 1. 在&#x200B;**建立封裝**&#x200B;畫面上，設定封裝設定：
 
    | 設定 | 建議值 | 備註 |
@@ -490,7 +500,7 @@ Backup solution for existing Acrobat settings
 1. 開啟Windows控制檯。
 2. 瀏覽至&#x200B;**設定**&#x200B;並開啟&#x200B;**應用程式**。
 3. 在已安裝程式清單中找到&#x200B;**Adobe Acrobat**
-4. 選取&#x200B;**解除安裝**，然後依照提示移除應用程式。 如果出現提示，請重新啟動伺服器
+4. Select **解除安裝**，然後依照提示移除應用程式。 如果出現提示，請重新啟動伺服器
 5. 請確定已解除安裝程式的所有Classic版本。 如需完全移除，請使用[Adobe Acrobat清潔工具](https://helpx.adobe.com/acrobat/kb/remove-reader-dc-acrobat-dc.html)。
 
 ###### 步驟6：下載並安裝Adobe Acrobat Pro
@@ -591,6 +601,10 @@ Backup solution for existing Acrobat settings
 
 若要執行這些步驟，必須有&#x200B;*系統管理員*&#x200B;的Adobe Admin Console存取權。
 
+>[!NOTE]
+>
+>FRL套件通常在年度（1年）訂閱續約週期執行。 當授權到期需要續約時，請建立新的FRL套件，從AEM Forms伺服器移除過期的授權，然後部署和啟用新套件。 如需詳細步驟，請參閱[AEM Forms伺服器](#troubleshooting)上的Adobe Acrobat授權已過期或已停用。
+
 ###### 步驟1：登入Adobe Admin Console
 
 1. 開啟網頁瀏覽器，並導覽至[Adobe Admin Console](https://adminconsole.adobe.com/)
@@ -600,7 +614,7 @@ Backup solution for existing Acrobat settings
 ###### 步驟2：建立FRL套件
 
 1. 在Admin Console中，導覽至「套件」索引標籤。 這是Adobe Admin Console套件，而非AEM套件。
-1. 選取&#x200B;**功能限制授權**&#x200B;卡片，然後按一下&#x200B;**開始使用**&#x200B;按鈕。 請確定您選取正確的授權型別。
+1. Select **功能限制授權**&#x200B;卡，然後按一下&#x200B;**開始使用**&#x200B;按鈕。 請確定您選取正確的授權型別。
 1. 在&#x200B;**建立封裝**&#x200B;畫面上，設定封裝設定：
 
    | 設定 | 建議值 | 備註 |
@@ -646,7 +660,7 @@ Backup solution for existing Acrobat settings
 1. 開啟Windows控制檯。
 2. 瀏覽至&#x200B;**設定**&#x200B;並開啟&#x200B;**應用程式**。
 3. 在已安裝程式清單中找到&#x200B;**Adobe Acrobat**
-4. 選取&#x200B;**解除安裝**，然後依照提示移除應用程式。 如果出現提示，請重新啟動伺服器
+4. Select **解除安裝**，然後依照提示移除應用程式。 如果出現提示，請重新啟動伺服器
 5. 請確定已解除安裝程式的所有Classic版本。 如需完全移除，請使用[Adobe Acrobat清潔工具](https://helpx.adobe.com/acrobat/kb/remove-reader-dc-acrobat-dc.html)。
 
 ###### 步驟6：下載並安裝Adobe Acrobat Pro
@@ -748,6 +762,10 @@ Backup solution for existing Acrobat settings
 
 若要執行這些步驟，必須有&#x200B;*系統管理員*&#x200B;的Adobe Admin Console存取權。
 
+>[!NOTE]
+>
+>FRL套件通常在年度（1年）訂閱續約週期執行。 當授權到期需要續約時，請建立新的FRL套件，從AEM Forms伺服器移除過期的授權，然後部署和啟用新套件。 如需詳細步驟，請參閱[AEM Forms伺服器](#troubleshooting)上的Adobe Acrobat授權已過期或已停用。
+
 ###### 步驟1：登入Adobe Admin Console
 
 1. 開啟網頁瀏覽器，並導覽至[Adobe Admin Console](https://adminconsole.adobe.com/)
@@ -757,7 +775,7 @@ Backup solution for existing Acrobat settings
 ###### 步驟2：建立FRL套件
 
 1. 在Admin Console中，導覽至「套件」索引標籤。 這是Adobe Admin Console套件，而非AEM套件。
-1. 選取&#x200B;**功能限制授權**&#x200B;卡片，然後按一下&#x200B;**開始使用**&#x200B;按鈕。 請確定您選取正確的授權型別。
+1. Select **功能限制授權**&#x200B;卡，然後按一下&#x200B;**開始使用**&#x200B;按鈕。 請確定您選取正確的授權型別。
 1. 在&#x200B;**建立封裝**&#x200B;畫面上，設定封裝設定：
 
    | 設定 | 建議值 | 備註 |
@@ -803,7 +821,7 @@ Backup solution for existing Acrobat settings
 1. 開啟Windows控制檯。
 2. 瀏覽至&#x200B;**設定**&#x200B;並開啟&#x200B;**應用程式**。
 3. 在已安裝程式清單中找到&#x200B;**Adobe Acrobat**
-4. 選取&#x200B;**解除安裝**，然後依照提示移除應用程式。 如果出現提示，請重新啟動伺服器
+4. Select **解除安裝**，然後依照提示移除應用程式。 如果出現提示，請重新啟動伺服器
 5. 請確定已解除安裝程式的所有Classic版本。 如需完全移除，請使用[Adobe Acrobat清潔工具](https://helpx.adobe.com/acrobat/kb/remove-reader-dc-acrobat-dc.html)。
 
 ###### 步驟6：下載並安裝Adobe Acrobat Pro
@@ -1070,13 +1088,13 @@ PDF Generator服務提供將HTML檔案轉換為PDF檔案的WebKit、WebCapture�
 AEM Forms附加元件套件是部署至AEM的應用程式。 此套件包含AEM Forms Document Services和其他AEM Forms功能。 執行以下步驟來安裝套件：
 
 1. 開啟 [Software Distribution](https://experience.adobe.com/downloads)。 您需要 Adobe ID 才能登入 Software Distribution。
-1. 選取標題功能表中可用的&#x200B;**[!UICONTROL Adobe Experience Manager]**。
+1. 標題功能表中有Select **[!UICONTROL Adobe Experience Manager]**。
 1. 在&#x200B;**[!UICONTROL 篩選器]**&#x200B;區段中：
-   1. 從&#x200B;**[!UICONTROL 解決方案]**&#x200B;下拉式清單中選取&#x200B;**[!UICONTROL Forms]**。
-   2. 選取封裝的版本和型別。 您也可以使用&#x200B;**[!UICONTROL 搜尋下載]**&#x200B;選項來篩選結果。
-1. 選取適用於您作業系統的封裝名稱，選取&#x200B;**[!UICONTROL 接受EULA條款]**，然後選取&#x200B;**[!UICONTROL 下載]**。
+   1. 從&#x200B;**[!UICONTROL 解決方案]**&#x200B;下拉式清單中的Select **[!UICONTROL Forms]**。
+   2. Select套件的版本和型別。 您也可以使用&#x200B;**[!UICONTROL 搜尋下載]**&#x200B;選項來篩選結果。
+1. Select適用於您作業系統的套件名稱，選取&#x200B;**[!UICONTROL 接受EULA條款]**，然後選取&#x200B;**[!UICONTROL 下載]**。
 1. 開啟[封裝管理員](/help/sites-administering/package-manager.md)，然後按一下&#x200B;**[!UICONTROL 上傳封裝]**&#x200B;以上傳封裝。
-1. 選取封裝並按一下&#x200B;**[!UICONTROL 安裝]**。
+1. Select封裝，然後按一下&#x200B;**[!UICONTROL 安裝]**。
 
    您也可以透過[AEM Forms發行版本](https://experienceleague.adobe.com/docs/experience-manager-release-information/aem-release-updates/forms-updates/aem-forms-releases.html?lang=zh-Hant)文章中列出的直接連結來下載套件。
 
@@ -1239,7 +1257,7 @@ DocAssurance服務可套用使用許可權至PDF檔案。 若要套用使用許�
 1. 以管理員身分登入AEM作者執行個體。 移至&#x200B;**[!UICONTROL 工具]** > **[!UICONTROL 安全性]** > **[!UICONTROL 使用者]**。
 1. 按一下使用者帳戶的&#x200B;**[!UICONTROL 名稱]**&#x200B;欄位。 **[!UICONTROL 編輯使用者設定]**&#x200B;頁面隨即開啟。 在AEM編寫執行個體上，憑證位於KeyStore中。 如果您先前尚未建立KeyStore，請按一下[建立KeyStore] **&#x200B;**，並設定KeyStore的新密碼。 如果伺服器已包含KeyStore，請略過此步驟。  如果您使用Adobe的Reader擴充功能憑證，Keystore檔案密碼一律與私密金鑰密碼相同。
 1. 在&#x200B;**[!UICONTROL 編輯使用者設定]**&#x200B;頁面上，選取&#x200B;**[!UICONTROL KeyStore]**&#x200B;索引標籤。 展開&#x200B;**[!UICONTROL 從金鑰庫檔案新增私密金鑰]**&#x200B;選項並提供別名。 別名可用來執行Reader擴充功能作業。
-1. 若要上傳憑證檔案，請按一下&#x200B;**[!UICONTROL 選取金鑰存放區檔案]**，然後上傳&lt;filename>.pfx檔案。
+1. 若要上傳憑證檔案，請按一下&#x200B;**[!UICONTROL Select Key Store File]**，然後上傳&lt;filename>.pfx檔案。
 
    將與憑證相關聯的&#x200B;**[!UICONTROL 金鑰存放區密碼]**、**[!UICONTROL 私密金鑰密碼]**&#x200B;和&#x200B;**[!UICONTROL 私密金鑰別名]**&#x200B;新增至個別欄位。 按一下「**[!UICONTROL 提交]**」。
 
@@ -1518,6 +1536,54 @@ DocAssurance服務可套用使用許可權至PDF檔案。 若要套用使用許�
 +++ AEM Forms伺服器處於離線或安全的環境，且網際網路無法用來啟用Acrobat。
 
 * 您可在首次啟動Adobe產品後7天內上線完成線上啟用和註冊，或使用具備網際網路功能的裝置和產品序號來完成此程式。 如需詳細指示，請參閱[離線啟動](https://exception.licenses.adobe.com/aoes/aoes/v1/t1?locale=en)。
+
++++
+
++++ AEM Forms伺服器上的Adobe Acrobat授權已過期或停用
+
+當AEM Forms伺服器上Adobe Acrobat的功能限制授權(FRL)到期或停用時，PDF Generator無法使用Acrobat PDFMaker轉換Microsoft® Office檔案。 轉換回到OpenOffice，如果未設定OpenOffice，則會失敗並出現下列錯誤：
+
+*來自主要轉換器的錯誤訊息：
+ALC-PDG-010-012-PDFMaker在列印檔案時報告錯誤。*
+
+*來自遞補轉換器的錯誤訊息：
+ALC-PDG-011-030 — 無法將提交的OpenOffice檔案轉換成PDF。 此系統未安裝OpenOffice，或環境變數OpenOffice_PATH未設定為正確的路徑。*
+
+若要解決此問題，請檢查授權狀態並重新啟用授權：
+
+1. 以管理員身分登入AEM Forms伺服器，並以管理員身分開啟命令提示字元。
+1. 導覽至您解壓縮FRL封裝的目錄。 例如 `C:\AcrobatFRL`。
+1. 執行以下命令來檢查許可證狀態：
+
+   ```cmd
+   adobe-licensing-toolkit.exe -l
+   ```
+
+1. 如果授權已過期，請更換FRL套件。 FRL套件通常在年度（1年）訂閱續約週期執行。
+   1. 在[Adobe Admin Console](https://adminconsole.adobe.com/)中，建立並下載新的FRL套件。 如需詳細資訊，請參閱[安裝Adobe Acrobat Pro DC](#install-adobe-acrobat-pro-dc)中的步驟2到步驟7。
+   1. 執行以下命令以移除過期的授權：
+
+      ```cmd
+      adobe-licensing-toolkit.exe --precondition --uninstall --all
+      ```
+
+      >[!NOTE]
+      >
+      >若要從伺服器清除所有授權資料，請執行`adobe-licensing-toolkit.exe --deactivate --all`。
+
+   1. 將新的FRL套件解壓縮至伺服器上的目錄，並導覽至該目錄。
+
+1. 執行以下命令來啟動授權。 將`ngl-preconditioning-data.json`取代為FRL封裝中JSON檔案區分大小寫的確切名稱。
+
+   ```cmd
+   adobe-licensing-toolkit.exe -p -i -f ngl-preconditioning-data.json
+   ```
+
+1. 開啟Adobe Acrobat並安裝任何可用的更新。
+1. 重新啟動AEM Forms伺服器，以停止任何執行中的Acrobat PDFMaker程式。
+1. 將® Office檔案轉換成PDF，以確認PDF Generator使用Acrobat進行轉換。
+
+如需有關FRL套件與Adobe Licensing Toolkit的詳細資訊，請參閱[FRL離線部署指南](https://helpx.adobe.com/tw/business/enterprise/deploy-apps-updates/manage-feature-restricted-licenses/frl-offline-deployment-guide.html)。
 
 +++
 
