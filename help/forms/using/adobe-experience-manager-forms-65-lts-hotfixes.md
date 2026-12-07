@@ -21,9 +21,9 @@ role_v2:
     internal-label: Admin
   - id: ff6a42d2-313e-452e-93a6-792e4fad9ff8
     internal-label: Developer
-source-git-commit: 436319b5001c99eb6f12b8f575c0045877bd7eb3
+source-git-commit: 3c24f3a201b510aadb216accab6307a3fcefeb2b
 workflow-type: tm+mt
-source-wordcount: '1137'
+source-wordcount: '1531'
 ht-degree: 2%
 ---
 # Adobe Experience Manager Forms 6.5 LTS Hotfix{#aem-form-hotfix}
@@ -31,9 +31,11 @@ ht-degree: 2%
 本文列出為解決已知問題、改善系統穩定性及增強AEM Forms 6.5 LTS整體效能而實作的重大修正。
 
 
-本文適用於AEM Forms 6.5 LTS。 若為AEM 6.5 （非LTS）部署，請參閱[Adobe Experience Manager Forms Hotfix](https://experienceleague.adobe.com/zh-hant/docs/experience-manager-65/content/release-notes/aem-forms-hotfix)。
+本文適用於AEM Forms 6.5 LTS。 若為AEM 6.5 （非LTS）部署，請參閱[Adobe Experience Manager Forms Hotfix](https://experienceleague.adobe.com/en/docs/experience-manager-65/content/release-notes/aem-forms-hotfix)。
 
 >[!NOTE]
+>
+> 下列Cumulative-Hotfix指引適用於AEM Forms 6.5 LTS Service Pack 2 JEE Hotfix。
 >
 > 這些Hotfix的設計是累積性的，包含所有先前的修正。 將最新Hotfix套用至某個版本時，不僅可解決最近的問題，還可整合所有先前的錯誤修正和增強功能。
 
@@ -45,6 +47,30 @@ ht-degree: 2%
     <td><strong>日期</strong></td>
     <td><strong>Hotfix下載連結（AEM Software Distribution連結）</strong></td>
     <td><strong>已修正的問題</strong></td>
+  </tr>
+  <tr>
+    <td>
+      <strong>2026年11月26日</strong><br>
+      <em>套用至：</em> AEM Forms 6.5 LTS Service Pack 3 JEE部署<br>
+    </td>
+    <td>
+      <ul>
+        <li><a href="https://experience.adobe.com/#/downloads/content/software-distribution/en/aem.html?package=/content/software-distribution/en/details.html/content/dam/aem/public/adobe/packages/cq650/hotfix/aem-6-5-lts-sp3-hotfix-forms-jee/WebSphere/Linux/ADOBE-AEM-FORMS-JEE-HOTFIX-6.5.LTS.3-LINUX-WEBSPHERE.TAR.GZ">Linux上WebSphere JEE伺服器專用AEM Forms 6.5 LTS SP3的Hotfix</a></li>
+        <li><a href="https://experience.adobe.com/#/downloads/content/software-distribution/en/aem.html?package=/content/software-distribution/en/details.html/content/dam/aem/public/adobe/packages/cq650/hotfix/aem-6-5-lts-sp3-hotfix-forms-jee/WebSphere/Win/ADOBE-AEM-FORMS-JEE-HOTFIX-6.5.LTS.3-WIN-WEBSPHERE.ZIP">Windows上WebSphere JEE伺服器專用AEM Forms 6.5 LTS SP3的Hotfix</a></li>
+        <li><a href="https://experience.adobe.com/#/downloads/content/software-distribution/en/aem.html?package=/content/software-distribution/en/details.html/content/dam/aem/public/adobe/packages/cq650/hotfix/aem-6-5-lts-sp3-hotfix-forms-jee/JBoss/Linux/ADOBE-AEM-FORMS-JEE-HOTFIX-6.5.LTS.3-LINUX-JBOSS.TAR.GZ">Linux上適用於JBoss JEE伺服器的AEM Forms 6.5 LTS SP3 Hotfix</a></li>
+        <li><a href="https://experience.adobe.com/#/downloads/content/software-distribution/en/aem.html?package=/content/software-distribution/en/details.html/content/dam/aem/public/adobe/packages/cq650/hotfix/aem-6-5-lts-sp3-hotfix-forms-jee/JBoss/Win/ADOBE-AEM-FORMS-JEE-HOTFIX-6.5.LTS.3-WIN-JBOSS.ZIP">適用於JBoss JEE伺服器的Windows上AEM Forms 6.5 LTS SP3的Hotfix</a></li>
+      </ul>
+      <p>工程確認後，將新增SP3 JEE Hotfix的必要條件和安裝指示。</p>
+    </td>
+    <td>
+      <ul>
+        <li><strong>FORMS-30060：</strong>此Hotfix解決將PostScript (.ps)、.eps和.prn檔案轉換成PDF時，因原生轉換程式當機所導致PDF Generator失敗的問題。</li>
+        <li><strong>FORMS-25674：</strong>此Hotfix解決在Agent UI中開啟互動式通訊時，顯示空白頁面而非信件內容的問題。</li>
+        <li><strong>FORMS-25563：</strong>此Hotfix可解決載入時互動式通訊草稿字母持續卡住，或儲存或開啟列印預覽後顯示遺失空格及不想要的「x」字元的問題。</li>
+      </ul>
+      <p>此Hotfix可修正多個安全漏洞。 如需修正的詳細資訊，請參閱Adobe安全性公告。</p>
+      <p>適用的Adobe安全性佈告的連結將在可用時新增。</p>
+    </td>
   </tr>
   <tr>
     <td>
@@ -73,7 +99,7 @@ ht-degree: 2%
     <ol>
     <li>在<code>http://&lt;host&gt;:&lt;port&gt;/lc/system/console/bundles</code>開啟OSGi主控台。</li>
     <li>按一下<strong>安裝/更新</strong>。</li>
-    <li>選取<strong>開始套件</strong>和<strong>重新整理套件</strong>核取方塊。</li>
+    <li>Select <strong>開始套件</strong>和<strong>重新整理套件</strong>核取方塊。</li>
     <li>按一下<strong>選擇檔案</strong>，然後上傳下載的套件。</li>
     <li>等候記錄檔結清，且組合顯示為<strong>作用中</strong>。</li>
     </ol>
@@ -122,6 +148,8 @@ ht-degree: 2%
 </table>
 
 ## 下載並安裝OSGi Hotfix {#download-install-hotfix}
+
+此程式適用於OSGi Hotfix。 這不是上述SP3 JEE Hotfix的安裝程式。
 
 執行以下步驟來下載及安裝Hotfix：
 
