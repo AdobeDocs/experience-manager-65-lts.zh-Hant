@@ -21,9 +21,9 @@ role_v2:
     internal-label: Admin
   - id: ff6a42d2-313e-452e-93a6-792e4fad9ff8
     internal-label: Developer
-source-git-commit: 4567a05a92313308b8277329e8dd89e99bc96ff0
+source-git-commit: 6a7f5a315c4fd9951376b7b777b22a7e18d892f5
 workflow-type: tm+mt
-source-wordcount: '1520'
+source-wordcount: '1503'
 ht-degree: 2%
 ---
 # Adobe Experience Manager Forms 6.5 LTS Hotfix{#aem-form-hotfix}
@@ -34,8 +34,6 @@ ht-degree: 2%
 本文適用於AEM Forms 6.5 LTS。 若為AEM 6.5 （非LTS）部署，請參閱[Adobe Experience Manager Forms Hotfix](https://experienceleague.adobe.com/zh-hant/docs/experience-manager-65/content/release-notes/aem-forms-hotfix)。
 
 >[!NOTE]
->
-> 下列Cumulative-Hotfix指引適用於AEM Forms 6.5 LTS Service Pack 2 JEE Hotfix。
 >
 > 這些Hotfix的設計是累積性的，包含所有先前的修正。 將最新Hotfix套用至某個版本時，不僅可解決最近的問題，還可整合所有先前的錯誤修正和增強功能。
 
