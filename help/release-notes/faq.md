@@ -36,7 +36,7 @@ Adobe致力維護其提供之應用程式的安全性和穩定性。 AEM 6.5長�
 
 ## 我是內部部署客戶，如果不升級至AEM 6.5 LTS會發生什麼事？
 
-AEM 6.5 LTS包含重要安全性和穩定性更新，包括對Oracle Java 17和Java 21的支援。 建議貴組織計畫升級至6.5 LTS。 Adobe持續支援AEM 6.5直到2027年2月28日。 如需詳細資訊，請參閱[藍圖](https://experienceleague.adobe.com/en/docs/experience-manager-release-information/aem-release-updates/update-releases-roadmap#aem65)。
+AEM 6.5 LTS包含重要安全性和穩定性更新，包括對Oracle Java 17和Java 21的支援。 建議貴組織計畫升級至6.5 LTS。 Adobe持續支援AEM 6.5直到2027年2月28日。 如需詳細資訊，請參閱[藍圖](https://experienceleague.adobe.com/zh-hant/docs/experience-manager-release-information/aem-release-updates/update-releases-roadmap#aem65)。
 
 ## 如果我升級至AEM 6.5 LTS，現有的自訂和整合是否會受到影響？
 
