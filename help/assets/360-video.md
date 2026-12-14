@@ -54,7 +54,7 @@ Select [Space Station 360](https://s7d1.scene7.com/s7viewers/html5/Video360Viewe
 
 您可以使用Adobe Premiere Pro來檢視和編輯360/VR素材。 例如，您可以新增標誌、文字、效果或切換。
 
-請參閱[編輯360/VR視訊](https://helpx.adobe.com/premiere/desktop/edit-projects/edit-vr-content/vr-editing-in-premiere.html)。
+請參閱[編輯360/VR視訊](https://helpx.adobe.com/tw/premiere/desktop/edit-projects/edit-vr-content/vr-editing-in-premiere.html)。
 
 ## 上傳資產以與360視訊檢視器搭配使用 {#uploading-assets-for-use-with-the-video-viewer}
 
