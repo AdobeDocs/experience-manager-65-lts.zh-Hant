@@ -24,9 +24,9 @@ role_v2:
     internal-label: User
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
-source-git-commit: 2e690827bfa8f3d8227860de4efb802758ae0095
+source-git-commit: cb91d24c8751611a089f6624379a50c555914f61
 workflow-type: tm+mt
-source-wordcount: '2419'
+source-wordcount: '2410'
 ht-degree: 2%
 ---
 # 在Dynamic Media中使用3D資產 {#working-with-three-d-assets-dm}
@@ -62,15 +62,15 @@ Dynamic Media支援下列3D格式。
 
 ## 快速入門：Dynamic Media中的3D資產 {#quick-start-three-d}
 
-下列逐步工作流程說明可協助您在Dynamic Media - Scene7模式下快速上手並執行3D資產。
+下列逐步工作流程說明可協助您開始在Dynamic Media （Scene7模式）中使用3D資產。
 
 >[!IMPORTANT]
 >
->Dynamic Media — 混合模式不支援3D資產。
+>Dynamic Media混合模式不支援3D資產。
 
-在Dynamic Media中使用3D資產之前，請確定Experience Manager管理員已在Dynamic Media - Scene7模式下啟用並設定Dynamic Media雲端服務。
+在Dynamic Media中使用3D資產之前，請確定Experience Manager管理員已在Dynamic Media—Scene7模式下啟用並設定Dynamic Media雲端服務。
 
-請參閱[&#128279;](/help/assets/config-dms7.md#configuring-dynamic-media-cloud-services)設定Dynamic Media - Scene7模式和[疑難排解Dynamic Media - Scene7模式](/help/assets/troubleshoot-dms7.md)中的Dynamic Media雲端服務。
+請參閱設定Dynamic Media — Scene7模式和[疑難排解Dynamic Media — Scene7模式](/help/assets/troubleshoot-dms7.md)中的[設定Dynamic Media雲端服務](/help/assets/config-dms7.md#configuring-dynamic-media-cloud-services)。
 
 1. **上傳3D資產**
 
@@ -104,19 +104,19 @@ Dynamic Media支援下列3D格式。
 
 本節說明如何以兩種不同的方式檢視3D資產並與其互動：從資產詳細資訊頁面內以及從Experience Manager Sites的3D媒體元件內。
 
-互動式3D檢視器包含一系列互動式相機控制項，可供您環繞、縮放和平移3D資產。
+互動式3D檢視器包含互動式相機控制項的集合，可讓您環繞、縮放和平移3D資產。
 
 在「資產詳細資訊」頁面檢視中開啟3D資產所需的時間取決於多個因素。 這些因素包括：
 
 * 伺服器的頻寬。
-* 伺服器的延遲
+* 延遲至伺服器。
 * 影像的複雜性。
 
-此外，使用者端電腦的功能（例如工作站、筆記型電腦或行動觸控裝置）也是您以互動方式操作相機時也必須考量的重要因素。 功能相當強大的系統，搭配良好的繪圖功能，可讓互動式3D觀賞體驗更順暢、更理想。
+此外，使用者端電腦（例如工作站、筆記型電腦或行動觸控裝置）的功能也十分重要，因為當您以互動方式操作相機時，也必須加以考量。 功能相當強大的系統，搭配良好的繪圖功能，可讓互動式3D觀賞體驗更有效率、更有效率。
 
 >[!TIP]
 >
->您可以在檢視器預設集編輯器中開啟維度檢視器預設集，以練習導覽3D資產，而不需要先上傳任何3D檔案。 維度檢視器預設集內建了3D資產，可供您互動。
+>若要練習導覽3D資產而不需要先上傳任何3D檔案，您可以在檢視器預設集編輯器中開啟維度檢視器預設集。 維度檢視器預設集內建了3D資產，可供您互動。
 >
 >請參閱[管理檢視器預設集](/help/assets/managing-viewer-presets.md)。
 
@@ -133,7 +133,7 @@ Dynamic Media支援下列3D格式。
 1. 從Experience Manager，在&#x200B;**[!UICONTROL 導覽]**&#x200B;頁面上，前往&#x200B;**[!UICONTROL Assets]** > **[!UICONTROL 檔案]**。
 1. 在頁面的右上角，從&#x200B;**[!UICONTROL 檢視]**&#x200B;下拉式清單中，選取&#x200B;**[!UICONTROL 卡片檢視]**。
 1. 導覽至您要檢視的3D資產。
-1. 選取3D資產的卡片。
+1. Select 3D資產的卡片。
 1. 在3D資產的詳細資訊檢視頁面上，執行下列任一項作業：
 
    | 檢視 | 說明 | 滑鼠動作 | 觸控熒幕動作 |
@@ -191,15 +191,15 @@ Dynamic Media包含Dynamic Media 3D Media元件，您可以在Adobe Experience M
 
 1. 導覽至&#x200B;**[!UICONTROL 工具]** > **[!UICONTROL 一般]** > **[!UICONTROL 範本]**。
 1. 導覽至您要啟用3D元件的頁面範本，然後選取範本。
-1. 選取「**[!UICONTROL 編輯]**」以開啟範本。
+1. Select **[!UICONTROL 編輯]**&#x200B;以開啟範本。
 1. 在頁面的右上角，在下拉式功能表中選取&#x200B;**[!UICONTROL 結構]**&#x200B;模式（如果尚未啟用）。
 
    ![3d-media-component-structure](/help/assets/assets-dm/3d-media-component-structure.png)
 
-1. 在&#x200B;**[!UICONTROL 配置容器]**&#x200B;區域中選取空白區域，以便您選取它並開啟其相關的工具列。
+1. Select在&#x200B;**[!UICONTROL 配置容器]**&#x200B;區域中有一個空白區域，因此您可以選取它並開啟其相關的工具列。
 1. 在工具列中選取&#x200B;**[!UICONTROL 原則]**&#x200B;圖示以開啟&#x200B;**[!UICONTROL 原則編輯器]**。
 1. 在&#x200B;**[!UICONTROL 屬性]**&#x200B;區段的&#x200B;**[!UICONTROL 允許的元件]**&#x200B;標籤下，捲動至&#x200B;**[!UICONTROL 動態媒體]**，然後展開清單並檢查&#x200B;**[!UICONTROL 3D媒體]**。
-1. 選取&#x200B;**[!UICONTROL 完成]**&#x200B;以儲存變更並關閉&#x200B;**[!UICONTROL 原則編輯器]**。
+1. Select **[!UICONTROL 完成]**&#x200B;以儲存變更並關閉&#x200B;**[!UICONTROL 原則編輯器]**。
 
    現在，您可以在使用這個範本的所有頁面上放置Dynamic Media 3D媒體元件。
 
@@ -207,16 +207,16 @@ Dynamic Media包含Dynamic Media 3D Media元件，您可以在Adobe Experience M
 
 如果您使用Experience Manager做為網站內容管理系統，可以透過3D媒體元件將3D資產新增至網頁。
 
-另請參閱[在頁面](/help/assets/adding-dynamic-media-assets-to-pages.md)上新增Dynamic Media資產。
+另請參閱[在頁面](/help/assets/adding-dynamic-media-assets-to-pages.md)上新增Dynamic Media Assets。
 
 **若要在網頁上新增3D媒體元件：**
 
 1. 開啟Experience Manager Sites並選取您要新增Dynamic Media 3D Media元件的網頁。
-1. 選取&#x200B;**[!UICONTROL 編輯]** （鉛筆）圖示，讓您可以在頁面編輯器中開啟頁面。 請確定在頁面右上角附近選取&#x200B;**[!UICONTROL 編輯]**&#x200B;模式。
+1. Select **[!UICONTROL 編輯]** （鉛筆）圖示，讓您可以在頁面編輯器中開啟頁面。 請確定在頁面右上角附近選取&#x200B;**[!UICONTROL 編輯]**&#x200B;模式。
 
    ![3d-media-component-add](/help/assets/assets-dm/3d-media-component-edit.png)
 
-1. 在工具列上，選取「側面板」圖示以切換或「開啟」面板的顯示。
+1. 在工具列上，選取「側面板」圖示以切換或啟用面板顯示。
 
 1. 在側面板中，選取加號圖示以開啟&#x200B;**[!UICONTROL 元件]**&#x200B;清單。
 
@@ -231,7 +231,7 @@ Dynamic Media包含Dynamic Media 3D Media元件，您可以在Adobe Experience M
 ### 可選 — 設定3D媒體元件 {#configuring-the-three-d-component}
 
 1. 在Experience Manager Sites頁面編輯器中，選取您先前新增至頁面的&#x200B;**[!UICONTROL 3D Media Viewer]**&#x200B;元件。
-1. 選取&#x200B;**[!UICONTROL 組態]**&#x200B;圖示（扳手），以便開啟元件組態對話方塊。
+1. Select **[!UICONTROL 組態]**&#x200B;圖示（扳手），讓您可以開啟元件組態對話方塊。
 
    ![3d-media-component-config](/help/assets/assets-dm/3d-media-component-config.png)
 
@@ -262,7 +262,7 @@ Dynamic Media包含Dynamic Media 3D Media元件，您可以在Adobe Experience M
 
 ## 發佈靜態Dynamic Media 3D資產 {#publishing-three-d-assets}
 
-Dynamic Media接受Dynamic Media支援的各種3D檔案格式為&#x200B;*靜態內容*。 靜態內容表示您可以上傳和發佈3D資產，但不支援與3D資產相關聯的&#x200B;*變數影像*&#x200B;或影像重新調整。 這是因為Dynamic Media Imaging Server無法辨識3D格式。 因此，在Dynamic Media中發佈3D資產後，您就可以立即複製URL。 3D資產的URL會遵循一般的Dynamic Media URL結構。 不過，與Dynamic Media中的傳統影像資產不同，您無法編輯資產URL中的任何引數。
+Dynamic Media接受Dynamic Media支援的各種3D檔案格式為&#x200B;*靜態內容*。 靜態內容表示您可以上傳和發佈3D資產，但不支援與3D資產相關聯的&#x200B;*變數影像*&#x200B;或影像重新調整。 原因是Dynamic Media Imaging Server無法辨識3D格式。 因此，在Dynamic Media中發佈3D資產後，您就可以立即複製URL。 3D資產的URL會遵循一般的Dynamic Media URL結構。 不過，與Dynamic Media中的傳統影像資產不同，您無法編輯資產URL中的任何引數。
 
 另請參閱[取得靜態資產的URL](/help/assets/linking-urls-to-yourwebapplication.md#obtaining-a-url-for-a-static-asset)。
 
@@ -270,7 +270,7 @@ Dynamic Media接受Dynamic Media支援的各種3D檔案格式為&#x200B;*靜態�
 
 如果您使用Experience Manager做為WCM，請使用此發佈方法直接在網頁上新增Dynamic Media 3D資產。
 
-另請參閱[發佈Dynamic Media資產](publishing-dynamicmedia-assets.md)。
+另請參閱[發佈Dynamic Media Assets](publishing-dynamicmedia-assets.md)。
 
 另請參閱[發佈頁面](/help/sites-authoring/publishing-pages.md)。
 
@@ -281,19 +281,19 @@ Dynamic Media接受Dynamic Media支援的各種3D檔案格式為&#x200B;*靜態�
 
    ![3d-asset-quick-publish](/help/assets/assets-dm/3d-asset-quick-publish.png)
 
-1. 選取&#x200B;**[!UICONTROL 關閉]**&#x200B;以結束對話方塊並返回資產詳細資訊頁面。
+1. Select **[!UICONTROL 關閉]**&#x200B;以結束對話方塊並返回資產詳細資訊頁面。
 1. 從3D資產檔案名稱左側的下拉式清單中，選取&#x200B;**[!UICONTROL 轉譯]**。
 
    ![3d-asset-renditions](/help/assets/assets-dm/3d-asset-renditions.png)
 
-1. 選取&#x200B;**[!UICONTROL 原始]**。 發佈（或「啟動」）3D資產時，如果符合下列所有3D資產條件，**[!UICONTROL URL]**&#x200B;按鈕會出現在頁面左下角附近：
+1. Select **[!UICONTROL 原始]**。 發佈（或「啟動」）3D資產時，如果符合下列所有3D資產條件，**[!UICONTROL URL]**&#x200B;按鈕會出現在頁面左下角附近：
    * 3D資產是支援的格式（GLB、OBJ、STL和USDZ）。
    * 3D資產已內嵌至Dynamic Media Image Production System (IPS)。
    * 3D資產隨即發佈。
 
    ![3d-asset-url](/help/assets/assets-dm/3d-asset-url.png)
 
-1. 選取&#x200B;**[!UICONTROL URL]**，以便顯示3D資產的直接生產URL，以供您在網頁上複製和使用。
+1. Select **[!UICONTROL URL]**，讓您能夠顯示3D資產的直接生產URL，以便複製並在網頁上使用。
 
 ### 使用維度檢視器發佈Dynamic Media 3D資產的替代方法 {#alternate-publish-methods}
 

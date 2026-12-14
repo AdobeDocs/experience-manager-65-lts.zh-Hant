@@ -24,9 +24,9 @@ role_v2:
     internal-label: User
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
-source-git-commit: 2e690827bfa8f3d8227860de4efb802758ae0095
+source-git-commit: 8f38dabfdc3c644afe8d445d9179addb557d3595
 workflow-type: tm+mt
-source-wordcount: '666'
+source-wordcount: '663'
 ht-degree: 0%
 ---
 # [!DNL Dynamic Media]中的協助工具 {#working-with-three-d-assets-dm}
@@ -64,7 +64,7 @@ ht-degree: 0%
 
 ## [!DNL Dynamic Media]檢視器中的鍵盤協助工具支援 {#keyboard-accessibility-for-dm-viewers}
 
-所有現成的[!DNL Dynamic Media]檢視器元件都支援客戶的鍵盤協助工具。
+所有標準[!DNL Dynamic Media]檢視器元件都支援客戶的鍵盤協助功能。
 
 請參閱Dynamic Media檢視器參考指南中的[鍵盤協助工具與導覽](https://experienceleague.adobe.com/docs/dynamic-media-developer-resources/library/c-keyboard-accessibility.html?lang=zh-Hant)。
 
