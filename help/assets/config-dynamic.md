@@ -24,9 +24,9 @@ role_v2:
     internal-label: User
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
-source-git-commit: 4083c0007e6f07f55a94b61e8605d4fb0af7e166
+source-git-commit: 6da6c9b36f762ca49c9b4da83755baf546562751
 workflow-type: tm+mt
-source-wordcount: '8126'
+source-wordcount: '8018'
 ht-degree: 1%
 ---
 # 設定Dynamic Media — 混合模式 {#configuring-dynamic-media-hybrid-mode}
@@ -67,7 +67,7 @@ and CQDOC-19792 (removed as per this ticket December 5, 2022)
 
 >[!NOTE]
 >
->如果您打算在Scene7執行模式下設定及執行Dynamic Media，請參閱[設定Dynamic Media - Scene7模式](/help/assets/config-dms7.md)。
+>如果您打算在Scene7執行模式下設定及執行Dynamic Media，請參閱[設定Dynamic Media—Scene7模式](/help/assets/config-dms7.md)。
 >
 >如果您打算在混合執行模式中設定及執行Dynamic Media，請依照本頁面的指示進行。
 
@@ -75,7 +75,7 @@ and CQDOC-19792 (removed as per this ticket December 5, 2022)
 
 >[!NOTE]
 >
->如果您針對不同環境（例如開發、測試和即時生產環境）使用Adobe Experience Manager設定，請為每個環境設定Dynamic Media雲端服務。
+>如果您針對不同環境使用Adobe Experience Manager，請分別為每個環境設定Dynamic Media雲端服務。
 
 >[!NOTE]
 >
@@ -86,7 +86,7 @@ and CQDOC-19792 (removed as per this ticket December 5, 2022)
 >
 >它們記錄在[監視和維護您的Experience Manager執行個體](/help/sites-deploying/monitoring-and-maintaining.md)中。
 
-混合發佈和傳送是Adobe Experience Manager以外的Dynamic Media核心功能。 混合發佈可讓您從雲端而非從Experience Manager發佈節點傳送Dynamic Media資產，例如影像、集和視訊。
+混合發佈和傳送是Adobe Experience Manager以外的Dynamic Media核心功能。 混合發佈可讓您從雲端（而非Experience Manager發佈節點）傳送Dynamic Media資產。
 
 其他內容（例如Dynamic Media檢視器、網站頁面和靜態內容）會繼續從Experience Manager發佈節點提供。
 
@@ -181,18 +181,18 @@ and CQDOC-19792 (removed as per this ticket December 5, 2022)
 
 ## 啟用Dynamic Media {#enabling-dynamic-media}
 
-[Dynamic Media](https://business.adobe.com/tw/products/experience-manager/assets/dynamic-media.html)預設為停用。 若要利用Dynamic Media功能，您必須使用`dynamicmedia`執行模式來啟用Dynamic Media，就像使用`publish`執行模式一樣。 啟用之前，請務必檢閱[技術需求](/help/sites-deploying/technical-requirements.md#requirements-for-aem-dynamic-media-add-on)。
+Adobe預設會停用[Dynamic Media](https://business.adobe.com/products/experience-manager/assets/dynamic-media.html)。 若要利用Dynamic Media功能，請像您一樣使用`dynamicmedia`執行模式來啟用Dynamic Media，例如`publish`執行模式。 啟用之前，請務必檢閱[技術需求](/help/sites-deploying/technical-requirements.md#requirements-for-aem-dynamic-media-add-on)。
 
 >[!NOTE]
 >
 >透過執行模式啟用Dynamic Media取代了Experience Manager 6.1和Experience Manager 6.0中的功能，其中您透過將`dynamicMediaEnabled`標幟設定為&#x200B;**[!UICONTROL true]**&#x200B;來啟用Dynamic Media。 此標幟在Experience Manager 6.2和更新版本中無法運作。 此外，您不需要重新啟動快速入門即可啟用Dynamic Media。
 
-透過啟用Dynamic Media，Dynamic Media功能在UI中可供使用，並且每個上傳的影像資產都會接收用於快速傳送動態影像轉譯的&#x200B;*cqdam.pyramid.tiff*&#x200B;轉譯。 這些PTIFF具有下列顯著優點：
+當您啟用Dynamic Media時，Dynamic Media功能在UI中可供使用，且每個上傳的影像資產都會接收用於有效傳送動態影像轉譯的&#x200B;*cqdam.pyramid.tiff*&#x200B;轉譯。 這些PTIFF具有下列顯著優點：
 
-* 僅能管理單一主要來源影像，且無需額外儲存空間即可即時產生無限轉譯。
+* 僅能管理單一主要來源影像，並自動產生許多轉譯，不需額外儲存。
 * 能夠使用互動式視覺效果，例如縮放、平移和迴轉。
 
-如果您想在Experience Manager中使用Dynamic Media Classic，除非您使用[特定案例](/help/sites-administering/scene7.md#aem-scene-integration-versus-dynamic-media)，否則請勿啟用Dynamic Media。 除非您透過執行模式啟用Dynamic Media，否則會停用Dynamic Media。
+如果您要在Experience Manager中使用Dynamic Media Classic，請僅在您使用[特定案例](/help/sites-administering/scene7.md#aem-scene-integration-versus-dynamic-media)時啟用Dynamic Media。 除非您透過執行模式啟用Dynamic Media，否則會停用Dynamic Media。
 
 若要啟用Dynamic Media，您必須從命令列或快速入門檔案名稱啟用Dynamic Media執行模式。
 
@@ -245,11 +245,11 @@ and CQDOC-19792 (removed as per this ticket December 5, 2022)
 
 >[!NOTE]
 >
->在[Experience Manager Quickstart獨立部署](/help/sites-deploying/deploy.md)中，通常不需要設定&#x200B;**自我網域**，因為連線埠號碼和內容路徑可以自動設定。 不過，如果所有網路介面都已關閉，您必須設定&#x200B;**自我網域**。
+>在[Experience Manager Quickstart獨立部署](/help/sites-deploying/deploy.md)中，不需要設定&#x200B;**自我網域**，因為連線埠號碼和內容路徑是自動設定的。 不過，如果所有網路介面都已關閉，您必須設定&#x200B;**自我網域**。
 
 ## 停用Dynamic Media  {#disabling-dynamic-media}
 
-Dynamic Media預設為不啟用。 不過，如果您先前曾啟用Dynamic Media，您可稍後將其關閉。
+Adobe預設不會啟用Dynamic Media。 不過，如果您先前曾啟用Dynamic Media，您可稍後將其關閉。
 
 若要在啟用Dynamic Media後將其停用，請移除`-r dynamicmedia`執行模式標幟。
 
@@ -273,14 +273,14 @@ Dynamic Media預設為不啟用。 不過，如果您先前曾啟用Dynamic Medi
 
 ## 設定影像復寫 {#configuring-image-replication}
 
-Dynamic Media影像傳遞的運作方式是從Experience Manager Author發佈影像資產，包括視訊縮圖，並將其復寫至Adobe的隨選復寫服務（復寫服務URL）。 Assets會透過隨選影像傳送服務（影像服務URL）傳送。
+Dynamic Media影像傳遞的運作方式是從Experience Manager Author發佈影像資產，包括視訊縮圖，並將其復寫至Adobe的隨選復寫服務（復寫服務URL）。 隨選影像傳送服務（影像服務URL）會傳送資產。
 
 請執行下列動作：
 
 1. [設定驗證](#setting-up-authentication)。
 1. [設定復寫代理](#configuring-the-replication-agent)。
 
-復寫代理程式會發佈動態媒體資產（例如影像、視訊中繼資料），並將設定為Adobe託管的影像服務。 依預設不會啟用復寫代理程式。
+復寫代理程式會發佈動態媒體資產（例如影像、視訊中繼資料），並將設定為Adobe託管的影像服務。 Adobe預設不會啟用復寫代理程式。
 
 設定復寫代理程式之後，您必須[驗證並測試它是否已成功設定](#validating-the-replication-agent-for-dynamic-media)。 本節說明這些程式。
 
@@ -288,7 +288,7 @@ Dynamic Media影像傳遞的運作方式是從Experience Manager Author發佈影
 >
 >在所有工作流程中，建立PTIFF的預設記憶體限製為3 GB。 例如，您可以處理一個需要3 GB記憶體的影像，同時暫停其他工作流程，或者您可以同時處理10個影像，每個影像需要300 MB記憶體。
 >
->記憶體限制是可設定的，且符合系統資源可用性以及正在處理的影像內容型別。 如果您有許多大型資產，且系統上的記憶體充足，您可以提高此限制以確保同時處理影像。
+>記憶體限制是可設定的，且符合系統資源可用性以及正在處理的影像內容型別。 如果您有許多大型資產和足夠的系統記憶體，為了確保影像能並行處理，請提高此限制。
 >
 >需要超過最大記憶體限制的影像會遭到拒絕。
 >
@@ -322,15 +322,15 @@ Dynamic Media影像傳遞的運作方式是從Experience Manager Author發佈影
 
 1. 在&#x200B;**[!UICONTROL 編輯Dynamic-media-replication的使用者設定]**&#x200B;頁面上，展開&#x200B;**從KeyStore檔案新增私密金鑰**&#x200B;區域並新增下列專案（請參閱下列影像）：
 
-   * 在&#x200B;**[!UICONTROL 新別名]**&#x200B;欄位中，輸入您稍後要在復寫組態中使用的別名名稱。 例如，您可以使用`replication`作為別名。
-   * 選取&#x200B;**[!UICONTROL KeyStore檔案]**。 導覽至Adobe提供給您的KeyStore檔案，選取該檔案，然後選取&#x200B;**[!UICONTROL 開啟]**。
+   * 在&#x200B;**[!UICONTROL 新別名]**&#x200B;欄位中，輸入您稍後要在復寫組態中使用的別名名稱。 例如，使用`replication`作為別名。
+   * Select **[!UICONTROL 金鑰存放區檔案]**。 導覽至Adobe提供給您的KeyStore檔案，選取該檔案，然後選取&#x200B;**[!UICONTROL 開啟]**。
    * 在&#x200B;**[!UICONTROL KeyStore檔案密碼]**&#x200B;欄位中，輸入KeyStore檔案密碼。 此密碼&#x200B;**不是**&#x200B;您在步驟5中建立的KeyStore密碼，而是Adobe在布建期間傳送給您的歡迎電子郵件中提供的KeyStore檔案密碼。 如果您沒有收到KeyStore檔案密碼，請聯絡Adobe客戶支援。
    * 在&#x200B;**[!UICONTROL 私密金鑰密碼]**&#x200B;欄位中，輸入私密金鑰密碼（可以是上一步驟中提供的相同私密金鑰密碼）。 Adobe會在布建期間傳送給您的歡迎電子郵件中提供私密金鑰密碼。 如果您沒有收到私密金鑰密碼，請聯絡Adobe客戶支援。
    * 在&#x200B;**[!UICONTROL 私密金鑰別名]**&#x200B;欄位中輸入私密金鑰別名。 例如 `*companyname*-alias`。 Adobe在布建期間傳送給您的歡迎電子郵件中提供私人金鑰別名。 如果您沒有收到私密金鑰別名，請聯絡Adobe客戶支援。
 
    ![edit_settings_fordynamic-media-replication2](assets/edit_settings_fordynamic-media-replication2.png)
 
-1. 選取&#x200B;**[!UICONTROL 儲存並關閉]**&#x200B;以儲存您對此使用者的變更。
+1. Select **[!UICONTROL 儲存並關閉]**&#x200B;以儲存您對此使用者的變更。
 
    接下來，您必須[設定復寫代理程式](#configuring-the-replication-agent)。
 
@@ -339,25 +339,25 @@ Dynamic Media影像傳遞的運作方式是從Experience Manager Author發佈影
 1. 在Experience Manager中，選取Experience Manager標誌以存取全域導覽主控台，然後導覽至&#x200B;**[!UICONTROL 工具]** > **[!UICONTROL 部署]** > **[!UICONTROL 復寫]** > **[!UICONTROL 作者代理程式]**。
 1. 在作者頁面上的「代理程式」中，選取&#x200B;**[!UICONTROL Dynamic Media混合影像復寫(s7delivery)]**。
 1. 選取&#x200B;**[!UICONTROL 編輯]**。
-1. 選取&#x200B;**[!UICONTROL 設定]**&#x200B;標籤，然後輸入下列內容：
+1. Select **[!UICONTROL 設定]**&#x200B;標籤，然後輸入下列內容：
 
-   * **[!UICONTROL 已啟用]** — 選取此核取方塊以啟用復寫代理程式。
+   * **[!UICONTROL 已啟用]** - Select此核取方塊可啟用復寫代理程式。
    * **[!UICONTROL 地區]** — 設定為適當的地區：北美、歐洲或亞洲
-   * **[!UICONTROL 租使用者識別碼]** — 這個值是您要發佈至復寫服務的公司/租使用者的名稱。 此值是Adobe在布建期間傳送給您的歡迎電子郵件中提供的租使用者ID。 如果您沒有收到這項資訊，請聯絡Adobe客戶支援。
+   * **[!UICONTROL 租使用者識別碼]** — 此值是您要發佈至復寫服務的組織/租使用者的名稱。 此值是Adobe在布建期間傳送給您的歡迎電子郵件中提供的租使用者ID。 如果您沒有收到這項資訊，請聯絡Adobe客戶支援。
    * **[!UICONTROL 金鑰存放區別名]** — 這個值與在[設定驗證](#setting-up-authentication)中產生金鑰時設定的&#x200B;**新別名**&#x200B;值相同；例如`replication`。 （請參閱[設定驗證](#setting-up-authentication)中的步驟7。）
-   * **[!UICONTROL 金鑰庫密碼]** — 在您點選&#x200B;**[!UICONTROL 建立KeyStore]**&#x200B;時所建立的KeyStore密碼。 Adobe未提供此密碼。 請參閱[設定驗證](#setting-up-authentication)的步驟5。
+   * **[!UICONTROL 金鑰庫密碼]** — 在您選取&#x200B;**[!UICONTROL 建立KeyStore]**&#x200B;時所建立的KeyStore密碼。 Adobe未提供此密碼。 請參閱[設定驗證](#setting-up-authentication)的步驟5。
 
    下圖顯示含有範例資料的復寫代理程式：
 
    ![chlimage_1-509](assets/chlimage_1-509.png)
 
-1. 選取&#x200B;**[!UICONTROL 確定]**。
+1. Select **[!UICONTROL 確定]**。
 
 ### 驗證動態媒體的復寫代理程式 {#validating-the-replication-agent-for-dynamic-media}
 
 若要驗證Dynamic Media的復寫代理程式，請執行下列動作：
 
-選取&#x200B;**[!UICONTROL 測試連線]**。 範例輸出如下：
+Select **[!UICONTROL 測試連線]**。 範例輸出如下：
 
 ```shell
 11.03.2016 10:57:55 - Transferring content for ReplicationAction{type=TEST, path[0]='/content/dam', time=1457722675402, userId='admin', revision='null'}
@@ -375,19 +375,19 @@ Replication test succeeded
 
 >[!NOTE]
 >
->您也可以執行下列任一項作業來檢查：
+>您也可以執行下列其中一項作業來進行驗證：
 >
->* 檢查復寫記錄檔，確認資產已復寫。
->* 發佈影像。 選取影像，並在下拉式選單中選取&#x200B;**[!UICONTROL 檢視器]**，然後選取檢視器預設集。 選取&#x200B;**[!UICONTROL URL]**。 若要確認您能看見影像，請複製並在瀏覽器中貼上URL路徑。
+>* 若要確保資產已復寫，請檢查復寫記錄。
+>* 發佈影像。 Select影像，並在下拉式選單中選取&#x200B;**[!UICONTROL 檢視器]**，然後選取檢視器預設集。 Select **[!UICONTROL URL]**。 若要確認您能看見影像，請複製並在瀏覽器中貼上URL路徑。
 >
 
 ### 疑難排解驗證 {#troubleshooting-authentication}
 
-設定驗證時，以下是您可能會在其解決方案中遇到的一些問題。 在檢查這些問題之前，請確定您已設定復寫。
+設定驗證時，以下是您可以遇到的一些問題及其解決方案。 在檢查這些問題之前，請確定您已設定復寫。
 
 #### 問題：HTTP狀態碼401 （含訊息） — 需要授權 {#problem-http-status-code-with-message-authorization-required}
 
-此問題可能是因為無法為`dynamic-media-replication`使用者設定KeyStore所造成。
+無法為`dynamic-media-replication`使用者設定KeyStore會導致此問題。
 
 ```shell
 Replication test to s7delivery:https://s7bern.macromedia.com:8580/is-publish/
@@ -430,7 +430,7 @@ Replication test to s7delivery:https://<localhost>:8580/is-publish/
 
 #### 問題： InvalidAlgorithmParameterException {#problem-invalidalgorithmparameterexception}
 
-此問題是由於Experience Manager編寫執行個體中的設定錯誤所導致。 作者上的Java™處理序未取得正確的`javax.net.ssl.trustStore`。 您在復寫記錄檔中看到此錯誤：
+此問題是由於Experience Manager編寫執行個體中的設定錯誤所導致。 作者的Java™程式未取得正確的`javax.net.ssl.trustStore` 。 您在復寫記錄檔中看到此錯誤：
 
 ```shell
 14.04.2016 09:37:43 - Transfer failed for ReplicationAction{type=TEST, path[0]='/content/dam', time=1460651862089, userId='admin', revision='null'}. java.io.IOException: Failed to execute request 'https://<localhost>:8580/is-publish/publish-receiver?Cmd=Test&RootId=rbrough-osx2': java.lang.RuntimeException: Unexpected error: java.security.InvalidAlgorithmParameterException: the trustAnchors parameter must be non-empty
@@ -451,7 +451,7 @@ java.io.IOException: Failed to execute request 'https://replicate-na.assetsadobe
 
 #### 問題： KeyStore未設定或未初始化 {#problem-keystore-is-either-not-set-up-or-it-is-not-initialized}
 
-此問題可能是因為Hot Fix或Feature Pack覆寫Dynamic-Media-User或Keystore節點所導致。
+覆寫Dynamic-Media-user或Keystore節點的Hot Fix或Feature Pack會造成此問題。
 
 復寫記錄檔範例：
 
@@ -470,17 +470,17 @@ Replication test to s7delivery:https://replicate-na.assetsadobe.com/is-publish
 1. 切換作業選項至「使用者管理」頁面：
    `localhost:4502/libs/granite/security/content/useradmin.html`
 1. 在[使用者管理]頁面上，瀏覽至`dynamic-media-replication`使用者，然後選取以開啟。
-1. 選取&#x200B;**[!UICONTROL KeyStore]**&#x200B;索引標籤。 如果出現&#x200B;**[!UICONTROL 建立KeyStore]**&#x200B;按鈕，您必須先重做在[設定驗證](#setting-up-authentication)下的步驟。
+1. Select **[!UICONTROL KeyStore]**&#x200B;索引標籤。 如果出現&#x200B;**[!UICONTROL 建立KeyStore]**&#x200B;按鈕，您必須先重做在[設定驗證](#setting-up-authentication)下的步驟。
 1. 如果您必須重做KeyStore設定，您也必須再次執行[設定復寫代理程式](/help/assets/config-dynamic.md#configuring-the-replication-agent)。
 
    重新設定s7delivery Replication Agent。
    `localhost:4502/etc/replication/agents.author/s7delivery.html`
 
-1. 選取「**[!UICONTROL 測試連線]**」，以確認組態是否有效。
+1. Select **[!UICONTROL 測試連線]**，以確認組態有效。
 
 #### 問題：發佈代理程式使用SSL而非OAuth {#problem-publish-agent-is-using-ssl-instead-of-oauth}
 
-此問題可能是因為Hot Fix或Feature Pack未正確安裝或覆寫設定所導致。
+未正確安裝或覆寫設定的Hot Fix或Feature Pack會造成此問題。
 
 復寫記錄檔範例：
 
@@ -521,13 +521,13 @@ Adobe建議您執行設定的端對端測試。
 **測試您的設定：**
 
 1. 上傳影像資產。 （在Assets中，導覽至「**[!UICONTROL 建立]** > **[!UICONTROL 檔案]**」並選取檔案。）
-1. 等待工作流程完成。
-1. 發佈影像資產。 （請選取資產並選取&#x200B;**[!UICONTROL 快速發佈]**。）
+1. 若要完成工作流程，請稍候。
+1. 發佈影像資產。 （將資產設為Select，並選取&#x200B;**[!UICONTROL 快速發佈]**。）
 1. 透過開啟影像並點選&#x200B;**[!UICONTROL 轉譯]**，導覽至該影像的轉譯。
 
    ![chlimage_1-510](assets/chlimage_1-510.png)
 
-1. 選取任何動態轉譯。
+1. Select任何動態轉譯。
 1. 若要取得此資產的URL，請選取&#x200B;**[!UICONTROL URL]**。
 1. 導覽至選取的URL，並檢查影像是否如預期般運作。
 
@@ -541,7 +541,7 @@ Dynamic Media Cloud Service支援影像和視訊、視訊分析和視訊編碼�
 
 >[!NOTE]
 >
->設定Dynamic Media雲端服務前，請務必先設定您的發佈執行個體。 在設定Dynamic Media雲端服務之前，您也必須先設定復寫。
+>設定Dynamic Media雲端服務前，請務必先設定您的發佈執行個體。 在設定Dynamic Media雲端服務之前設定復寫。
 
 **若要設定Dynamic Media雲端服務：**
 
@@ -554,19 +554,19 @@ Dynamic Media Cloud Service支援影像和視訊、視訊分析和視訊編碼�
    * 在&#x200B;**[!UICONTROL 視訊服務URL]**&#x200B;欄位中，輸入動態媒體閘道的視訊服務URL。
 
 1. 如果您正在設定Dynamic Media以進行影像處理，請在&#x200B;**[!UICONTROL 影像服務URL]**&#x200B;欄位中，輸入Dynamic Media閘道的影像服務URL。
-1. 選取&#x200B;**[!UICONTROL 儲存]**&#x200B;以返回Dynamic Media設定瀏覽器頁面。
+1. Select **[!UICONTROL 儲存]**&#x200B;以返回Dynamic Media設定瀏覽器頁面。
 1. 若要存取全域導覽主控台，請選取Experience Manager標誌。
 
 ## 設定視訊報告 {#configuring-video-reporting}
 
 您可以使用Dynamic Media Hybrid在Experience Manager的多個安裝間設定視訊報表。
 
-**使用時機：**&#x200B;當您設定Dynamic Media設定（6.3以前版本）時，許多功能就會啟動，包括視訊報告。 此設定會在地區性Analytics公司中建立報表套裝。 如果您設定多個作者節點，需為每個節點建立個別的報表套裝。 因此，各安裝之間的報表資料不一致。 此外，如果每個作者節點參考相同的混合發佈伺服器，則上次作者安裝會變更所有視訊報表的目標報表套裝。 此問題會使Analytics系統超載，造成太多報表套裝。
+**使用時機：**&#x200B;當您設定Dynamic Media設定（6.3以前版本）時，會啟動許多功能，包括視訊報告。 此設定會在地區性Analytics公司中建立報表套裝。 如果您設定多個作者節點，需為每個節點建立個別的報表套裝。 因此，各安裝之間的報表資料不一致。 此外，如果每個作者節點參考相同的混合發佈伺服器，則上次作者安裝會變更所有視訊報表的目標報表套裝。 此問題會使Analytics系統超載，造成太多報表套裝。
 
 **開始使用：**&#x200B;完成下列三個工作以設定視訊報告。
 
 1. 在第一個作者節點上設定Dynamic Media設定（6.3以前版本）後，請建立Video Analytics預設套件。 此初始工作很重要，因為它可讓新設定繼續使用相同的報表套裝。
-1. 將Video Analytics預設集套件安裝至您設定Dynamic Media設定（6.3以前版本）的任何&#x200B;***新***&#x200B;作者節點&#x200B;**&#x200B;**&#x200B;**。
+1. 將Video Analytics預設集套件安裝至您設定Dynamic Media設定（6.3以前版本）的任何&#x200B;***新***&#x200B;作者節點&#x200B;******。
 1. 驗證及偵錯套件安裝。
 
 ### 設定第一個「作者」節點後，建立Video Analytics預設套件 {#creating-a-video-analytics-preset-package-after-configuring-the-first-author-node}
@@ -576,7 +576,7 @@ Dynamic Media Cloud Service支援影像和視訊、視訊分析和視訊編碼�
 1. 如果您尚未這樣做，請設定Dynamic Media設定（6.3以前版本）。
 1. （選用）檢視及複製報表套裝ID （您必須擁有JCR的存取權）。 雖然報表套裝ID並非必要專案，但可簡化驗證作業。
 1. 使用「封裝管理員」建立封裝。
-1. 編輯套件以包含篩選器。
+1. 若要包含篩選器，請編輯套件。
 
    在Experience Manager中： `/conf/global/settings/dam/dm/presets/analytics/jcr:content/userdata`
 
@@ -623,7 +623,7 @@ Dynamic Media Cloud Service支援影像和視訊、視訊分析和視訊編碼�
      ```
 
    * **透過Experience Manager中的視訊報告工具檢查視訊分析預設集**
-     導覽至&#x200B;**[!UICONTROL 工具]** > **[!UICONTROL Assets]** > **[!UICONTROL 視訊報告]**
+     導覽至**[!UICONTROL 工具]** > **[!UICONTROL Assets]** > **[!UICONTROL 視訊報告]**
 
      `https://localhost:4502/mnt/overlay/dam/gui/content/s7dam/videoreports/videoreport.html`
 
@@ -649,7 +649,7 @@ Dynamic Media Cloud Service支援影像和視訊、視訊分析和視訊編碼�
 
 ### 關於Video Analytics預設集 {#about-the-video-analytics-preset}
 
-視訊Analytics預設集（有時簡稱為Analytics預設集）會儲存在Dynamic Media的檢視器預設集旁。 它基本上與檢視器預設集相同，但含有用來設定AppMeasurement和視訊心率報表的資訊。
+Video Analytics預設集（也稱為Analytics預設集）會儲存在Dynamic Media的檢視器預設集旁。 它與檢視器預設集相同，但含有用來設定Adobe AppMeasurement和視訊心率報表的資訊。
 
 預設集的屬性如下：
 
@@ -672,12 +672,12 @@ Experience Manager 6.4和更新版本將此預設集儲存在`/conf/global/setti
 
    `https://<*server*>:<*port*>/crx/de/index.jsp#/conf/global/settings/dam/dm/imageserver/`
 
-1. 選取「**[!UICONTROL 復寫]**」標籤。
-1. 選取&#x200B;**[!UICONTROL 復寫]**。
+1. Select **[!UICONTROL 復寫]**&#x200B;索引標籤。
+1. Select **[!UICONTROL 復寫]**。
 
 ## 復寫檢視器預設集 {#replicating-viewer-presets}
 
-若要傳送&#x200B;*包含檢視器預設集的資產，您必須複製/發佈*&#x200B;檢視器預設集。 (所有檢視器預設集都必須在&#x200B;*和*復寫後啟動，才能取得資產的URL或內嵌程式碼。
+若要傳送包含檢視器預設集的資產，您必須複製/發佈檢視器預設集。 必須啟動並復寫所有檢視器預設集，才能取得資產的URL或內嵌程式碼。
 如需詳細資訊，請參閱[發佈檢視器預設集](/help/assets/managing-viewer-presets.md#publishing-viewer-presets)。
 
 >[!NOTE]
@@ -688,7 +688,7 @@ Experience Manager 6.4和更新版本將此預設集儲存在`/conf/global/setti
 
 在非Dynamic Media部署中，您會將Experience Manager製作環境中的&#x200B;*所有*&#x200B;資產（包括影像和視訊）復寫至Experience Manager發佈節點。 此工作流程是必要的，因為Experience Manager發佈伺服器也會傳送資產。
 
-不過在Dynamic Media部署中，由於資產是透過雲端傳送，因此不需要將這些相同的資產復寫至Experience Manager發佈節點。 這種「混合發佈」工作流程可避免額外的儲存成本及較長的複製資產處理時間。 其他內容（例如Dynamic Media檢視器、網站頁面和靜態內容）會繼續從Experience Manager發佈節點提供。
+不過，在Dynamic Media部署中，由於雲端會傳送資產，因此不需要將這些相同的資產復寫至Experience Manager發佈節點。 這種「混合發佈」工作流程可避免額外的儲存成本及較長的複製資產處理時間。 其他內容（例如Dynamic Media檢視器、網站頁面和靜態內容）會繼續從Experience Manager發佈節點提供。
 
 除了復寫資產外，也會復寫下列非資產：
 
@@ -755,24 +755,24 @@ Experience Manager 6.4和更新版本將此預設集儲存在`/conf/global/setti
 1. 在[作者上的代理程式]頁面上，選取&#x200B;**[!UICONTROL 預設代理程式（發佈）]**。
 1. 選取&#x200B;**[!UICONTROL 編輯]**。
 1. 在&#x200B;**[!UICONTROL 代理程式設定]**&#x200B;對話方塊的&#x200B;**[!UICONTROL 設定]**&#x200B;索引標籤中，勾選&#x200B;**[!UICONTROL 已啟用]**&#x200B;以開啟代理程式。
-1. 選取&#x200B;**[!UICONTROL 確定]**。
+1. Select **[!UICONTROL 確定]**。
 1. 在Experience Manager中，導覽至&#x200B;**[!UICONTROL 工具]** > **[!UICONTROL 一般]** > **[!UICONTROL CRXDE Lite]**。
 1. 在左側資料夾樹狀結構中，瀏覽至`/etc/replication/agents.author/dynamic_media_replication/jcr:content/damRenditionFilters`
 1. 找到&#x200B;**[!UICONTROL 濾鏡 — 視訊]**，用滑鼠右鍵按一下它，然後選取&#x200B;**[!UICONTROL 複製]**。
 1. 在左側資料夾樹狀結構中，瀏覽至`/etc/replication/agents.author/publish`
 1. 找到`jcr:content`，用滑鼠右鍵按一下它，然後選取&#x200B;**[!UICONTROL 貼上]**。
 
-這些步驟會設定Experience Manager發佈執行個體，在Dynamic Media Cloud Service傳送視訊時，傳送視訊海報影像和播放所需的視訊中繼資料。 此篩選器也會將原始視訊和靜態縮圖轉譯排除在復寫之外，因為發佈執行個體上不需要這些轉譯。
+這些步驟會設定Experience Manager發佈執行個體，在Dynamic Media Cloud Service傳送視訊本身的同時，傳送視訊海報影像和視訊中繼資料。 此篩選器也會將原始視訊和靜態縮圖轉譯排除在復寫之外，因為發佈執行個體上不需要這些轉譯。
 
 ### 設定資產篩選器，以便在非生產部署中成像 {#setting-up-asset-filters-for-imaging-in-non-production-deployments}
 
-如果您在非生產部署中使用Dynamic Media進行影像處理，請依照下列步驟設定用於復寫的資產篩選器：
+若要使用Dynamic Media來設定資產篩選器，以用於非生產部署中的復寫，請遵循下列步驟：
 
 1. 在Experience Manager中，選取Experience Manager標誌以存取全域導覽主控台，然後導覽至&#x200B;**[!UICONTROL 工具]** > **[!UICONTROL 部署]** > **[!UICONTROL 復寫]** > **[!UICONTROL 作者代理程式]**。
 1. 在[作者上的代理程式]頁面上，選取&#x200B;**[!UICONTROL 預設代理程式（發佈）]**。
 1. 選取&#x200B;**[!UICONTROL 編輯]**。
 1. 在&#x200B;**[!UICONTROL 代理程式設定]**&#x200B;對話方塊的&#x200B;**[!UICONTROL 設定]**&#x200B;索引標籤中，勾選&#x200B;**[!UICONTROL 已啟用]**&#x200B;以開啟代理程式。
-1. 選取&#x200B;**[!UICONTROL 確定]**。
+1. Select **[!UICONTROL 確定]**。
 1. 在Experience Manager中，導覽至&#x200B;**[!UICONTROL 工具]** > **[!UICONTROL 一般]** > **[!UICONTROL CRXDE Lite]**。
 1. 在左側資料夾樹狀結構中，瀏覽至`/etc/replication/agents.author/dynamic_media_replication/jcr:content/damRenditionFilters`
 
@@ -830,9 +830,9 @@ Experience Manager 6.4和更新版本將此預設集儲存在`/conf/global/setti
 
    ![chlimage_1-513](assets/chlimage_1-4.png)
 
-   以上例為例，如果您只想復寫PTIFF （金字塔TIFF），則可以輸入`+cqdam,*`，其中包含所有以`cqdam`開頭的轉譯。 在此範例中，該轉譯為`cqdam.pyramid.tiff`。
+   使用上述範例，若要復寫PTIFF （金字塔TIFF），請輸入`+cqdam,*`，其中包含以`cqdam`開頭的所有轉譯。 在此範例中，該轉譯為`cqdam.pyramid.tiff`。
 
-   如果您只想復寫原始檔案，請輸入`+original`。
+   若要復寫原始檔案，請輸入`+original`。
 
 ## 正在設定Dynamic Media影像伺服器設定 {#configuring-dynamic-media-image-server-settings}
 
@@ -840,9 +840,9 @@ Experience Manager 6.4和更新版本將此預設集儲存在`/conf/global/setti
 
 >[!NOTE]
 >
->Dynamic Media在啟用[&#128279;](#enabling-dynamic-media)後立即運作。 不過，您可以選擇設定Dynamic Media影像伺服器，以符合特定規格或需求，進而微調您的安裝。
+>Dynamic Media在啟用[後立即運作](#enabling-dynamic-media)。 不過，您可以選擇設定Dynamic Media影像伺服器，以符合特定規格或需求，進而微調您的安裝。
 
-**先決條件** - *在*&#x200B;您設定Dynamic Media影像伺服器之前，請確定Windows®的VM包含Microsoft® Visual C++程式庫的安裝。 需要程式庫才能執行Dynamic Media影像伺服器。 您可以[在這裡](https://www.microsoft.com/en-us/download/details.aspx?id=26999)下載® Visual C++ 2010可轉散發套件(x64)。
+**先決條件** — 請確定您的Windows® VM包含執行Dynamic Media影像伺服器所需的Microsoft® Visual C++程式庫。 [在此下載® Visual C++ 2010可轉散發套件(x64)](https://www.microsoft.com/en-us/download/details.aspx?id=26999)。
 
 若要設定Dynamic Media影像伺服器設定：
 
@@ -895,11 +895,11 @@ Experience Manager 6.4和更新版本將此預設集儲存在`/conf/global/setti
 
 ![在CRXDE Lite中設定影像伺服器](assets/configimageservercrxdelite.png)
 
-您可以輸入新值來變更屬性的值，如下表所述。
+輸入新值以變更下表所述的屬性值。
 
 當您完成變更預設資訊清單時，在頁面的左上角，選取&#x200B;**[!UICONTROL 全部儲存]**。
 
-請確定您選取&#x200B;**[!UICONTROL 存取控制]**&#x200B;標籤（在[內容]標籤右側），然後將每個使用者和Dynamic-media復寫使用者的存取控制許可權設定為`jcr:read`。
+請確定您選取&#x200B;**[!UICONTROL 存取控制]**&#x200B;標籤（在[內容]標籤右側），然後將所有使用者和Dynamic-media復寫使用者的存取控制許可權設定為`jcr:read`。
 
 ![在CRXDE Lite中設定影像伺服器並設定存取控制標籤](assets/configimageservercrxdeliteaccesscontroltab.png)
 
@@ -907,14 +907,14 @@ Experience Manager 6.4和更新版本將此預設集儲存在`/conf/global/setti
 
 | 屬性 | 預設值 | 說明 |
 | --- | --- | --- |
-| `bkgcolor` | `FFFFFF` | 預設背景顏色。 RGB值，用來對不包含實際影像資料的回覆影像的任何區域進行填色。 另請參閱影像伺服API中的[BkgColor](https://experienceleague.adobe.com/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/attributes/r-bkgcolor.html?lang=zh-Hant#image-serving-api)。 |
-| `defaultpix` | `300,300` | 預設檢視大小。 如果要求未使用wid=、hei=或scl=明確指定檢視大小，則伺服器會將回覆影像限製為不得大於此寬度與高度。<br>指定為兩個大於或等於0的整數，並以逗號分隔。 寬度和高度（畫素）。 任一或兩個值都可以設為0，以保持不受限制。 不適用於巢狀/內嵌請求。<br>另請參閱「影像伺服API」中的[DefaultPix](https://experienceleague.adobe.com/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/attributes/r-defaultpix.html?lang=zh-Hant#image-serving-api)。<br>不過，您通常是使用檢視器預設集或影像預設集來傳遞資產。 Defaultpix僅適用於未使用檢視器預設集或影像預設集的資產。 |
-| `defaultthumbpix` | `100,100` | 預設縮圖大小。 用於縮圖要求(`req=tmb`)，而不是attribute：：DefaultPix。<br>伺服器限制回覆影像不得大於此寬度與高度。 如果縮圖要求(`req=tmb`)未明確指定大小，且未使用`wid=`、`hei=`或`scl=`明確指定檢視大小，則此動作為true。<br>指定為兩個整數（0或更大，以逗號分隔）。 寬度和高度（畫素）。 任一或兩個值都可以設為0，以保持不受限制。<br>不適用於巢狀/內嵌要求。<br>另請參閱影像伺服API中的[DefaultThumbPix](https://experienceleague.adobe.com/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/attributes/r-defaultthumbpix.html?lang=zh-Hant#image-serving-api)。 |
-| `expiration` | `36000000` | 預設使用者端快取存留時間。 提供預設過期時間間隔，以防止特定目錄記錄未包含有效的目錄：：過期值。<br>實數，0或更大。 從產生回覆資料到到期為止的毫秒數。 設為0可一律使回覆影像立即過期，以有效停用使用者端快取。 預設情況下，此值會設為10小時，這表示如果發佈新影像，則舊影像需要10小時才能離開使用者的快取。 如果您需要及早清除快取，請聯絡客戶支援。<br>另請參閱影像伺服API中的[有效期](https://experienceleague.adobe.com/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/attributes/r-expiration.html?lang=zh-Hant)。 |
-| `jpegquality` | `80` | 預設JPEG編碼屬性。 指定JPEG回覆影像的預設屬性。<br>整數與旗標，以逗號分隔。 第一個值在1到100的範圍內，並定義品質。 第二個值可以是0 （正常行為），或1 （停用JPEG編碼器採用的RGB色度向下取樣）。<br>另請參閱「影像伺服API」中的[JpegQuality](https://experienceleague.adobe.com/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/attributes/r-jpegquality.html?lang=zh-Hant#image-serving-api)。 |
-| `maxpix` | `2000,2000` | 回覆影像大小限制。 傳回給使用者端的最大回覆影像寬度和高度。<br>如果要求造成回覆影像的寬度或高度大於attribute：：MaxPix，伺服器會傳回錯誤。<br>另請參閱「影像伺服API」中的[MaxPix](https://experienceleague.adobe.com/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/attributes/r-maxpix.html?lang=zh-Hant#image-serving-api)。 |
-| `resmode` | `SHARP2` | 預設重新取樣模式。 指定用來縮放影像資料的預設重新取樣與內插屬性。<br>在要求中未指定`resMode=`時使用。<br>允許的值包括`BILIN`、`BICUB`或`SHARP2`。<br>列舉。 設定`bilin`為2，`bicub`為3，或`sharp2`內插模式為4。 使用`sharp2`以獲得最佳結果。<br>另請參閱影像伺服API中的[ResMode](https://experienceleague.adobe.com/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/attributes/r-is-cat-resmode.html?lang=zh-Hant#image-serving-api)。 |
-| `resolution` | `72` | 預設物件解析度。 提供預設的物件解析度，以防止特定目錄記錄未包含有效的catalog：：Resolution值。<br>實數，大於0。 通常以每英吋的畫素表示，但也可以使用其他單位，例如每米的畫素。<br>另請參閱影像伺服API中的[解析度](https://experienceleague.adobe.com/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/attributes/r-resolution.html?lang=zh-Hant#image-serving-api)。 |
+| `bkgcolor` | `FFFFFF` | 預設背景顏色。 RGB值，用來對不包含實際影像資料的回覆影像的任何區域進行填色。 另請參閱影像伺服API中的[BkgColor](https://experienceleague.adobe.com/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/attributes/r-bkgcolor.html#image-serving-api)。 |
+| `defaultpix` | `300,300` | 預設檢視大小。 如果要求未使用wid=、hei=或scl=明確指定檢視大小，則伺服器會將回覆影像限製為不得大於此寬度與高度。<br>指定為兩個大於或等於0的整數，並以逗號分隔。 寬度和高度（畫素）。 任一或兩個值都可以設為0，以保持不受限制。 不適用於巢狀/內嵌請求。<br>另請參閱「影像伺服API」中的[DefaultPix](https://experienceleague.adobe.com/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/attributes/r-defaultpix.html#image-serving-api)。<br>不過，您通常是使用檢視器預設集或影像預設集來傳遞資產。 Defaultpix僅適用於未使用檢視器預設集或影像預設集的資產。 |
+| `defaultthumbpix` | `100,100` | 預設縮圖大小。 用於縮圖要求(`req=tmb`)，而不是attribute：：DefaultPix。<br>伺服器限制回覆影像不得大於此寬度與高度。 如果縮圖要求(`req=tmb`)未明確指定大小，且未使用`wid=`、`hei=`或`scl=`明確指定檢視大小，則此動作為true。<br>指定為兩個整數（0或更大，以逗號分隔）。 寬度和高度（畫素）。 任一或兩個值都可以設為0，以保持不受限制。<br>不適用於巢狀/內嵌要求。<br>另請參閱影像伺服API中的[DefaultThumbPix](https://experienceleague.adobe.com/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/attributes/r-defaultthumbpix.html#image-serving-api)。 |
+| `expiration` | `36000000` | 預設使用者端快取存留時間。 提供預設過期時間間隔，以防止特定目錄記錄未包含有效的目錄：：過期值。<br>實數，0或更大。 從產生回覆資料到到期為止的毫秒數。 設為0可一律使回覆影像立即過期，以有效停用使用者端快取。 預設情況下，此值會設為10小時，這表示如果發佈新影像，則舊影像需要10小時才能離開使用者的快取。 如果您需要及早清除快取，請聯絡客戶支援。<br>另請參閱影像伺服API中的[有效期](https://experienceleague.adobe.com/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/attributes/r-expiration.html)。 |
+| `jpegquality` | `80` | 預設JPEG編碼屬性。 指定JPEG回覆影像的預設屬性。<br>整數與旗標，以逗號分隔。 第一個值在1到100的範圍內，並定義品質。 第二個值可以是0 （正常行為），或1 （停用JPEG編碼器採用的RGB色度向下取樣）。<br>另請參閱「影像伺服API」中的[JpegQuality](https://experienceleague.adobe.com/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/attributes/r-jpegquality.html#image-serving-api)。 |
+| `maxpix` | `2000,2000` | 回覆影像大小限制。 傳回給使用者端的最大回覆影像寬度和高度。<br>如果要求造成回覆影像的寬度或高度大於attribute：：MaxPix，伺服器會傳回錯誤。<br>另請參閱「影像伺服API」中的[MaxPix](https://experienceleague.adobe.com/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/attributes/r-maxpix.html#image-serving-api)。 |
+| `resmode` | `SHARP2` | 預設重新取樣模式。 指定用來縮放影像資料的預設重新取樣與內插屬性。<br>在要求中未指定`resMode=`時使用。<br>允許的值包括`BILIN`、`BICUB`或`SHARP2`。<br>列舉。 設定`bilin`為2，`bicub`為3，或`sharp2`內插模式為4。 使用`sharp2`以獲得最佳結果。<br>另請參閱影像伺服API中的[ResMode](https://experienceleague.adobe.com/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/attributes/r-is-cat-resmode.html#image-serving-api)。 |
+| `resolution` | `72` | 預設物件解析度。 提供預設的物件解析度，以防止特定目錄記錄未包含有效的catalog：：Resolution值。<br>實數，大於0。 通常以每英吋的畫素表示，但也可以使用其他單位，例如每米的畫素。<br>另請參閱影像伺服API中的[解析度](https://experienceleague.adobe.com/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/attributes/r-resolution.html#image-serving-api)。 |
 | `thumbnailtime` | `1%,11%,21%,31%,41%,51%,61%,71%,81%,91%` | 這些值代表視訊播放時間的快照，並傳遞至[encoding.com](https://www.encoding.com/)。 如需詳細資訊，請參閱[關於視訊縮圖](/help/assets/video.md#about-video-thumbnails-in-dynamic-media-hybrid-mode)。 |
 
 ## 設定Dynamic Media色彩管理 {#configuring-dynamic-media-color-management}
@@ -927,15 +927,15 @@ Adobe的色彩管理使用ICC （國際色彩聯盟）設定檔，這是由ICC�
 
 您可以使用CMYK、RGB或灰階輸出來設定Dynamic Media色彩管理及設定影像預設集。 請參閱[設定影像預設集](/help/assets/managing-image-presets.md)。
 
-進階使用案例可以使用手動設定`icc=`修飾元來明確選取輸出色彩設定檔：
+進階使用案例使用手動設定`icc=`修飾元來明確選取輸出色彩設定檔：
 
-* `icc` - [https://experienceleague.adobe.com/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/http-protocol-reference/command-reference/r-icc.html?lang=zh-Hant](https://experienceleague.adobe.com/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/http-protocol-reference/command-reference/r-icc.html?lang=zh-Hant)
+* `icc` - [https://experienceleague.adobe.com/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/http-protocol-reference/command-reference/r-icc.html](https://experienceleague.adobe.com/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/http-protocol-reference/command-reference/r-icc.html)
 
-* `iccEmbed` - [https://experienceleague.adobe.com/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/http-protocol-reference/command-reference/r-iccembed.html?lang=zh-Hant](https://experienceleague.adobe.com/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/http-protocol-reference/command-reference/r-iccembed.html?lang=zh-Hant)
+* `iccEmbed` - [https://experienceleague.adobe.com/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/http-protocol-reference/command-reference/r-iccembed.html](https://experienceleague.adobe.com/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/http-protocol-reference/command-reference/r-iccembed.html)
 
 >[!NOTE]
 >
->您必須安裝Software Distribution[&#128279;](https://experience.adobe.com/#/downloads/content/software-distribution/en/aem.html?package=/content/software-distribution/en/details.html/content/dam/aem/public/adobe/packages/cq630/featurepack/cq-6.3.0-featurepack-12445)的Feature Pack 12445，才能使用標準的Adobe色彩設定檔集。 所有Feature Pack和Service Pack都可在[軟體發佈](https://experience.adobe.com/#/downloads/content/software-distribution/en/aem.html)取得。 Feature Pack 12445提供Adobe的色彩設定檔。
+>您必須安裝Software Distribution](https://experience.adobe.com/#/downloads/content/software-distribution/en/aem.html?package=/content/software-distribution/en/details.html/content/dam/aem/public/adobe/packages/cq630/featurepack/cq-6.3.0-featurepack-12445)的[Feature Pack 12445，才能使用標準的Adobe色彩設定檔集。 所有Feature Pack和Service Pack都可在[軟體發佈](https://experience.adobe.com/#/downloads/content/software-distribution/en/aem.html)取得。 Feature Pack 12445提供Adobe的色彩設定檔。
 
 
 ### 安裝Feature Pack 12445 {#installing-feature-pack}
@@ -979,55 +979,55 @@ Adobe的色彩管理使用ICC （國際色彩聯盟）設定檔，這是由ICC�
       <td><strong>說明</strong></td>
    </tr>
    <tr>
-      <td><a href="https://experienceleague.adobe.com/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/attributes/r-iccprofilergb.html?lang=zh-Hant">iccprofilergb</a></td>
+      <td><a href="https://experienceleague.adobe.com/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/attributes/r-iccprofilergb.html">iccprofilergb</a></td>
       <td>字串</td>
       <td>&lt;empty&gt;</td>
       <td>預設RGB色彩設定檔的名稱。</td>
    </tr>
    <tr>
-      <td><a href="https://experienceleague.adobe.com/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/attributes/r-iccprofilecmyk.html?lang=zh-Hant">iccprofilecmyk</a></td>
+      <td><a href="https://experienceleague.adobe.com/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/attributes/r-iccprofilecmyk.html">iccprofilecmyk</a></td>
       <td>字串</td>
       <td>&lt;empty&gt;</td>
       <td>預設CMYK色彩設定檔的名稱。</td>
    </tr>
    <tr>
-      <td><a href="https://experienceleague.adobe.com/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/attributes/r-iccprofilegray.html?lang=zh-Hant">iccprofilegray</a></td>
+      <td><a href="https://experienceleague.adobe.com/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/attributes/r-iccprofilegray.html">iccprofilegray</a></td>
       <td>字串</td>
       <td>&lt;empty&gt;</td>
       <td>預設灰階色彩設定檔的名稱。</td>
    </tr>
    <tr>
-      <td><a href="https://experienceleague.adobe.com/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/attributes/r-iccprofilesrcrgb.html?lang=zh-Hant">iccprofilesrcrgb</a></td>
+      <td><a href="https://experienceleague.adobe.com/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/attributes/r-iccprofilesrcrgb.html">iccprofilesrcrgb</a></td>
       <td>字串</td>
       <td>&lt;empty&gt;</td>
       <td>用於沒有內嵌色彩設定檔的RGB影像的預設RGB色彩設定檔名稱</td>
    </tr>
    <tr>
-      <td><a href="https://experienceleague.adobe.com/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/attributes/r-iccprofilesrccmyk.html?lang=zh-Hant">iccprofilescmyk</a></td>
+      <td><a href="https://experienceleague.adobe.com/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/attributes/r-iccprofilesrccmyk.html">iccprofilescmyk</a></td>
       <td>字串</td>
       <td>&lt;empty&gt;</td>
       <td>用於沒有內嵌色彩設定檔的CMYK影像的預設CMYK色彩設定檔名稱。</td>
    </tr>
    <tr>
-      <td><a href="https://experienceleague.adobe.com/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/attributes/r-iccprofilesrcgray.html?lang=zh-Hant">iccprofilesrcgray</a></td>
+      <td><a href="https://experienceleague.adobe.com/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/attributes/r-iccprofilesrcgray.html">iccprofilesrcgray</a></td>
       <td>字串</td>
       <td>&lt;empty&gt;</td>
       <td>用於沒有內嵌色彩設定檔的CMYK影像的預設灰階色彩設定檔名稱。</td>
    </tr>
    <tr>
-      <td><a href="https://experienceleague.adobe.com/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/attributes/r-iccblackpointcompensation.html?lang=zh-Hant">iccblackpointcompensation</a></td>
+      <td><a href="https://experienceleague.adobe.com/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/attributes/r-iccblackpointcompensation.html">iccblackpointcompensation</a></td>
       <td>布林值</td>
       <td>真</td>
       <td>指定在色彩校正期間是否進行黑點補償。 Adobe建議開啟此設定。</td>
    </tr>
    <tr>
-      <td><a href="https://experienceleague.adobe.com/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/attributes/r-iccdither.html?lang=zh-Hant">iccdither</a></td>
+      <td><a href="https://experienceleague.adobe.com/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/attributes/r-iccdither.html">iccdither</a></td>
       <td>布林值</td>
       <td>假</td>
       <td>指定色彩校正期間是否執行遞色。</td>
    </tr>
    <tr>
-      <td><a href="https://experienceleague.adobe.com/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/attributes/r-iccrenderintent.html?lang=zh-Hant">iccrenderintent</a></td>
+      <td><a href="https://experienceleague.adobe.com/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/attributes/r-iccrenderintent.html">iccrenderintent</a></td>
       <td>字串</td>
       <td>相對值</td>
       <td><p>指定演算色彩比對方式。 可接受的值為： <strong>感應式、相對、飽和度、絕對。</strong><i></i>Adobe建議使用<strong>相對</strong><i></i>作為預設值。</p> </td>
@@ -1213,16 +1213,16 @@ Adobe的色彩管理使用ICC （國際色彩聯盟）設定檔，這是由ICC�
    </tbody>
    </table>
 
-1. 選取&#x200B;**[!UICONTROL 全部儲存]**。
+1. Select **[!UICONTROL 全部儲存]**。
 
-例如，您可以將&#x200B;**[!UICONTROL iccprofilegb]**&#x200B;設定為`sRGB`，並將&#x200B;**[!UICONTROL iccprofilecmyk]**&#x200B;設定為&#x200B;**[!UICONTROL WebCoated]**。
+例如，將&#x200B;**[!UICONTROL iccprofilegb]**&#x200B;設定為`sRGB`，並將&#x200B;**[!UICONTROL iccprofilecmyk]**&#x200B;設定為&#x200B;**[!UICONTROL WebCoated]**。
 
-這麼做會執行下列動作：
+這樣做會執行下列動作：
 
 * 啟用RGB和CMYK影像的色彩校正。
 * 沒有色彩設定檔的RGB影像會假設在&#x200B;*sRGB*&#x200B;色域中。
 * 沒有色彩設定檔的CMYK影像被假設為&#x200B;*WebCoated*&#x200B;色域。
-* 傳回RGB輸出的動態轉譯會以*sRGB *色域傳回。
+* 傳回RGB輸出的動態轉譯，以&#x200B;*sRGB*&#x200B;色域傳回。
 * 傳回CMYK輸出的動態轉譯，在&#x200B;*WebCoated*&#x200B;色域中傳回。
 
 ## 傳遞Assets {#delivering-assets}
@@ -1243,28 +1243,28 @@ Adobe的色彩管理使用ICC （國際色彩聯盟）設定檔，這是由ICC�
   </tr>
   <tr>
    <td>複製檢視器URL</td>
-   <td><p>「複製URL」對話方塊會顯示類似以下的URL （URL僅供示範之用）：</p> <p><code>https://PUBLISHNODE/etc/dam/viewers/s7viewers/html5/BasicZoomViewer.html?asset=/content/dam/path/to/Image.jpg&config=/conf/global/settings/dam/dm/presets/viewer/Zoom_dark&serverUrl=https://IMAGESERVICEPUBLISHNODE/is/image/&contentRoot=%2F</code></p> <p>其中<code>PUBLISHNODE</code>參考一般Experience Manager發佈節點，<code>IMAGESERVICEPUBLISHNODE</code>參考影像服務URL。</p> <p>另請參閱<a href="/help/assets/delivering-dynamic-media-assets.md">傳遞Dynamic Media Assets</a>。</p> </td>
+   <td><p>「複製URL」對話方塊會顯示類似以下的URL （URL僅供示範之用）：</p> <p><code>https://PUBLISHNODE/etc/dam/viewers/s7viewers/html5/BasicZoomViewer.html?asset=/content/dam/path/to/Image.jpg&amp;config=/conf/global/settings/dam/dm/presets/viewer/Zoom_dark&amp;serverUrl=https://IMAGESERVICEPUBLISHNODE/is/image/&amp;contentRoot=%2F</code></p> <p>其中<code>PUBLISHNODE</code>參考一般Experience Manager發佈節點，<code>IMAGESERVICEPUBLISHNODE</code>參考影像服務URL。</p> <p>另請參閱<a href="/help/assets/delivering-dynamic-media-assets.md">傳遞Dynamic Media Assets</a>。</p> </td>
   </tr>
   <tr>
    <td>複製檢視器的內嵌程式碼</td>
    <td><p>複製內嵌程式碼對話方塊會顯示類似下列的程式碼片段（程式碼範例僅供示範之用）：</p> <p><code class="code">&lt;style type="text/css"&gt;
-       &#x200B;#s7basiczoom_div.s7basiczoomviewer&lbrace;
+       #s7basiczoom_div.s7basiczoomviewer{
        width:100%;
        height:auto;
-       &rbrace;
+       }
        &lt;/style&gt;
        &lt;script
        type="text/javascript" src="https://PUBLISHNODE/etc/dam/viewers/s7viewers/html5/js/BasicZoomViewer.js"&gt;&lt;/script&gt;
        &lt;div id="s7basiczoom_div"&gt;&lt;/div&gt;
        &lt;script type="text/javascript"&gt;
-       var s7basiczoomviewer = new s7viewers.BasicZoomViewer(&lbrace;
+       var s7basiczoomviewer = new s7viewers.BasicZoomViewer({
        "containerId" : "s7basiczoom_div",
-       "params" : &lbrace;
+       "params" : {
        "serverurl" : "https://IMAGESERVICEPUBLISHNODE/is/image/",
        "contenturl" : "https://PUBLISHNODE/",
        "config" : "/conf/global/settings/dam/dm/presets/viewer/Zoom_dark",
-       "asset" : "/content/dam/path/to/Image.jpg" &rbrace;
-       &rbrace;).init();
+       "asset" : "/content/dam/path/to/Image.jpg" }
+       }).init();
        &lt;/script&gt;</code></p> <p>其中<code>PUBLISHNODE</code>參考一般Experience Manager發佈節點，<code>IMAGESERVICEPUBLISHNODE</code>參考影像服務URL。</p> <p>另請參閱<a href="/help/assets/delivering-dynamic-media-assets.md">傳遞Dynamic Media Assets</a>。</p> </td>
   </tr>
  </tbody>
