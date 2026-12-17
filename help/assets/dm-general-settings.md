@@ -2,6 +2,7 @@
 title: 設定Dynamic Media一般設定
 description: 瞭解如何在Dynamic Media中管理一般設定。 您可以在此處設定您的發佈伺服器名稱和原始伺服器名稱，並設定影像覆寫選項。 此外，還有預設的影像遮色片銳利化上傳選項，以及您希望如何處理PostScript、Adobe Photoshop、PDF和Adobe Illustrator檔案的上傳選項。
 feature: Image Profiles
+contentOwner: Rick Brough
 role: User, Admin
 mini-toc-levels: 4
 solution: Experience Manager, Experience Manager Assets
@@ -22,7 +23,7 @@ role_v2:
     internal-label: User
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
-source-git-commit: 9838097ade4eecd06a48f6ab318cc4ad1771c33d
+source-git-commit: fd86c6733840de58b5a69d6aa612bb4dc9f3d0af
 workflow-type: tm+mt
 source-wordcount: '2525'
 ht-degree: 0%
@@ -31,7 +32,7 @@ ht-degree: 0%
 
 設定&#x200B;**[!UICONTROL Dynamic Media一般設定]**&#x200B;僅適用於下列情況：
 
-* 您正在以Scene7模式執行Dynamic Media。 請參閱[在Scene7模式中啟用Dynamic Media &#x200B;](/help/assets/config-dms7.md#enabling-dynamic-media-in-scene-mode)。
+* 您正在以Scene7模式執行Dynamic Media。 請參閱[在Scene7模式中啟用Dynamic Media ](/help/assets/config-dms7.md#enabling-dynamic-media-in-scene-mode)。
 * 您有&#x200B;*現有* **[!UICONTROL Dynamic Media設定]** （在&#x200B;**[!UICONTROL 雲端服務]**）。 請參閱[在雲端服務中建立Dynamic Media設定](/help/assets/config-dms7.md#configuring-dynamic-media-cloud-services)。
 * 您是具有管理許可權的Experience Manager系統管理員。
 
@@ -62,7 +63,7 @@ Dynamic Media發佈設定頁面會建立預設設定，用來決定如何從Adob
    * [Adobe Illustrator](#illustrator-tab)索引標籤
 
    ![Dynamic Media一般設定頁面](/help/assets/assets-dm/dm-general-settings.png)
-   *Dynamic Media一般設定頁面，已選取&#x200B;**[!UICONTROL 影像編輯]**&#x200B;標籤。*<br><br>
+   *Dynamic Media一般設定頁面，已選取&#x200B;**[!UICONTROL 影像編輯]**標籤。*<br><br>
 
 1. 完成後，在頁面的右上角附近，選取&#x200B;**[!UICONTROL 儲存]**。
 
@@ -96,7 +97,7 @@ Dynamic Media發佈設定頁面會建立預設設定，用來決定如何從Adob
 
   控制任何現有手動裁切定義的保留。
 
-  另請參閱Dynamic Media檢視器參考指南中的[UploadPostJob](https://experienceleague.adobe.com/docs/dynamic-media-developer-resources/image-production-api/data-types/r-upload-post-job.html?lang=zh-Hant)和[ReprocessAssetsJob](https://experienceleague.adobe.com/docs/dynamic-media-developer-resources/image-production-api/data-types/r-reprocess-assets-job.html?lang=zh-Hant)中的`preserveCrop`。
+  另請參閱Dynamic Media檢視器參考指南中的[UploadPostJob](https://experienceleague.adobe.com/docs/dynamic-media-developer-resources/image-production-api/data-types/r-upload-post-job.html)和[ReprocessAssetsJob](https://experienceleague.adobe.com/docs/dynamic-media-developer-resources/image-production-api/data-types/r-reprocess-assets-job.html)中的`preserveCrop`。
 
 ## 預設上傳選項 {#default-upload-options}
 
