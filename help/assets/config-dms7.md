@@ -24,23 +24,23 @@ role_v2:
     internal-label: User
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
-source-git-commit: 2e690827bfa8f3d8227860de4efb802758ae0095
+source-git-commit: 8195d9ca3e7bf4beda02a52a0c1c4fc191e300cf
 workflow-type: tm+mt
-source-wordcount: '6652'
-ht-degree: 4%
+source-wordcount: '6526'
+ht-degree: 3%
 ---
 # 設定Dynamic Media - Scene7模式{#configuring-dynamic-media-scene-mode}
 
-如果您針對不同環境（例如開發、測試和生產）使用Adobe Experience Manager設定，請針對其中每個環境設定Dynamic Media雲端服務。
+如果您在不同的環境中使用Adobe Experience Manager，請為每個環境設定Dynamic Media雲端服務。
 
 ## Dynamic Media - Scene7模式的架構圖 {#architecture-diagram-of-dynamic-media-scene-mode}
 
 下列架構圖表說明Dynamic Media - Scene7模式的運作方式。
 
-透過新架構，Experience Manager負責主要來源資產，以及與Dynamic Media同步，以處理及發佈資產：
+透過新架構，Experience Manager負責主要來源資產並與Dynamic Media同步，以處理及發佈資產：
 
 1. 主要來源資產上傳至Experience Manager後，會複製到Dynamic Media。 屆時，Dynamic Media會處理所有資產處理和轉譯產生作業，例如視訊編碼和影像的動態變體。
-(在Dynamic Media - Scene7模式中，預設的上傳檔案大小為2 GB以下。 若要啟用最多15 GB的2 GB上傳檔案大小，請參閱[（選用）設定Dynamic Media - Scene7模式以上傳大於2 GB的資產](#optional-config-dms7-assets-larger-than-2gb)。)
+(動態媒體 — Scene7模式預設為2 GB以下。 若要啟用最多15 GB的上傳，請參閱[&#x200B; （選用）設定Dynamic Media - Scene7模式以上傳大於2 GB](#optional-config-dms7-assets-larger-than-2gb)的資產。)
 1. 產生轉譯後，Experience Manager可以安全地存取及預覽遠端Dynamic Media轉譯（不會將二進位檔傳回Experience Manager執行個體）。
 1. 內容準備好發佈並核准後，就會觸發Dynamic Media服務，將內容推送至傳遞伺服器，並在CDN （內容傳遞網路）快取內容。
 
@@ -48,7 +48,7 @@ ht-degree: 4%
 
 >[!IMPORTANT]
 >
->下列功能清單需要您使用Adobe Experience Manager - Dynamic Media隨附的現成可用CDN。 這些功能不支援任何其他自訂CDN。
+>下列功能清單需要您使用Adobe Experience Manager - Dynamic Media隨附的標準CDN。 這些功能不支援任何其他自訂CDN。
 >
 >* [智慧型影像](/help/assets/imaging-faq.md)
 >* [快取失效](/help/assets/invalidate-cdn-cache-dynamic-media.md)
@@ -59,13 +59,13 @@ ht-degree: 4%
 
 ## 在Scene7模式下啟用Dynamic Media {#enabling-dynamic-media-in-scene-mode}
 
-[Dynamic Media](https://business.adobe.com/tw/products/experience-manager/assets/dynamic-media.html)預設為停用。 若要利用Dynamic Media功能，您必須啟用它。
+Adobe預設會停用[Dynamic Media](https://business.adobe.com/tw/products/experience-manager/assets/dynamic-media.html)。 若要使用Dynamic Media功能，您必須啟用它。
 
 >[!WARNING]
 >
->Dynamic Media - Scene7模式僅適用於&#x200B;*Experience Manager作者執行個體*。 因此，您必須在Experience Manager Author執行個體上設定`runmode=dynamicmedia_scene7`，*而非* Experience Manager Publish執行個體。
+>Dynamic Media - Scene7模式僅適用於&#x200B;*Experience Manager作者執行個體*。 因此，您必須在Experience Manager作者執行個體上設定`runmode=dynamicmedia_scene7`，而不是在Experience Manager發佈執行個體上設定。
 
-若要啟用Dynamic Media，請在終端機視窗中輸入下列內容（使用的範例連線埠為4502），從命令列使用`dynamicmedia_scene7`執行模式啟動Experience Manager：
+若要啟用Dynamic Media，請在終端機視窗中輸入下列內容（使用的範例連線埠為4502），從命令列使用`dynamicmedia_scene7`執行模式設定Experience Manager：
 
 ```shell {.line-numbers}
 java -Xms4096m -Xmx4096m -Doak.queryLimitInMemory=500000 -Doak.queryLimitReads=500000 -jar cq-quickstart-6.5.0.jar -gui -r author,dynamicmedia_scene7 -p 4502
@@ -91,7 +91,7 @@ Experience Manager Dynamic Media從6.3升級至6.4或6.5時，現在包含零停
 
 功能套件18912的安裝是&#x200B;*選擇性*。
 
-Feature Pack 18912可讓您透過FTP大量擷取資產，或在Experience Manager上將資產從Dynamic Media — 混合模式或Dynamic Media Classic移轉至Dynamic Media - Scene7模式。 可從[Adobe Professional Services](https://business.adobe.com/tw/customers/consulting-services/main.html)取得。
+Feature Pack 18912可讓您透過FTP大量擷取資產，或將資產從Dynamic Media — 混合或Dynamic Media Classic移轉至Experience Manager上的Dynamic Media - Scene7模式。 可從[Adobe Professional Services](https://business.adobe.com/tw/customers/consulting-services/main.html)取得。
 
 如需詳細資訊，請參閱[安裝Feature Pack 18912以進行大量資產移轉](/help/assets/bulk-ingest-migrate.md)。
 
@@ -107,9 +107,9 @@ Feature Pack 18912可讓您透過FTP大量擷取資產，或在Experience Manage
 
 1. 在Experience Manager作者模式中，選取Experience Manager標誌以存取全域導覽主控台，並選取「工具」圖示，然後前往&#x200B;**[!UICONTROL 雲端服務]** > **[!UICONTROL Dynamic Media設定]**。
 1. 在[Dynamic Media設定瀏覽器]頁面的左窗格中，選取&#x200B;**[!UICONTROL 全域]** （不要選取&#x200B;**[!UICONTROL 全域]**&#x200B;左側的資料夾圖示），然後選取&#x200B;**[!UICONTROL 建立]**。
-1. 在&#x200B;**[!UICONTROL 建立Dynamic Media設定]**&#x200B;頁面上，輸入標題、Dynamic Media帳戶電子郵件地址、密碼，然後選取您的地區。 此資訊由Adobe在布建電子郵件中提供給您。 如果您沒有收到電子郵件，請聯絡Adobe客戶支援。
+1. 在&#x200B;**[!UICONTROL 建立Dynamic Media設定]**&#x200B;頁面上，輸入標題、Dynamic Media帳戶電子郵件地址、密碼，然後選取您的地區。 Adobe會在布建電子郵件中提供此資訊。 如果您沒有收到電子郵件，請聯絡Adobe客戶支援。
 
-   選取&#x200B;**[!UICONTROL 連線至Dynamic Media]**。
+   Select **[!UICONTROL 連線至Dynamic Media]**。
 
 1. 在&#x200B;**[!UICONTROL 變更密碼]**&#x200B;對話方塊的&#x200B;**[!UICONTROL 新密碼]**&#x200B;欄位中，輸入包含8-25個字元的新密碼。 密碼至少必須包含下列其中一項：
 
@@ -120,13 +120,13 @@ Feature Pack 18912可讓您透過FTP大量擷取資產，或在Experience Manage
 
    **[!UICONTROL 目前密碼]**&#x200B;欄位是刻意預先填入且隱藏在互動中。
 
-   如有必要，您可以選取密碼眼睛圖示來顯示密碼，以檢查您已輸入或重新輸入的密碼的拼字。 再次選取圖示以隱藏密碼。
+   如有需要，您可以選取密碼圖示以顯示密碼，以檢查您已輸入或重新輸入的密碼的拼字。 Select會再次顯示圖示以隱藏密碼。
 
 1. 在&#x200B;**[!UICONTROL 重複密碼]**&#x200B;欄位中，重新輸入新密碼，然後選取&#x200B;**[!UICONTROL 完成]**。
 
    當您在&#x200B;**[!UICONTROL 建立Dynamic Media設定]**&#x200B;頁面的右上角選取「**[!UICONTROL 儲存]**」時，新密碼便會儲存。
 
-   如果您在&#x200B;**[!UICONTROL 變更密碼]**&#x200B;對話方塊中選取&#x200B;**[!UICONTROL 取消]**，當您儲存新建立的Dynamic Media組態時，仍必須輸入新密碼。
+   如果您在&#x200B;**[!UICONTROL 變更密碼]**&#x200B;對話方塊中選取&#x200B;**[!UICONTROL 取消]**，則儲存新的Dynamic Media組態時仍必須輸入新密碼。
 
    另請參閱[變更Dynamic Media密碼](#change-dm-password)。
 
@@ -145,7 +145,7 @@ Feature Pack 18912可讓您透過FTP大量擷取資產，或在Experience Manage
 
    * **[!UICONTROL 發佈Assets]** — 您可以從下列三個選項中選擇：
      * **[!UICONTROL 立即]**&#x200B;表示上傳資產時，系統會內嵌資產並立即提供URL/內嵌。 發佈資產不需要使用者介入。
-     * **[!UICONTROL 啟動時]**&#x200B;表示您必須先明確發佈資產，才能提供URL/內嵌連結。<br><!-- CQDOC-17478, Added March 9, 2021-->從Experience Manager 6.5.8開始，Experience Manager發佈執行個體僅會在&#x200B;**[!UICONTROL 啟動時]**&#x200B;發佈模式中反映正確的Dynamic Media中繼資料值，例如`dam:scene7Domain`和`dam:scene7FileStatus`。 前往Sling設定管理員。 尋找`Scene7ActivationJobConsumer Component`的設定或建立新的設定)。 選取&#x200B;**[!UICONTROL Dynamic Media發佈後復寫中繼資料]**&#x200B;核取方塊，然後選取&#x200B;**[!UICONTROL 儲存]**。
+     * **[!UICONTROL 啟動時]**&#x200B;表示您必須先明確發佈資產，才能提供URL/內嵌連結。<br><!-- CQDOC-17478, Added March 9, 2021-->從Experience Manager 6.5.8開始，Experience Manager發佈執行個體僅會在&#x200B;**[!UICONTROL 啟動時]**&#x200B;發佈模式中反映正確的Dynamic Media中繼資料值，例如`dam:scene7Domain`和`dam:scene7FileStatus`。 前往Sling設定管理員。 尋找`Scene7ActivationJobConsumer Component`的設定或建立新的設定)。 Select核取方塊&#x200B;**[!UICONTROL 在Dynamic Media發佈後復寫中繼資料]**，然後選取&#x200B;**[!UICONTROL 儲存]**。
 
        ![在Dynamic Media發佈後復寫中繼資料核取方塊](assets-dm/replicate-metadata-setting.png)
 
@@ -157,7 +157,7 @@ Feature Pack 18912可讓您透過FTP大量擷取資產，或在Experience Manage
    * **[!UICONTROL 同步處理所有內容]** - <!-- NEW OPTION, CQDOC-15371, Added March 4, 2020-->預設為選取。 如果您想要選擇性地在同步至Dynamic Media時包含或排除資產，請取消選取此選項。 取消選取此選項可讓您從下列兩個Dynamic Media同步模式中選擇：
 
    * **[!UICONTROL Dynamic Media同步模式]**
-     * **[!UICONTROL 預設為啟用]** — 除非您特別標籤要排除的資料夾，否則預設會將設定套用至所有資料夾。<!-- you can then deselect the folders that you do not want the configuration applied to.-->
+     * **[!UICONTROL 預設為啟用]** — 除非您特別標籤要排除的資料夾，否則系統預設會將設定套用至所有資料夾。<!-- you can then deselect the folders that you do not want the configuration applied to.-->
      * **[!UICONTROL 預設為停用]** — 在您明確標示選取的資料夾以同步處理至Dynamic Media之前，此設定不會套用至任何資料夾。
        若要將選取的資料夾標示為同步處理至Dynamic Media，請選取資產資料夾，然後在工具列上選取&#x200B;**[!UICONTROL 屬性]**。 在&#x200B;**[!UICONTROL 詳細資料]**&#x200B;標籤的&#x200B;**[!UICONTROL Dynamic Media同步模式]**&#x200B;下拉式清單中，從下列三個選項中選擇。 完成後，選取&#x200B;**[!UICONTROL 儲存]**。 *請記住：如果您先前選取&#x200B;**[!UICONTROL 同步所有內容]**，則無法使用這三個選項。* 另請參閱[在Dynamic Media](/help/assets/selective-publishing.md)的資料夾層級使用選擇性發佈。
        * **[!UICONTROL 已繼承]** — 資料夾上沒有明確的同步值；而是從資料夾的其中一個上階資料夾或雲端設定中的預設模式繼承同步值。 繼承的詳細狀態會透過工具提示顯示。
@@ -171,9 +171,9 @@ Feature Pack 18912可讓您透過FTP大量擷取資產，或在Experience Manage
    >資產啟動後，所有更新都會立即上線發佈至S7傳送。
 
 1. 選取「**[!UICONTROL 儲存]**」。
-1. 為了在Dynamic Media內容發佈之前安全地預覽內容，Experience Manager Author使用權杖型驗證，因此Experience Manager Author預設會預覽Dynamic Media內容。 不過，您可以「允許列出」更多IP，讓使用者存取安全地預覽內容。 若要在Experience Manager中設定此動作，請參閱[設定影像伺服器的Dynamic Media發佈設定 — 安全性索引標籤](/help/assets/dm-publish-settings.md#security-tab)。
+1. 為了在Dynamic Media內容發佈之前安全地預覽該內容，Experience Manager Author使用權杖型驗證；因此，Experience Manager Author預設會預覽Dynamic Media內容。 不過，您可以「允許列出」更多IP，讓使用者存取安全地預覽內容。 若要在Experience Manager中設定此動作，請參閱[設定影像伺服器的Dynamic Media發佈設定 — 安全性索引標籤](/help/assets/dm-publish-settings.md#security-tab)。
 
-如果您想進一步自訂設定，例如啟用ACL （存取控制清單）許可權，您可以選擇在Dynamic Media - Scene7模式[&#128279;](#optional-configuring-advanced-settings-in-dynamic-media-scene-mode)的 （選擇性）設定進階設定下完成任何工作。
+若要自訂設定，例如啟用ACL許可權，請完成[&#x200B; （選擇性）在Dynamic Media - Scene7模式](#optional-configuring-advanced-settings-in-dynamic-media-scene-mode)中設定進階設定下的工作。
 
 <!--
 1. To securely preview Dynamic Media content before it gets published, Experience Manager uses token-based validation and hence Experience Manager Author previews Dynamic Media content by default. However, you can *allowlist* more IPs to provide users access to securely preview content. To set up this action in Experience Manager, see [Configure Dynamic Media Publish Setup for Image Server - Security tab](/help/assets/dm-publish-settings.md#security-tab).     * In Experience Manager Author mode, select the Experience Manager logo to access the global navigation console.
@@ -198,7 +198,7 @@ Dynamic Media中的密碼到期日設為目前系統日期起的100年。
 * 數字
 * 特殊字元： `# $ & . - _ : { }`
 
-如有必要，您可以選取密碼眼睛圖示來顯示密碼，以檢查您已輸入或重新輸入的密碼的拼字。 再次選取圖示以隱藏密碼。
+如有需要，您可以選取密碼圖示以顯示密碼，以檢查您已輸入或重新輸入的密碼的拼字。 Select會再次顯示圖示以隱藏密碼。
 
 當您在&#x200B;**[!UICONTROL 編輯Dynamic Media設定]**&#x200B;頁面的右上角選取&#x200B;**[!UICONTROL 儲存]**&#x200B;時，變更的密碼便會儲存。
 
@@ -228,9 +228,9 @@ Dynamic Media中的密碼到期日設為目前系統日期起的100年。
 
 * [（選用） Dynamic Media - Scene7模式設定的設定與設定](#optional-setup-and-configuration-of-dynamic-media-scene7-mode-settings)
 
-* [（可選）調整Dynamic Media - Scene7模式的效能](#optional-tuning-the-performance-of-dynamic-media-scene-mode)
+* [（選用）最佳化Dynamic Media - Scene7模式的效能](#optional-tuning-the-performance-of-dynamic-media-scene-mode)
 
-* [（可選）篩選要複製的資產](#optional-filtering-assets-for-replication)
+* [（選用）篩選Assets以進行復寫](#optional-filtering-assets-for-replication)
 
 ### （選用）在Dynamic Media - Scene7模式下啟用存取控制清單許可權 {#optional-enable-acl}
 
@@ -246,7 +246,7 @@ Dynamic Media中的密碼到期日設為目前系統日期起的100年。
 
    ![2019-08-02_16-17-29](assets/2019-08-02_16-17-29.png)
 
-1. 在頁面上，捲動至名稱&#x200B;*Adobe CQ Scene7 PlatformServer*。
+1. 在頁面上，向下捲動至名稱&#x200B;*Adobe CQ Scene7 PlatformServer*。
 
 1. 在名稱的右側，選取鉛筆圖示（**[!UICONTROL 編輯組態值]**）。
 
@@ -265,7 +265,7 @@ Dynamic Media中的密碼到期日設為目前系統日期起的100年。
 
 如果您打算使用此功能，請注意下列必要條件和要點：
 
-* 您必須以Dynamic Media - Scene7模式執行Experience Manager 6.5 LTS。
+* 在Dynamic Media - Scene7模式下執行Experience Manager 6.5 LTS。
 * 僅&#x200B;[*Managed Services*](https://business.adobe.com/tw/products/experience-manager/managed-services.html)客戶支援此大型上傳功能。
 * 請確定您的Experience Manager執行個體已設定Amazon S3或Microsoft® Azure Blob儲存空間。
 
@@ -278,7 +278,7 @@ Dynamic Media中的密碼到期日設為目前系統日期起的100年。
   若要啟用直接二進位存取下載，請在資料存放區組態中設定屬性`presignedHttpDownloadURIExpirySeconds > 0`。 值應該要夠長，才能下載較大的二進位檔，並且可能還要重試。
 
 * 不會上傳大於15 GB的Assets。 （大小限制是在下方的步驟8中設定。）
-* 在資料夾上觸發&#x200B;**[!UICONTROL Dynamic Media重新處理]**&#x200B;資產工作流程時，它會重新處理任何已與Dynamic Media公司同步的大型資產。 不過，如果資料夾中尚未同步任何大型資產，系統不會上傳資產。 因此，若要同步Dynamic Media中現有的大型資產，您可以對個別資產執行&#x200B;**[!UICONTROL Dynamic Media重新處理]**&#x200B;資產工作流程。
+* 在資料夾上觸發&#x200B;**[!UICONTROL Dynamic Media重新處理]** Assets工作流程時，它會重新處理任何已與Dynamic Media公司同步的大型資產。 不過，如果資料夾中尚未同步任何大型資產，系統就不會上傳資產。 因此，若要同步Dynamic Media中現有的大型資產，您可以對個別資產執行&#x200B;**[!UICONTROL Dynamic Media重新處理]** Assets工作流程。
 
 **若要設定Dynamic Media - Scene7模式以上傳大於2 GB的資產：**
 
@@ -317,7 +317,7 @@ Dynamic Media中的密碼到期日設為目前系統日期起的100年。
 
 1. 在CRXDE Lite視窗的左上角附近，選取&#x200B;**[!UICONTROL 全部儲存]**。
 
-   *現在執行下列動作，設定Adobe Granite工作流程外部處理作業處理常式的逾時：*
+   *執行下列動作，設定Adobe Granite工作流程外部處理作業處理常式的逾時：*
 
 1. 在Experience Manager中，選取Experience Manager標誌以存取全域導覽主控台。
 1. 執行下列其中一項：
@@ -334,7 +334,7 @@ Dynamic Media中的密碼到期日設為目前系統日期起的100年。
 
 1. 在對話方塊的右下角，選取&#x200B;**[!UICONTROL 儲存]**。
 
-   *現在執行下列動作，設定Scene7直接二進位上傳程式步驟的逾時：*
+   *執行下列動作，設定Scene7直接二進位上傳程式步驟的逾時：*
 
 1. 在Experience Manager中，選取Experience Manager標誌以存取全域導覽主控台。
 1. 導覽至&#x200B;**[!UICONTROL 工具]** > **[!UICONTROL 工作流程]** > **[!UICONTROL 模型]**。
@@ -342,8 +342,8 @@ Dynamic Media中的密碼到期日設為目前系統日期起的100年。
 1. 在工具列上，選取&#x200B;**[!UICONTROL 編輯]**。
 1. 在工作流程頁面上，按兩下&#x200B;**[!UICONTROL Scene7直接二進位上傳]**&#x200B;程式步驟。
 1. 在「**[!UICONTROL 步驟屬性]**」對話方塊的「**[!UICONTROL 一般]**」標籤下方的「**[!UICONTROL 進階設定]**」標題的「**[!UICONTROL 逾時]**」欄位中，輸入`18000`秒（5小時）的值。 預設值為`3600`秒（一小時）。
-1. 選取&#x200B;**[!UICONTROL 確定]**。
-1. 選取&#x200B;**[!UICONTROL 同步]**。
+1. Select **[!UICONTROL 確定]**。
+1. Select **[!UICONTROL 同步]**。
 1. 對&#x200B;**[!UICONTROL DAM更新資產]**&#x200B;工作流程模型和&#x200B;**[!UICONTROL 動態媒體重新處理]**&#x200B;工作流程模型重複步驟14至21。
 
 ### （選用） Dynamic Media - Scene7模式設定的設定與設定 {#optional-setup-and-configuration-of-dynamic-media-scene7-mode-settings}
@@ -381,7 +381,7 @@ Dynamic Media色彩管理可讓您校正資產的色彩。 透過色彩校正，
 
 #### 編輯支援格式的MIME型別 {#editing-mime-types-for-supported-formats}
 
-您可以定義Dynamic Media要處理的資產型別，並自訂進階資產處理引數。 例如，您可以指定資產處理引數，以執行下列作業：
+您可以定義Dynamic Media處理的資產型別，並自訂進階資產處理引數。 例如，您可以指定資產處理引數，以執行下列作業：
 
 * 將Adobe PDF轉換為eCatalog資產。
 * 將Adobe Photoshop檔案(.PSD)轉換為橫幅範本資產以進行個人化。
@@ -402,7 +402,7 @@ Dynamic Media色彩管理可讓您校正資產的色彩。 透過色彩校正，
 1. 在mimeTypes資料夾下，選取mime型別。
 1. 在CRXDE Lite頁面的右側，下半部：
 
-   * 連按兩下&#x200B;**[!UICONTROL 已啟用]**&#x200B;欄位。 預設會啟用所有資產MIME型別（設定為&#x200B;**[!UICONTROL true]**），這表示資產會同步至Dynamic Media進行處理。 如果您要排除此資產MIME型別而不進行處理，請將此設定變更為&#x200B;**[!UICONTROL false]**。
+   * 連按兩下&#x200B;**[!UICONTROL 已啟用]**&#x200B;欄位。 預設會啟用所有資產MIME型別（設為&#x200B;**[!UICONTROL true]**），這表示資產會同步至Dynamic Media進行處理。 如果您要排除此資產MIME型別而不進行處理，請將此設定變更為&#x200B;**[!UICONTROL false]**。
 
    * 連按兩下&#x200B;**[!UICONTROL jobParam]**&#x200B;以開啟其相關的文字欄位。 請參閱[支援的MIME型別](/help/assets/assets-formats.md#supported-mime-types)，以取得可用於指定MIME型別的允許處理引數值清單。
 
@@ -415,7 +415,7 @@ Dynamic Media色彩管理可讓您校正資產的色彩。 透過色彩校正，
 
 #### 針對不支援的格式新增MIME型別 {#adding-mime-types-for-unsupported-formats}
 
-您可以針對Experience Manager Assets中不支援的格式新增自訂MIME型別。 將MIME型別移動到`image_`之前，確定Experience Manager不會刪除您在CRXDE Lite中新增的任何新節點。 另外，請確定它的啟用值設定為&#x200B;**[!UICONTROL false]**。
+您可以針對Experience Manager Assets中不支援的格式新增自訂MIME型別。 請將MIME型別放置在`image_`之前，確定Experience Manager不會刪除您在CRXDE Lite中新增的任何新節點。 另外，請確定它的啟用值設定為&#x200B;**[!UICONTROL false]**。
 
 **若要針對不支援的格式新增MIME型別：**
 
@@ -427,7 +427,7 @@ Dynamic Media色彩管理可讓您校正資產的色彩。 透過色彩校正，
 
    ![2019-08-02_16-17-29](assets/2019-08-02_16-17-29.png)
 
-1. 在頁面上，向下捲動至名稱 *Adobe CQ Scene7 Asset MIME類型Service* ，如下列螢幕擷取所示。 在名稱的右側，選取&#x200B;**[!UICONTROL 編輯組態值]** （鉛筆圖示）。
+1. 在頁面上，向下捲動至名稱&#x200B;*Adobe CQ Scene7 Asset MIME型別Service*，如下列熒幕擷取所示。 在名稱的右側，選取&#x200B;**[!UICONTROL 編輯組態值]** （鉛筆圖示）。
 
    ![2019-08-02_16-44-56](assets/2019-08-02_16-44-56.png)
 
@@ -435,7 +435,7 @@ Dynamic Media色彩管理可讓您校正資產的色彩。 透過色彩校正，
 
    ![2019-08-02_16-27-27](assets/2019-08-02_16-27-27.png)
 
-1. 在您剛新增的空白文字欄位中輸入`DWG=image/vnd.dwg`。
+1. 在您新增的文字欄位中輸入`DWG=image/vnd.dwg`。
 
    範例`DWG=image/vnd.dwg`僅供示範之用。 您在此處新增的MIME型別可以是任何其他不支援的格式。
 
@@ -454,7 +454,7 @@ Dynamic Media色彩管理可讓您校正資產的色彩。 透過色彩校正，
 
    `conf/global/settings/cloudconfigs/dmscene7/jcr:content/mimeTypes`
 
-1. 將mime型別`image_vnd.dwg`拖曳到樹狀結構中的`image_`正上方，如下列熒幕擷取所示。
+1. 將MIME型別`image_vnd.dwg`拖放到熒幕擷圖中所顯示樹狀結構中的`image_`上方。
 
    ![crxdelite_cqdoc-14627](assets/crxdelite_cqdoc-14627.png)
 
@@ -467,27 +467,27 @@ Dynamic Media色彩管理可讓您校正資產的色彩。 透過色彩校正，
 
 #### 建立批次集預設集以自動生成影像集和迴轉集 {#creating-batch-set-presets-to-auto-generate-image-sets-and-spin-sets}
 
-資產上傳至Dynamic Media時，使用批次集預設集可自動建立影像集或迴轉集。
+若要在資產上傳至Dynamic Media時自動建立影像集或迴轉集，請使用批次集預設集。
 
-首先，定義資產在集中分組的命名慣例。 然後建立批次集預設集，這是一組唯一命名、獨立完成的指示。 它必須定義如何使用符合預設方式中定義的命名約定的影像來建構集合。
+首先，定義資產在集中分組的命名慣例。 然後建立批次集預設集，它是一個唯一命名的、獨立的指令集。 它必須定義如何使用符合預設方式中定義的命名約定的影像來建構集合。
 
 上傳檔案時，Dynamic Media會自動建立一個集合，其中包含與作用中預設集中定義的命名慣例相符的所有檔案。
 
 ##### 設定預設命名
 
-建立用於任何批次集預設集配方中的預設命名慣例。 在批次集預設集定義中選取的預設命名慣例可能是貴公司批次產生集所需的一切。 會建立批次集預設集，以使用您定義的預設命名慣例。 當公司定義的預設命名出現例外時，您可以針對特定內容集建立所需之替代自訂命名慣例的批次集預設集。
+建立用於任何批次集預設集配方中的預設命名慣例。 在批次集預設集定義中選取的預設命名慣例足以讓您的公司批次產生集。 會建立批次集預設集，以使用您定義的預設命名慣例。 當批次集預設集與公司定義的預設集不同時，視需要使用自訂命名慣例建立儘可能多的批次集預設集。
 
-雖然設定預設命名慣例並非使用批次集預設集功能所必需，但最佳實務建議您使用預設命名慣例。 它可讓您定義要分組在集合中命名慣例的元素，以便簡化批次集合的建立。
+雖然設定預設命名慣例並非使用批次集預設集功能所必需，但建議您使用預設命名慣例。 它可讓您定義命名慣例的元素，數量不限，以群組為一個批次集，簡化批次集的建立。
 
 或者，您可以使用&#x200B;**[!UICONTROL 檢視代碼]**，但沒有可用的表單欄位。 在此檢視中，您會完全使用規則運算式來建立命名慣例定義。
 
-定義、比對和基本名稱有兩個元素可用。 這些欄位可讓您定義命名慣例的所有元素，並識別用來命名包含這些元素的集的慣例部分。 公司的個別命名慣例通常會對每個元素使用一行或多行定義。 您可以針對唯一的定義使用儘可能多的線條，並將它們分組為不同的元素，例如「主影像」、「顏色」元素、「替代檢視」元素和「色票」元素。
+定義、比對和基本名稱有兩個元素可用。 這些欄位可讓您定義命名慣例的所有元素。 它們也會識別用來命名包含它們的集合的慣例部分。 公司的個別命名慣例通常會對每個元素使用一行或多行定義。 視需要使用任意數量的直線，將定義群組為元素，例如「主影像」、「顏色」、「替代檢視」或「色票」。
 
 **設定預設命名：**
 
 1. 開啟[Dynamic Media Classic案頭應用程式](https://experienceleague.adobe.com/docs/dynamic-media-classic/using/getting-started/signing-out.html?lang=zh-Hant#getting-started)，然後登入您的帳戶。
 
-   布建時Adobe已提供您的憑證和登入詳細資訊。 如果您沒有這項資訊，請聯絡Adobe客戶支援。
+   Adobe在布建時提供您的憑證和登入詳細資訊。 如果您沒有這項資訊，請聯絡Adobe客戶支援。
 
 1. 在靠近頁面頂端的導覽列上，導覽至&#x200B;**[!UICONTROL 設定]** > **[!UICONTROL 應用程式設定]** > **[!UICONTROL 批次集預設集]** > **[!UICONTROL 預設命名]**。
 1. 選擇 **[!UICONTROL 「查看表單]** 」或「 **[!UICONTROL 查看代碼」]** ，以指定要查看的方式並輸入有關每個元素的資訊。
@@ -501,19 +501,19 @@ Dynamic Media色彩管理可讓您校正資產的色彩。 透過色彩校正，
 1. 視需要展開每個元素，然後輸入要使用的命名慣例。
 1. 視需要執行下列任一項作業：
 
-   * 選取&#x200B;**[!UICONTROL 新增]**&#x200B;為元素新增其他命名慣例。
-   * 選取&#x200B;**[!UICONTROL 移除]**&#x200B;以刪除元素的命名慣例。
+   * Select **[!UICONTROL 新增]**&#x200B;以新增其他元素的命名慣例。
+   * Select **[!UICONTROL 移除]**&#x200B;以刪除元素的命名慣例。
 
 1. 執行下列任一項作業：
 
-   * 選取「**[!UICONTROL 另存新檔]**」並輸入預設集名稱。
-   * 如果您正在編輯現有的預設集，請選取&#x200B;**[!UICONTROL 儲存]**。
+   * Select **[!UICONTROL 另存新檔]**&#x200B;並輸入預設集名稱。
+   * 如果您正在編輯現有的預設集，請&#x200B;**[!UICONTROL 儲存]** Select。
 
 ##### 建立批次集預設集
 
 Dynamic Media使用批次集預設集將資產組織成影像集（替代影像、顏色選項、360度迴轉），以便在檢視器中顯示。 批次集預設集會在Dynamic Media中隨著資產上傳程式自動執行。
 
-您可以建立、編輯和管理批次集預設集。 批次集預設集定義有兩種形式：一種可供您設定的預設命名慣例使用，另一種可供您即時建立的自訂命名慣例使用。
+您可以建立、編輯和管理批次集預設集。 批次集預設集定義有兩種形式：一種用於您可以設定的預設命名慣例，另一個用於您動態建立的自訂命名慣例。
 
 您可以使用表單欄位方法來定義批次集預設集，或使用程式碼方法來讓您使用規則運算式。 如同在「預設命名」中一樣，您可以在在「表單檢視」中定義的同時選擇「檢視程式碼」，並使用規則運算式來建置定義。 或者，您可以取消勾選任一檢視以僅使用其中一個。
 
@@ -521,7 +521,7 @@ Dynamic Media使用批次集預設集將資產組織成影像集（替代影像�
 
 1. 開啟[Dynamic Media Classic案頭應用程式](https://experienceleague.adobe.com/docs/dynamic-media-classic/using/getting-started/signing-out.html?lang=zh-Hant#getting-started)，然後登入您的帳戶。
 
-   布建時Adobe已提供您的憑證和登入詳細資訊。 如果您沒有這項資訊，請聯絡Adobe客戶支援。
+   Adobe在布建時提供您的憑證和登入詳細資訊。 如果您沒有這項資訊，請聯絡Adobe客戶支援。
 
 1. 在靠近頁面頂端的導覽列上，導覽至&#x200B;**[!UICONTROL 設定]** > **[!UICONTROL 應用程式設定]** > **[!UICONTROL 批次集預設集]** > **[!UICONTROL 批次集預設集]**。
 
@@ -545,13 +545,13 @@ Dynamic Media使用批次集預設集將資產組織成影像集（替代影像�
    如果您定義大量集合，請將這些集合與包含資產本身的資料夾分開。 例如，建立「影像集」資料夾，並將產生的影像集放在此處。
 
 1. 在[詳細資料]面板中，選取[**[!UICONTROL 儲存]**]。
-1. 選取新預設集名稱旁的&#x200B;**[!UICONTROL 作用中]**。
+1. 新預設集名稱旁的Select **[!UICONTROL 作用中]**。
 
    啟用預設集可確保當您將資產上傳到Dynamic Media時，會套用批次集預設集以產生該集合。
 
 ##### 建立批次集預設集以自動產生2D迴轉集
 
-您可以使用批次集型別&#x200B;**[!UICONTROL 多軸迴轉集]**&#x200B;來建立可自動產生2D迴轉集的配方。 影像分組會使用Row和Column規則運算式，好讓影像資產在多維度陣列中的對應位置中正確對齊。 多軸旋轉集中沒有最小或最大列數或欄數。
+您可以使用批次集型別&#x200B;**[!UICONTROL 多軸迴轉集]**&#x200B;來建立可自動產生2D迴轉集的配方。 影像分組會使用Row和Column規則運算式，對齊多維度陣列中的影像資產。 多軸旋轉集中沒有最小或最大列數或欄數。
 
 例如，假設您要建立名為`spin-2dspin`的多軸迴轉集。 您有一組包含三列的迴轉集影像，每一列12個影像。 影像的命名方式如下：
 
@@ -571,13 +571,13 @@ spin-01-01
 
 迴轉集之共用資產名稱部分的群組已新增到&#x200B;**[!UICONTROL 符合]**&#x200B;欄位（反白顯示）。 包含行和列的資產名稱的變數部分將分別添加到 **[!UICONTROL 行]** 和 **[!UICONTROL 列欄位中]** 。
 
-上傳和發佈回轉集時，您會啟用「上傳工作選項」對話方塊中「批次集預設集」下方所列的2D回轉集 **[!UICONTROL 方式名稱]**&#x200B;**&#x200B;** 。
+上傳和發佈迴轉集時，請在&#x200B;**[!UICONTROL 上傳工作選項]**&#x200B;對話方塊的&#x200B;**[!UICONTROL 批次集預設集]**&#x200B;下方啟用2D迴轉集方式名稱。
 
 **若要建立批次集預設集以自動產生2D迴轉集：**
 
 1. 開啟[Dynamic Media Classic案頭應用程式](https://experienceleague.adobe.com/docs/dynamic-media-classic/using/getting-started/signing-out.html?lang=zh-Hant#getting-started)，然後登入您的帳戶。
 
-   布建時Adobe已提供您的憑證和登入詳細資訊。 如果您沒有這項資訊，請聯絡Adobe客戶支援。
+   Adobe在布建時提供您的憑證和登入詳細資訊。 如果您沒有這項資訊，請聯絡Adobe客戶支援。
 
 1. 在靠近頁面頂端的導覽列上，導覽至&#x200B;**[!UICONTROL 設定]** > **[!UICONTROL 應用程式設定]** > **[!UICONTROL 批次集預設集]** > **[!UICONTROL 批次集預設集]**。
 
@@ -627,13 +627,13 @@ spin-01-01
    如果您定義大量集合，請將這些集合與包含資產本身的資料夾分開。 例如，建立「迴轉集」資料夾，將產生的迴轉集放在此處。
 
 1. 在[詳細資料]面板中，選取[**[!UICONTROL 儲存]**]。
-1. 選取新預設集名稱旁的&#x200B;**[!UICONTROL 作用中]**。
+1. 新預設集名稱旁的Select **[!UICONTROL 作用中]**。
 
    啟用預設集可確保當您將資產上傳到Dynamic Media時，會套用批次集預設集以產生該集合。
 
-### （可選）調整Dynamic Media - Scene7模式的效能 {#optional-tuning-the-performance-of-dynamic-media-scene-mode}
+### （選用）最佳化Dynamic Media - Scene7模式的效能 {#optional-tuning-the-performance-of-dynamic-media-scene-mode}
 
-為了讓Dynamic Media - Scene7模式能夠順暢運作，Adobe建議使用下列同步效能/可擴充性微調提示：
+為了讓Dynamic Media - Scene7模式有效運作，Adobe建議下列同步效能/可擴充性微調建議：
 
 * 更新用於處理不同檔案格式的預定義「工作」引數。
 * 更新預先定義的Granite工作流程（視訊資產）佇列背景工作執行緒。
@@ -692,7 +692,7 @@ By default, the maximum number of parallel jobs depends on the number of availab
 
 #### 更新Granite工作流程佇列 {#updating-the-granite-workflow-queue}
 
-Granite工作流程佇列用於非暫時性工作流程。 在Dynamic Media中，它以前是使用&#x200B;**[!UICONTROL Dynamic Media編碼視訊]**&#x200B;工作流程來處理視訊。
+Granite工作流程佇列用於非暫時性工作流程。 在Dynamic Media中，它是用來處理&#x200B;**[!UICONTROL Dynamic Media編碼視訊]**&#x200B;工作流程的視訊。
 
 **更新Granite工作流程佇列：**
 
@@ -712,7 +712,7 @@ Granite工作流程佇列用於非暫時性工作流程。 在Dynamic Media中�
 
 #### 更新Dynamic Media Classic上傳連線 {#updating-the-scene-upload-connection}
 
-Scene7上傳連線設定會將Experience Manager資產同步至Dynamic Media Classic伺服器。
+Scene7上傳連線設定會將Experience Manager Assets同步至Dynamic Media Classic伺服器。
 
 **若要更新Dynamic Media Classic上傳連線：**
 
@@ -721,7 +721,7 @@ Scene7上傳連線設定會將Experience Manager資產同步至Dynamic Media Cla
 
    **[!UICONTROL 連線數目]**&#x200B;設定會控制Experience Manager允許上傳至Dynamic Media的HTTP連線數目上限；通常預先定義的10個連線值就足夠了。
 
-   **[!UICONTROL 作用中工作逾時]**&#x200B;設定會決定已上傳之Dynamic Media資產在傳遞伺服器上發佈的等待時間。 此值預設為2100秒（35分鐘）。
+   **[!UICONTROL 作用中作業逾時]**&#x200B;設定會決定已上傳Dynamic Media Assets在傳遞伺服器上發佈的等待時間。 此值預設為2100秒（35分鐘）。
 
    對於大多數使用案例，設定2100已足夠。
 
@@ -729,11 +729,11 @@ Scene7上傳連線設定會將Experience Manager資產同步至Dynamic Media Cla
 
 1. 選取「**[!UICONTROL 儲存]**」。
 
-### （可選）篩選要複製的資產 {#optional-filtering-assets-for-replication}
+### （選用）篩選Assets以進行復寫 {#optional-filtering-assets-for-replication}
 
 在非Dynamic Media部署中，您會將Experience Manager作者環境中的&#x200B;*所有*&#x200B;資產（包括影像和視訊）復寫至Experience Manager發佈節點。 此工作流程是必要的，因為Experience Manager發佈伺服器也會傳送資產。
 
-不過，在Dynamic Media部署中，由於資產是透過Cloud Service傳送，因此不需要將這些相同的資產復寫至Experience Manager發佈節點。 這種「混合發佈」工作流程可避免額外的儲存成本及較長的複製資產處理時間。 Experience Manager發佈節點仍會繼續提供其他內容（例如網站頁面）。
+不過，在Dynamic Media部署中，由於Cloud Service會傳送資產，因此不需要將這些相同的資產復寫至Experience Manager發佈節點。 這種「混合發佈」工作流程可降低額外的儲存成本，並延長複製資產的處理時間。 Experience Manager發佈節點仍會繼續提供其他內容（例如網站頁面）。
 
 這些篩選器可讓您&#x200B;*排除*&#x200B;資產，以免這些資產復寫至Experience Manager發佈節點。
 
@@ -769,7 +769,7 @@ Scene7上傳連線設定會將Experience Manager資產同步至Dynamic Media Cla
 
    若要將此篩選套用至所有影像，無論其格式為何，請將值設為`image/*`，其中`*`為套用至任何格式之所有影像的規則運算式。
 
-   若要讓篩選器僅套用至JPEG型別的影像，請輸入值`image/jpeg`。
+   若要將篩選器僅套用至JPEG影像，請輸入值`image/jpeg`。
 
 1. 定義您要在復寫中包含或排除的轉譯。
 
