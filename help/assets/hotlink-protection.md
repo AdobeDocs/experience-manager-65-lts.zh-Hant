@@ -31,7 +31,7 @@ ht-degree: 3%
 
 直接連結是指協力廠商網站使用HTML程式碼顯示您網站影像時。 由於訪客的瀏覽器會直接從您的伺服器存取圖片，所以每次要求圖片時，就會使用頻寬。 直接連結&#x200B;*保護*&#x200B;是防止其他網站直接連結至您網頁上的圖片、CSS或JavaScript的方法。 此設定有助於減少動態媒體帳戶下不必要的頻寬使用量。
 
-[Experience Manager客戶支援](https://experienceleague.adobe.com/?support-solution=Experience+Manager#support)可以在CDN （內容傳遞網路）層級設定反向連結篩選器，如此一來，Dynamic Media內容只會提供至您網域許可網站清單上的網站。
+[Experience Manager客戶支援](https://experienceleague.adobe.com/zh-hant?support-solution=Experience+Manager#support)可以在CDN （內容傳遞網路）層級設定反向連結篩選器，如此一來，Dynamic Media內容只會提供至您網域許可網站清單上的網站。
 
 >[!NOTE]
 >
