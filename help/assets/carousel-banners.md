@@ -26,18 +26,18 @@ role_v2:
     internal-label: User
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
-source-git-commit: 2e690827bfa8f3d8227860de4efb802758ae0095
+source-git-commit: 4788121f6dab71ae6dcc34b7e552798e945b0b64
 workflow-type: tm+mt
-source-wordcount: '4676'
+source-wordcount: '4611'
 ht-degree: 3%
 ---
-# 輪播橫幅{#carousel-banners}
+# 輪播橫幅 {#carousel-banners}
 
 輪播橫幅可讓行銷人員輕鬆建立互動式輪播促銷內容，並將內容傳送至任何畫面，藉此促進轉換。
 
 建立和修改促銷橫幅中的主要內容可能很耗時，這會限制您快速發佈新內容或使其更具針對性的能力。 轉盤橫幅可讓您快速建立或修改旋轉橫幅。 您可以新增互動功能，例如連結至產品詳細資料或相關資源的熱點，並將其傳送至任何畫面，讓您更快將新的促銷內容推向市場。
 
-轉盤橫幅是由橫幅指定，並加上單字&#x200B;**[!UICONTROL CAROUSELSET]**
+單字為[!DNL Carousel]的橫幅會指定轉盤橫幅&#x200B;**[!UICONTROL 轉盤集]**
 
 ![chlimage_1-438](assets/chlimage_1-438.png)
 
@@ -61,11 +61,11 @@ ht-degree: 3%
 
 ## 快速入門：輪播橫幅 {#quick-start-carousel-banners}
 
-若要使用輪播橫幅快速上手：
+若要快速設定輪播橫幅：
 
 1. [識別熱點和影像地圖變數](#identifying-hotspot-and-image-map-variables) （僅適用於使用Experience Manager Assets + Dynamic Media的客戶）
 
-   首先，請識別現有Quickview實作所使用的動態變數，以便在Adobe Experience Manager Assets中的轉盤橫幅建立程式期間正確輸入熱點和影像地圖資料。
+   識別現有Quickview實作所使用的動態變數，以在Adobe Experience Manager Assets中建立轉盤橫幅期間正確輸入熱點和影像地圖資料。
 
    >[!NOTE]
    >
@@ -81,7 +81,7 @@ ht-degree: 3%
 
 1. [建立轉盤集](#creating-carousel-sets)。
 
-   在輪播集中，使用者會瀏覽橫幅影像，並選取熱點或影像地圖以存取相關內容。
+   在轉盤集中，使用者會瀏覽橫幅影像，並選取熱點或影像地圖以存取相關內容。
 
    若要在Assets中建立轉盤集，請選取&#x200B;**[!UICONTROL 建立]**，然後選取&#x200B;**[!UICONTROL 轉盤集]**。 將資產新增至每張投影片並選取&#x200B;**[!UICONTROL 儲存]**。 您也可以直接在編輯器中編輯輪播的外觀和行為。
 
@@ -89,11 +89,11 @@ ht-degree: 3%
 
    將一個或多個熱點或影像地圖新增至影像橫幅，並將每個熱點或影像地圖與連結、快速檢視或體驗片段等動作建立關聯。 新增熱點或影像地圖後，您可以發佈轉盤集來完成此工作。 發佈作業會建立內嵌程式碼，您可將其用於複製並套用至網站登陸頁面。
 
-   請參閱[&#x200B; （選擇性）預覽轉盤橫幅](#optional-previewing-carousel-banners) — 選擇性。 如有需要，您可以檢視轉盤集的表示方式，並測試其互動性。
+   請參閱[ （選擇性）預覽轉盤橫幅](#optional-previewing-carousel-banners) — 選擇性。 如有需要，您可以檢視轉盤集的表示方式，並測試其互動性。
 
 1. [發佈轉盤橫幅](#publishing-carousel-banners)。
 
-   您可以像發佈任何資產一樣發佈轉盤集。 在Assets中，導覽至轉盤集並加以選取，然後選取「**[!UICONTROL 發佈]**」。 發佈轉盤集時會啟用URL和內嵌字串。
+   執行任何資產時發佈轉盤集。 在Assets中，導覽至轉盤集並加以選取，然後選取「**[!UICONTROL 發佈]**」。 發佈轉盤集時會啟用URL和內嵌字串。
 
 1. 執行下列任一項作業：
 
@@ -101,13 +101,13 @@ ht-degree: 3%
 
      * [將輪播橫幅與現有的快速檢視](#integrating-the-carousel-banner-with-an-existing-quickview)整合。 如果您使用協力廠商Web內容管理系統，則必須將新的轉盤橫幅與網站上現有的Quickview實作整合。
 
-   * [在Experience Manager中新增轉盤橫幅至您的網站](/help/assets/adding-dynamic-media-assets-to-pages.md)如果您是Experience Manager Sites客戶，可以使用互動媒體元件，直接將轉盤集新增至Experience Manager中的頁面。
+   * [在Experience Manager中新增輪播橫幅至您的網站](/help/assets/adding-dynamic-media-assets-to-pages.md)。 如果您是Experience Manager Sites客戶，可使用互動媒體元件，將轉盤集直接新增至Experience Manager中的頁面。
 
 若要編輯轉盤集，請參閱[編輯轉盤集](#editing-carousel-sets)。 此外，您也可以檢視及編輯[轉盤集屬性](manage-assets.md#editing-properties)。
 
 ## 識別熱點和影像地圖變數 {#identifying-hotspot-and-image-map-variables}
 
-首先，識別現有Quickview實作所使用的動態變數，以便您可以在Experience Manager Assets中的轉盤集建立程式期間正確輸入熱點或影像地圖資料。
+首先，在Experience Manager Assets中建立轉盤集期間，識別現有Quickview實作用來正確輸入熱點或影像地圖資料的動態變數。
 
 在Experience Manager Assets中將熱點或影像地圖新增至橫幅影像時，請指派SKU和選用的額外變數至每個熱點或影像地圖。 這類變數稍後會用於比對熱點或影像地圖與Quickview內容。
 
@@ -115,13 +115,13 @@ ht-degree: 3%
 >
 >如果您是Experience Manager Assets或媒體客戶，您可以發佈URL或內嵌程式碼，然後與協力廠商內容管理系統整合，並手動識別熱點和影像地圖。
 
-請務必正確識別要與熱點或影像地圖資料相關聯的變數數量和型別。 新增至橫幅影像的每個熱點或影像地圖都必須包含足夠的資訊，以明確識別現有後端系統中的產品。 同時，每個熱點或影像地圖不得包含超過必要的資料。 原因是這會使資料輸入流程過於複雜且進行中的熱點或影像地圖管理更容易出錯。
+請務必正確識別變數的數量和型別，以便與熱點或影像地圖資料建立關聯。 每個新增至橫幅影像的熱點或影像地圖，都必須包含足夠的資訊，才能在現有後端系統中明確識別產品。 同時，每個熱點或影像地圖不得包含超過必要的資料。 這使得資料輸入流程複雜且持續的熱點或影像地圖管理更加困難。
 
 有不同的方式可識別要用於熱點或影像地圖資料的一組變數。
 
-有時候，諮詢負責現有Quickview實作的IT專家就足夠了。 他們可能知道在系統中識別Quickview所需的最低資料集為何。 不過，通常也可以簡單地分析前端計畫碼的現有行為。
+有時候，諮詢負責現有Quickview實作的IT團隊就足夠了。 他們知道在系統中識別快速檢視所需的最低資料集為何。 但是，可以分析前端計畫碼的現有行為。
 
-大部分的「快速檢視」實作都使用下列範例：
+大部分的「快速檢視」實作都使用下列模型：
 
 * 使用者在網站上啟動使用者介面元素。 例如，點選&#x200B;**[!UICONTROL 快速檢視]**&#x200B;按鈕。
 * 如有需要，網站會傳送Ajax請求至後端以載入快速檢視資料或內容。
@@ -130,7 +130,7 @@ ht-degree: 3%
 
 接著，方法就是瀏覽已實作「快速檢視」功能的現有網站的不同區域。 觸發「快速檢視」，並擷取網頁為了載入「快速檢視」資料或內容而傳送的Ajax URL。
 
-通常您不需要使用任何專門的偵錯工具。 現代的網頁瀏覽器配備能夠執行適當工作的網頁檢查器。 以下是一些包含網頁檢查器的網頁瀏覽器範例：
+通常您不需要使用任何專門的偵錯工具。 現代的網頁瀏覽器具備網路檢查器就足夠了。 以下是一些包含網頁檢查器的網頁瀏覽器範例：
 
 * 若要在Google Chrome中檢視所有傳出的HTTP要求，請按下F12 (Windows)或Command-Option-I (Mac)以開啟「開發人員工具」面板，然後選取「網路」索引標籤。
 * 在Firefox中，您可以按F12 (Windows)或Command-Option-I (Mac)並使用其「網路」標籤來啟動Firebug外掛程式，或使用內建的偵測器工具及其「網路」標籤。
@@ -139,7 +139,7 @@ ht-degree: 3%
 
 現在，請在網路記錄檔中找到Quickview Ajax URL，並複製紀錄的URL以供日後分析。 通常當您觸發「快速檢視」時，會有許多要求傳送至伺服器。 通常，快速檢視Ajax URL是清單中的第一個專案。 它具有複雜的查詢字串部分或路徑，而且其回應MIME型別是`text/html`、`text/xml`或`text/javascript`。
 
-在此過程中，請務必使用不同的產品類別和型別，造訪您網站的不同區域。 原因在於「快速檢視」URL具有指定網站類別的共同部分，但只有在您造訪網站的其他區域時才會變更。
+在此過程中，請務必使用不同的產品類別和型別，造訪您網站的不同區域。 快速檢視URL具有指定網站類別的共同部分，但只有在您造訪網站的其他區域時才會變更。
 
 最簡單的情況是，快速檢視URL中的唯一變數部分是產品SKU。 在此情況下，將「熱點」或「影像地圖」新增至橫幅影像時，SKU值是您唯一需要的資料片段。
 
@@ -153,10 +153,10 @@ ht-degree: 3%
    <td>在查詢字串中找到單一SKU。</td>
    <td><p>錄製的快速檢視URL包含以下專案：</p>
     <ul>
-     <li><p><code>https://server/json?productId=866558&source=100</code></p> </li>
-     <li><p><code>https://server/json?productId=1196184&source=100</code></p> </li>
-     <li><p><code>https://server/json?productId=1081492&source=100</code></p> </li>
-     <li><p><code>https://server/json?productId=1898294&source=100</code></p> </li>
+     <li><p><code>https://server/json?productId=866558&amp;source=100</code></p> </li>
+     <li><p><code>https://server/json?productId=1196184&amp;source=100</code></p> </li>
+     <li><p><code>https://server/json?productId=1081492&amp;source=100</code></p> </li>
+     <li><p><code>https://server/json?productId=1898294&amp;source=100</code></p> </li>
     </ul> <p>URL中唯一的變數部分是<code>productId=</code>查詢字串引數的值，而且它顯然是SKU值。 因此，熱點或影像地圖只需要填入如下值的SKU欄位 <code>866558,</code> <code>1196184,</code> <code>1081492,</code> <code>1898294.</code></p> </td>
   </tr>
   <tr>
@@ -172,9 +172,9 @@ ht-degree: 3%
    <td>查詢字串中的SKU和類別ID。</td>
    <td><p>錄製的快速檢視URL包含以下專案：</p>
     <ul>
-     <li><p><code>https://server/quickView/product/?category=1100004&prodId=305466</code></p> </li>
-     <li><p><code>https://server/quickView/product/?category=1100004&prodId=310181</code></p> </li>
-     <li><p><code>https://server/quickView/product/?category=1740148&prodId=308706</code></p> </li>
+     <li><p><code>https://server/quickView/product/?category=1100004&amp;prodId=305466</code></p> </li>
+     <li><p><code>https://server/quickView/product/?category=1100004&amp;prodId=310181</code></p> </li>
+     <li><p><code>https://server/quickView/product/?category=1740148&amp;prodId=308706</code></p> </li>
     </ul> <p>在這種情況下，URL中有兩個不同的部分。 SKU儲存在<code>prodId</code>引數中，而類別識別碼儲存在<code>category=</code>引數中。</p> <p>因此，熱點/影像地圖定義是配對。 即SKU值和稱為<code>categoryId</code>的額外變數。 產生的配對如下：</p>
     <ul>
      <li><p>SKU是<strong><code>305466</code></strong>，<code>categoryId</code>是<code>1100004</code>。</p> </li>
@@ -208,13 +208,13 @@ ht-degree: 3%
 
    * 在頁面中間附近，選取&#x200B;**[!UICONTROL 點選以開啟「資產選取器」]**。
 
-   選取以選取您要納入轉盤集的資產。 選取的資產上面有核取標籤圖示。 完成後，在頁面的右上角附近，選取&#x200B;**[!UICONTROL 選取]**。
+   您要納入轉盤集的Select資產。 選取的資產上面有核取標籤圖示。 完成後，在頁面的右上角附近，選取&#x200B;**[!UICONTROL Select]**。
 
-   使用「資產選擇器」，您可以輸入關鍵字並點選或按一下「退貨」來搜尋 **[!UICONTROL 資產]**。 您也可以套用篩選條件來調整搜尋結果。 您可以依路徑、系列、檔案類型和標籤來篩選。 選取篩選，然後在工具列上選取&#x200B;**[!UICONTROL 篩選]**&#x200B;圖示。 點選「檢視」圖示並選取「欄檢視」、「卡片檢視」或「清 **[!UICONTROL 單檢視」]**, **[!UICONTROL 以變更]**&#x200B;檢視 **&#x200B;**。
+   使用「資產選擇器」，您可以輸入關鍵字並點選或按一下「退貨」來搜尋 **[!UICONTROL 資產]**。 若要調整搜尋結果，請套用篩選器。 您可以依路徑、系列、檔案類型和標籤來篩選。 將篩選器Select，然後選取工具列上的&#x200B;**[!UICONTROL 篩選器]**&#x200B;圖示。 點選「檢視」圖示並選取「欄檢視」、「卡片檢視」或「清 **[!UICONTROL 單檢視」]**, **[!UICONTROL 以變更]**&#x200B;檢視 ****。
 
    如需詳細資訊，請參閱[使用選取器](/help/assets/working-with-selectors.md)。
 
-1. 繼續新增投影片，直到在轉盤集內新增所有要旋轉的影像為止。
+1. 繼續新增投影片。 在轉盤集中新增您要旋轉瀏覽的所有影像。
 1. (選用) 執行以下任一操作：
 
    * 如有必要，請拖曳投影片以重新排序集合清單中的影像。
@@ -222,10 +222,10 @@ ht-degree: 3%
 
    * 若要套用預設集，在頁面右上角附近，選取預設集下拉式清單，然後選取要一次套用至預設集的預設集。
 
-   若要刪除投影片，請選取投影片，然後在工具列上選取&#x200B;**[!UICONTROL 刪除投影片]**。 若要移動投影片，請選取重新排序圖示，並按住並移至所需位置。
+   若要刪除投影片，請選取投影片，然後在工具列上選取&#x200B;**[!UICONTROL 刪除投影片]**。 若要移動幻燈片，請選取並按住重新排序圖示，然後將其移至所需位置。
 
 1. 在幻燈片中新增影像後，您可以在影像中新增熱點、影像地圖或兩者。 請參閱[將熱點或影像地圖新增至影像橫幅](#adding-hotspots-or-image-maps-to-an-image-banner)。
-1. 您可以變更轉盤集的視覺設計和行為。 選取「**[!UICONTROL 行為]**」和「**[!UICONTROL 外觀]**」標籤，並調整您的輪播橫幅顯示方式或特定元件的行為。 如需如何使用檢視器編輯器的詳細資訊，請參閱[管理檢視器預設集](/help/assets/viewer-presets.md)。
+1. 您可以變更轉盤集的視覺設計和行為。 Select **[!UICONTROL 行為]**&#x200B;和&#x200B;**[!UICONTROL 外觀]**&#x200B;標籤，並調整您的轉盤橫幅顯示方式或特定元件的行為。 如需如何使用檢視器編輯器的詳細資訊，請參閱[管理檢視器預設集](/help/assets/viewer-presets.md)。
 
    >[!NOTE]
    >
@@ -239,9 +239,9 @@ ht-degree: 3%
    >
    >如需檢視器編輯器的詳細指示和詳細資訊，請參閱[轉盤橫幅的特殊考量事項](/help/assets/managing-viewer-presets.md#special-considerations-for-creating-a-carousel-banner-viewer-preset)。
 
-   您也可以預覽轉盤橫幅的顯示方式。 檢視[&#x200B; （選擇性）預覽轉盤橫幅](#optional-previewing-carousel-banners)。
+   您也可以預覽轉盤橫幅的顯示方式。 檢視[ （選擇性）預覽轉盤橫幅](#optional-previewing-carousel-banners)。
 
-1. 完成時選取&#x200B;**[!UICONTROL 儲存]**。
+1. Select **[!UICONTROL 完成時儲存]**。
 
 ## 將熱點或影像地圖新增至影像橫幅 {#adding-hotspots-or-image-maps-to-an-image-banner}
 
@@ -261,7 +261,7 @@ ht-degree: 3%
 
 當您完成建立轉盤橫幅時，可以選擇性使用預覽，檢視轉盤橫幅向客戶呈現的呈現方式。
 
-檢視[&#x200B; （選擇性）預覽轉盤橫幅](#optional-previewing-carousel-banners)。
+檢視[ （選擇性）預覽轉盤橫幅](#optional-previewing-carousel-banners)。
 
 >[!NOTE]
 >
@@ -278,8 +278,8 @@ ht-degree: 3%
 **若要新增熱點或影像地圖至影像橫幅：**
 
 1. 在Assets中，導覽至您想要產生互動式的轉盤集。
-1. 選取輪播集並選取&#x200B;**[!UICONTROL 編輯]**。 「轉盤檢視器編輯器」隨即開啟。
-1. 選取您要讓幻燈片互動的幻燈片。
+1. Select轉盤集並選取&#x200B;**[!UICONTROL 編輯]**。 「轉盤檢視器編輯器」隨即開啟。
+1. Select您要製作互動式投影片。
 1. 在頁面的左上角附近，選取&#x200B;**[!UICONTROL 熱點]**&#x200B;或&#x200B;**[!UICONTROL 影像地圖]**。
 1. 執行下列任一項作業：
 
@@ -288,23 +288,23 @@ ht-degree: 3%
 
    如有必要，請將熱點或影像地圖拖曳到新位置。 視需要新增更多熱點或影像地圖。
 
-   若要刪除熱點或影像地圖，請選取&#x200B;**[!UICONTROL 動作]**&#x200B;標籤。 在「地 **[!UICONTROL 圖與熱點]** 」標題下，從「選定類型 **&#x200B;**&#x200B;」下拉菜單中，選擇要刪除的熱點或影像映射的名稱。 選取功能表旁的&#x200B;**[!UICONTROL 垃圾桶]**&#x200B;圖示，然後選取&#x200B;**[!UICONTROL 刪除]**。
+   若要刪除熱點或影像地圖，請選取&#x200B;**[!UICONTROL 動作]**&#x200B;標籤。 在「地 **[!UICONTROL 圖與熱點]** 」標題下，從「選定類型 **** 」下拉菜單中，選擇要刪除的熱點或影像映射的名稱。 Select功能表旁的&#x200B;**[!UICONTROL 垃圾桶]**&#x200B;圖示，然後選取&#x200B;**[!UICONTROL 刪除]**。
 
-1. 在「名稱」文字欄位中，輸入熱點或影像對映的名稱。 此名稱也會出現在&#x200B;**[!UICONTROL 地圖與熱點]**&#x200B;下拉式清單中。 提供名稱可讓您日後決定變更熱點或影像地圖時，輕鬆識別熱點或影像地圖。
+1. 在「名稱」文字欄位中，輸入熱點或影像對映的名稱。 此名稱也會出現在&#x200B;**[!UICONTROL 地圖與熱點]**&#x200B;下拉式清單中。 提供名稱可讓您輕鬆識別熱點或影像地圖。 日後如有需要，您可以加以變更。
 1. 在&#x200B;**[!UICONTROL 動作]**&#x200B;索引標籤中執行下列任一項動作：
 
-   * 選取&#x200B;**[!UICONTROL 快速檢視]**。
+   * Select **[!UICONTROL 概覽]**。
 
-     * 如果您是Experience Manager Sites客戶，請選取「產品選擇器」圖示（放大鏡）以開啟「選取產品」頁面。 選取您要使用的產品，然後選取頁面右上角的核取記號，即可返迴轉盤橫幅編輯器。
+     * 如果您是Experience Manager Sites客戶，請選取「產品選擇器」圖示（放大鏡）以開啟「Select產品」頁面。 Select您要使用的產品，然後選取頁面右上角的核取記號，即可返迴轉盤橫幅編輯器。
      * 如果您不是Experience Manager Sites客戶
 
        * 若要定義這些變數，請參閱[識別熱點變數](#identifying-hotspot-and-image-map-variables)。
        * 然後，手動輸入SKU值。 在「SKU值」文字欄位中，輸入產品的SKU （庫存單位），這是您提供的每個不同產品或服務的唯一識別碼。 輸入的SKU值會自動填入Quickview範本的變數部分，讓系統知道將點選的熱點與特定SKU的Quickview建立關聯。
-       * （選擇性）如果快速檢視中有其他變數您必須用來進一步識別產品，請選取&#x200B;**[!UICONTROL 新增一般變數]**。 在文字欄位中，指定額外的變數。 例如， category=Mens是新增的變數。
+       * （選擇性）如果快速檢視中有其他變數您必須用來進一步識別產品，請選取&#x200B;**[!UICONTROL 新增一般變數]**。 在文字欄位中，指定額外的變數。 例如，category=Mensale是新增的變數。
 
        * 如需詳細資訊，請參閱[使用選取器](/help/assets/working-with-selectors.md)。
 
-   * 選取&#x200B;**[!UICONTROL 超連結]**。
+   * Select **[!UICONTROL 超連結]**。
 
      * 如果您是Experience Manager Sites客戶，請選取「網站選擇器」圖示（資料夾）以導覽至URL。
        >[!NOTE]
@@ -317,9 +317,9 @@ ht-degree: 3%
 
    如需詳細資訊，請參閱[使用選取器](/help/assets/working-with-selectors.md)。
 
-   * 選取&#x200B;**[!UICONTROL 體驗片段]**。
+   * Select **[!UICONTROL 體驗片段]**。
 
-     * 如果您是Experience Manager Sites客戶，請選取「搜尋」圖示（放大鏡）以開啟「體驗片段」頁面。 選取您要使用的體驗片段，然後選取頁面右上角的&#x200B;**[!UICONTROL 選取]**，即可返回熱點管理頁面。
+     * 如果您是Experience Manager Sites客戶，請選取「搜尋」圖示（放大鏡）以開啟「體驗片段」頁面。 Select您要使用的體驗片段，然後選取頁面右上角的&#x200B;**[!UICONTROL Select]**，以便您可以返回熱點管理頁面。
        請參閱[體驗片段](/help/sites-authoring/experience-fragments.md)。
 
      * 指定體驗片段在橫幅上顯示的寬度和高度。
@@ -332,7 +332,7 @@ ht-degree: 3%
 
    ![experience_fragment-carouselbanner](assets/experience_fragment-carouselbanner.png)
 
-   您也可以預覽轉盤橫幅的顯示方式。 請參閱[&#x200B; （選擇性）預覽轉盤橫幅](#optional-previewing-carousel-banners)。
+   您也可以預覽轉盤橫幅的顯示方式。 請參閱[ （選擇性）預覽轉盤橫幅](#optional-previewing-carousel-banners)。
 
 1. 選取「**[!UICONTROL 儲存]**」。
 1. 發佈轉盤集。 發佈作業會建立可在網站頁面上使用的內嵌程式碼或URL。 如果您是Experience Manager Sites客戶，可以將轉盤集直接新增至您的網頁。
@@ -361,9 +361,9 @@ ht-degree: 3%
 1. 執行下列任一項作業：
 
    * 將游標暫留在轉盤集資產上，然後選取「**[!UICONTROL 編輯]**」（鉛筆圖示）。
-   * 將游標暫留在轉盤集資產上，選取「**[!UICONTROL 選取]**」（勾選圖示），然後在工具列上選取「**[!UICONTROL 編輯]**」。
+   * 將游標暫留在轉盤集資產上，選取「**[!UICONTROL Select]**」（勾選圖示），然後在工具列上選取「**[!UICONTROL 編輯]**」。
 
-   * 選取轉盤集資產，然後在頁面的左上角選取「**[!UICONTROL 編輯]**」（鉛筆圖示）。
+   * Select a Carousel Set資產，然後在頁面的左上角選取「**[!UICONTROL 編輯]**」（鉛筆圖示）。
 
 1. 若要編輯轉盤集，請執行下列任一項作業：
 
@@ -384,11 +384,11 @@ ht-degree: 3%
 
 ## （選用）預覽轉盤橫幅 {#optional-previewing-carousel-banners}
 
-您可以使用「預覽」來檢視轉盤橫幅提供給客戶的顯示情形，以及測試轉盤橫幅熱點與影像地圖，以確保其運作如預期。
+您可以使用「預覽」來檢視傳送橫幅給客戶的顯示方式。 為了確保它們如預期般運作，請測試輪播橫幅熱點和影像地圖。
 
 當您對輪播橫幅感到滿意時，可以將其發佈。
 請參閱[將視訊或影像檢視器內嵌在網頁上](/help/assets/embed-code.md)。
-請參閱[將URL連結至您的網頁應用程式](/help/assets/linking-urls-to-yourwebapplication.md)。 如果您的互動式內容有具有相對URL的連結，尤其是指向Experience Manager Sites頁面的連結，則無法採用URL型連結方法。
+請參閱[將URL連結至您的網頁應用程式](/help/assets/linking-urls-to-yourwebapplication.md)。 如果您的互動式內容有具有相對URL的連結（例如Experience Manager Sites頁面的連結），就無法使用URL型連結方法。
 請參閱[將Dynamic Media Assets新增至頁面](/help/assets/adding-dynamic-media-assets-to-pages.md)。
 
 您可以從轉盤編輯器（偏好方法）或&#x200B;**[!UICONTROL 檢視器]**&#x200B;清單預覽轉盤橫幅。
@@ -401,15 +401,15 @@ ht-degree: 3%
 
    ![experience_fragment-carouselbanner-viewerdropdown](assets/experience_fragment-carouselbanner-viewerdropdown.png)
 
-1. 選取&#x200B;**[!UICONTROL 預覽]**。
-1. 選取影像上的熱點或影像地圖，以便測試其相關動作。
+1. Select **[!UICONTROL 預覽]**。
+1. Select影像上的熱點或影像地圖，以便您測試其相關動作。
 
 **若要從檢視器清單預覽輪播橫幅：**
 
 1. 在&#x200B;**[!UICONTROL Assets]**&#x200B;中，導覽至您已建立的現有轉盤橫幅，並選取以開啟。
 1. 在「預覽」頁面的左上角附近，選取「內容」圖示。
 1. 在頁面左側面板中的&#x200B;**[!UICONTROL 檢視器]**&#x200B;清單中，選取您要使用的輪播橫幅檢視器預設集名稱。
-1. 選取影像上的熱點或影像地圖，以便測試其相關動作。
+1. Select影像上的熱點或影像地圖，以便您測試其相關動作。
 
 ## 發佈輪播橫幅 {#publishing-carousel-banners}
 
@@ -429,9 +429,9 @@ ht-degree: 3%
 
 >[!NOTE]
 >
->如果您是Experience Manager Sites客戶，可以將互動媒體元件拖曳至頁面，直接將輪播橫幅新增至頁面。 請參閱[將Dynamic Media資產新增至頁面](/help/assets/adding-dynamic-media-assets-to-pages.md)。
+>如果您是Experience Manager Sites客戶，可以將互動媒體元件拖曳至頁面，直接將輪播橫幅新增至頁面。 請參閱[將Dynamic Media Assets新增至頁面](/help/assets/adding-dynamic-media-assets-to-pages.md)。
 
-不過，如果您是獨立的Experience Manager資產客戶，可以手動將輪播橫幅新增至您的網站登陸頁面，如本節所述。
+不過，如果您是獨立的Experience Manager Assets客戶，可以手動將輪播橫幅新增至您的網站登陸頁面，如本節所述。
 
 1. 複製已發佈轉盤集的內嵌程式碼。
 請參閱[將視訊或影像檢視器嵌入網頁](/help/assets/embed-code.md)。
@@ -445,7 +445,7 @@ ht-degree: 3%
 >
 >此步驟僅適用於獨立Experience Manager Assets客戶。
 
-此程式的最後一步是將轉盤橫幅與網站上現有的快速檢視實作整合。 每個Quickview實作都是獨一無二，而且需要涉及前端IT人員協助的特定方法。
+此程式的最後一步是將轉盤橫幅與網站上現有的快速檢視實作整合。 每個Quickview實作都是獨一無二的，因此需要採取在前端IT團隊協助下的特定方法。
 
 現有的快速檢視實施通常代表一連串在網頁上發生的相互關聯動作，其順序如下：
 
@@ -459,7 +459,7 @@ ht-degree: 3%
 
 這些呼叫不代表網頁邏輯可從任意步驟呼叫的獨立公用API呼叫。 相反地，這是一種鏈結呼叫，下個步驟的每一個都會隱藏在上一個步驟的最後一個階段（回撥）。
 
-在輪播橫幅取代步驟1和部分步驟2的同時，當使用者在輪播橫幅中點選熱點或影像地圖時，檢視器會處理這類互動。 檢視器會將事件傳回至包含先前新增之所有熱點或影像地圖資料的網頁。
+當使用者在輪播橫幅中點選熱點或影像地圖時，檢視器會處理互動，取代步驟1和部分步驟2。 檢視器會將事件傳回至包含先前新增之所有熱點或影像地圖資料的網頁。
 
 在此類事件處理常式中，前端程式碼會執行下列動作：
 
@@ -475,7 +475,7 @@ Experience Manager Assets傳回的內嵌程式碼已備有備註的現成事件�
 
 請參閱[識別熱點和影像地圖變數](#identifying-hotspot-and-image-map-variables)。
 
-觸發「快速檢視」URL及啟動「快速檢視」面板的最後一個步驟，極有可能需要您IT部門的前端IT人員協助。 他們最瞭解如何透過適當的步驟準確觸發Quickview實施，並擁有現成的Quickview URL。
+觸發「快速檢視」URL及啟動「快速檢視」面板的最後一個步驟，需要您IT部門的前端IT團隊協助。 他們最清楚如何從適當的步驟準確觸發Quickview實作。 它們有一個現成的快速檢視URL。
 
 ## 使用 Quickview 建立自訂快顯視窗 {#using-quickviews-to-create-custom-pop-ups}
 
