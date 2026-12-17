@@ -25,16 +25,16 @@ role_v2:
     internal-label: User
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
-source-git-commit: 2e690827bfa8f3d8227860de4efb802758ae0095
+source-git-commit: c8936f2320ce62838be7138e05a7fb0713e0b69e
 workflow-type: tm+mt
-source-wordcount: '1279'
+source-wordcount: '1275'
 ht-degree: 1%
 ---
 # 使用 Quickview 建立自訂快顯視窗 {#using-quickviews-to-create-custom-pop-ups}
 
-預設快速檢視用於電子商務體驗，當中會顯示快顯視窗以及產品資訊，以促使購買。 不過，您可以觸發自訂內容以顯示於快顯視窗中。 此功能可讓使用者根據檢視器選取熱點、縮圖影像或影像地圖，以檢視資訊或相關內容。
+預設快速檢視用於電子商務體驗，其中顯示快顯視窗並附上產品資訊，以促進購買。 若要在快顯視窗中顯示自訂內容，您可以觸發這些內容。 此功能可讓使用者根據檢視器選取熱點、縮圖影像或影像地圖，以檢視資訊或相關內容。
 
-Dynamic Media中的下列檢視器支援快速檢視：
+Dynamic Media中的下列檢視器支援Quickview：
 
 * 互動式影像（可點按的熱點）
 * 互動式影片（影片播放期間的可點選縮圖影像）
@@ -69,7 +69,7 @@ Dynamic Media中的下列檢視器支援快速檢視：
     </tbody>
    </table>
 
-1. 取得檢視器內嵌程式碼，以在您的網站中整合檢視器。
+1. 若要在您的網站中整合檢視器，請取得檢視器內嵌程式碼。
 
    <table>
     <tbody>
@@ -163,7 +163,7 @@ Dynamic Media中的下列檢視器支援快速檢視：
 
      * 如果您正在新增其他變數，請更新`loadQuickView(sku,*var1*,*var2*)`呼叫。
 
-   * 在檢視器外部的頁面上建立簡單的`loadQuickView` ()函式。
+   * 在檢視器外的頁面上建立簡單的`loadQuickView`()函式。
 
      例如，下列將SKU的值寫入瀏覽器主控台：
 
@@ -203,7 +203,7 @@ Dynamic Media中的下列檢視器支援快速檢視：
    </div>
    ```
 
-1. 新增函式，讓您可以在快顯視窗中更新SKU值；取代步驟5中建立的簡單函式，讓快顯視窗可見。 ，其功能如下：
+1. 新增函式，讓您可以在快顯視窗中更新SKU值；將步驟5中建立的簡單函式取代為下列內容，讓快顯視窗可見：
 
    ```xml
    <script type="text/javascript">

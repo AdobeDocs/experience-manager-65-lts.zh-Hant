@@ -2,6 +2,7 @@
 title: 設定影像伺服器的Dynamic Media發佈設定
 description: 瞭解如何設定影像伺服器的Dynamic Media發佈設定，以發佈資產。 您也可以在將資產公開之前先測試資產。
 feature: Image Profiles
+contentOwner: Rick Brough
 role: User, Admin
 mini-toc-levels: 4
 solution: Experience Manager, Experience Manager Assets
@@ -22,28 +23,28 @@ role_v2:
     internal-label: User
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
-source-git-commit: 2e690827bfa8f3d8227860de4efb802758ae0095
+source-git-commit: 8f60367d2f7650f348733cf31f25add7e39a6362
 workflow-type: tm+mt
-source-wordcount: '3748'
+source-wordcount: '3727'
 ht-degree: 0%
 ---
 # 設定影像伺服器的Dynamic Media發佈設定
 
-只有符合下列條件時，才可使用設定Dynamic Media發佈設定選項：
+Dynamic Media發佈設定選項僅在下列條件為真時才能使用：
 
 * 您正在以Scene7模式執行Dynamic Media。 請參閱[在Scene7模式中啟用Dynamic Media &#x200B;](/help/assets/config-dms7.md#enabling-dynamic-media-in-scene-mode)。
-* 您在Adobe Experience Manager中有&#x200B;*現有* **[!UICONTROL Dynamic Media設定]** （在&#x200B;**[!UICONTROL 雲端服務]**）。 請參閱[在雲端服務中建立Dynamic Media設定](/help/assets/config-dms7.md#configuring-dynamic-media-cloud-services)。
-* 您是有管理員許可權的Experience Manager系統管理員。
+* 您在Adobe Experience Manager的&#x200B;**[!UICONTROL 雲端服務]**&#x200B;中有&#x200B;*現有* **[!UICONTROL 動態媒體設定]**。 請參閱[在雲端服務中建立Dynamic Media設定](/help/assets/config-dms7.md#configuring-dynamic-media-cloud-services)。
+* 您是具有管理許可權的Experience Manager系統管理員。
 
-經驗豐富的網站開發人員和程式設計師將使用Dynamic Media發佈設定。 Adobe Dynamic Media建議變更發佈設定的使用者熟悉Adobe Dynamic Media、HTTP通訊協定標準和慣例，以及基本影像技術。
+網站開發人員和程式設計專業人士將使用Dynamic Media發佈設定。 Adobe Dynamic Media建議變更發佈設定的使用者熟悉Adobe Dynamic Media、HTTP通訊協定標準和慣例，以及基本影像技術。
 
 「Dynamic Media發佈設定」頁面會建立預設設定，用來決定如何從Adobe Dynamic Media伺服器將資產傳送至網站或應用程式。 如果未指定設定，Adobe Dynamic Media伺服器會根據Dynamic Media發佈設定頁面上設定的預設設定傳送資產。
 
-另請參閱[選擇性 — Dynamic Media - Scene7模式設定的設定與組態](/help/assets/config-dms7.md#optional-setup-and-configuration-of-dynamic-media-scene7-mode-settings)，瞭解更多選擇性組態工作。
+另請參閱[選擇性 — Dynamic Media - Scene7模式設定的設定與組態](/help/assets/config-dms7.md#optional-setup-and-configuration-of-dynamic-media-scene7-mode-settings)，瞭解其他組態工作。
 
 >[!NOTE]
 >
->在Adobe Experience Manager上從Dynamic Media Classic升級為Dynamic Media嗎？ Dynamic Media中的[一般設定](/help/assets/dm-general-settings.md)頁面和發佈設定頁面已預先填入從您的Dynamic Media Classic帳戶中取得的值。 例外情況是「一般設定」頁面的&#x200B;**[!UICONTROL 預設上傳選項]**&#x200B;區域下列出的所有值。 這些值已在Experience Manager中。 因此，您透過Experience Manager使用者介面，在五個索引標籤中的任何一個&#x200B;**[!UICONTROL 預設上傳選項]**&#x200B;下所做的任何變更，都會反映在Dynamic Media中，而非Dynamic Media Classic中。 在Experience Manager上的Dynamic Media Classic和Dynamic Media之間會維護[一般設定](/help/assets/dm-general-settings.md)頁面和發佈設定頁面中的所有其他設定和值。
+>在Adobe Experience Manager上從Dynamic Media Classic升級為Dynamic Media嗎？ Dynamic Media中的[一般設定](/help/assets/dm-general-settings.md)頁面和發佈設定頁面已預先填入從您的Dynamic Media Classic帳戶中取得的值。 例外情況是「一般設定」頁面的&#x200B;**[!UICONTROL 預設上傳選項]**&#x200B;區域下列出的所有值。 這些值已在Experience Manager中。 您在&#x200B;**[!UICONTROL 預設上傳選項]**&#x200B;下對五個Experience Manager標籤所做的變更會在Dynamic Media中反映，而非在Dynamic Media Classic中反映。 在Experience Manager上的Dynamic Media Classic和Dynamic Media之間會維護[一般設定](/help/assets/dm-general-settings.md)頁面和發佈設定頁面中的所有其他設定和值。
 
 **若要設定Dynamic Media發佈安裝程式影像伺服器：**
 
@@ -157,7 +158,7 @@ ht-degree: 0%
 
 ## 在公開資產之前先測試資產 {#test-assets-before-making-public}
 
-Secure Testing可協助您定義安全的測試環境，並根據可設定的IP位址和範圍組合，建立健全的企業對企業解決方案。 此功能可讓您將Adobe Dynamic Media部署與內容管理和業務系統的架構搭配起來。
+安全測試可協助您定義安全的測試環境，並根據可設定的IP位址和範圍集合，建置穩定的企業對企業解決方案。 此功能可讓您將Adobe Dynamic Media部署與內容管理和業務系統的架構搭配起來。
 
 使用Secure Testing，您可以預覽包含未發佈內容的網站測試版本。
 
@@ -165,7 +166,7 @@ Secure Testing可協助您定義安全的測試環境，並根據可設定的IP�
 
 * 在公開啟動前預覽網站（測試網站）。
 * 提供需要限制存取的資產，例如在B2B Web應用程式中顯示價格的eCatalog。
-* 在防火牆後面使用資產，做為產品資訊管理系統、客戶服務應用程式、訓練網站等的一部分。
+* 使用防火牆後的資產，做為產品資訊管理系統、客戶服務應用程式、訓練網站或類似系統的一部分。
 
 >[!NOTE]
 >
@@ -173,9 +174,9 @@ Secure Testing可協助您定義安全的測試環境，並根據可設定的IP�
 
 ### 安全測試的運作方式 {#how-test-assets-works}
 
-大部分企業都透過防火牆執行網際網路。 網際網路存取可透過特定路由進行，通常透過有限的公用IP位址範圍進行。
+大部分企業都使用防火牆來保護網際網路網路。 網際網路存取可透過特定路由進行，通常透過有限的公用IP位址範圍進行。
 
-透過您的公司網路，您可以使用[https://www.whatismyip.com](https://www.whatismyip.com/)之類的網站來找出您的公用IP位址，或向您的公司IT組織要求此資訊。
+透過您的公司網路，您可以使用[https://www.whatismyip.com](https://www.whatismyip.com/)之類的網站來判斷您的公用IP位址，或向您的公司IT組織要求此資訊。
 
 透過安全測試，Adobe Dynamic Media可為中繼環境或內部應用程式建立專用的影像伺服器。 對此伺服器的任何請求都會檢查原始IP位址。 如果傳入的請求不在核准的IP位址清單中，則會傳回失敗回應。 Adobe Dynamic Media公司管理員會為公司的安全測試環境設定已核准的IP位址清單。
 
@@ -192,7 +193,7 @@ Secure Testing服務目前支援下列資產型別和功能：
 * 影像。
 * 暈映（轉譯器伺服器請求）。
 * 客戶必須明確要求可用的Render Server支援。
-* 集，包括影像集、eCatalog、演算集和媒體集。
+* 集，包括影像、eCatalog、轉譯器和媒體集。
 * 標準Adobe Dynamic Media多媒體檢視器。
 * Adobe動態媒體OnDemand JSP頁面。
 * 靜態內容，例如PDF檔案和逐步提供的視訊。
@@ -208,7 +209,7 @@ Secure Testing服務目前支援下列資產型別和功能：
 
   >[!IMPORTANT]
   >
-  >自2023年5月1日起，Dynamic Media中的UGC資產最多可在上傳日期起的60天內使用。 60天後，資產會移除。
+  >自2023年5月1日起，Dynamic Media中的UGC Assets在上傳日期後60天內仍可使用。 60天後，資產會移除。
 
   >[!NOTE]
   >
@@ -223,7 +224,7 @@ Secure Testing服務目前支援下列資產型別和功能：
 1. 請聯絡Adobe客戶服務，要求他們在您的帳戶上啟用安全測試。
 1. 在Adobe Experience Manager中，選取&#x200B;**[!UICONTROL 工具]** > **[!UICONTROL Assets]** > **[!UICONTROL Dynamic Media發佈設定]**。
 1. 在「影像伺服器」頁面的&#x200B;**[!UICONTROL 發佈內容]**&#x200B;下拉式清單中，選取&#x200B;**[!UICONTROL 測試影像伺服]**。
-1. 選取&#x200B;**[!UICONTROL 安全性]**&#x200B;標籤。
+1. Select **[!UICONTROL 安全性]**&#x200B;索引標籤。
 1. 對於&#x200B;**[!UICONTROL 使用者端位址]**&#x200B;篩選器，請選取&#x200B;**[!UICONTROL 新增]**。
 1. 在&#x200B;**[!UICONTROL IP位址]**&#x200B;欄位中，輸入IP位址。
 1. 在&#x200B;**[!UICONTROL 遮罩]**&#x200B;欄位中輸入網路遮罩。
@@ -246,7 +247,7 @@ Secure Testing服務目前支援下列資產型別和功能：
 
 <!--    See [Publish files](publishing-files.md#publishing_files). -->
 
-1. 請前往&#x200B;**[!UICONTROL 工具]** > **[!UICONTROL Assets]** > **[!UICONTROL 動態媒體一般設定]**，以決定您的Secure Testing服務名稱。
+1. 請前往&#x200B;**[!UICONTROL 工具]** > **[!UICONTROL Assets]** > **[!UICONTROL Dynamic Media一般設定]**，判斷您的Secure Testing服務名稱。
 1. 在&#x200B;**[!UICONTROL 伺服器]**&#x200B;頁面上，尋找&#x200B;**[!UICONTROL 已發佈的伺服器名稱]**&#x200B;右側的伺服器名稱。
 
 如果伺服器名稱遺失或伺服器的URL無法運作，請聯絡Adobe服務。
@@ -264,7 +265,7 @@ Secure Testing服務目前支援下列資產型別和功能：
 
 1. 檢查資產是否可從您的公司網路中看見。
 
-   從先前定義的IP位址範圍所識別的公司網路中，網站的測試版本會顯示所有影像，無論是否標示為發佈。 因此，在預覽核准或產品上市之前，您可以進行測試而不會意外讓影像可供使用。
+   從先前定義的IP位址範圍所識別的公司網路中，網站的測試版本會顯示所有影像，無論是否標示為發佈。 因此，您可以進行測試而不會在預覽核准或產品上市之前意外讓影像可供使用。
 
    確認您的網站公開版本會顯示已發佈的資產，例如先前的Adobe Dynamic Media使用經驗。
 
