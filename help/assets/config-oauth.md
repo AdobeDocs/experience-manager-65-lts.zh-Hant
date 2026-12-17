@@ -21,19 +21,19 @@ subfeature_v2:
 role_v2:
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
-source-git-commit: 2e690827bfa8f3d8227860de4efb802758ae0095
+source-git-commit: 043ddf3fcf54e756bc8985543861619c0ef1a885
 workflow-type: tm+mt
 source-wordcount: '1079'
-ht-degree: 8%
+ht-degree: 7%
 ---
-# 針對OAuth憑證的智慧標籤進行疑難排解 {#oauth-config}
+# 疑難排解OAuth憑證的智慧標籤 {#oauth-config}
 
-需要開啟的授權設定，才能接受對[!DNL Adobe Experience Manager]應用程式的同意，以安全的方式與智慧內容服務互動。
+需要開啟的授權設定，才能授與[!DNL Adobe Experience Manager]應用程式的同意，以便以安全的方式與智慧內容服務互動。
 
 >[!NOTE]
 >
 > 從2024年6月起，您無法建立新的JWT憑證。 此後，只會建立OAuth伺服器對伺服器認證。
-> JWT整合僅對現有AMS和內部部署使用者持續運作至2025年1月。
+> JWT整合僅對現有AMS (Adobe Managed Services)和內部部署使用者持續運作至2025年1月。
 
 ## 新AMS使用者的OAuth設定 {#oauth-config-existing-ams-users}
 
@@ -41,26 +41,26 @@ ht-degree: 8%
 
 >[!NOTE]
 >
->如有需要，您可以在[支援程式](https://experienceleague.adobe.com/zh-hant?lang=en&support-tab=home#support)之後提交支援票證。
+>如有需要，您可以在[支援程式](https://experienceleague.adobe.com/?lang=en&support-tab=home#support)之後提交支援票證。
 
 ## 現有AMS使用者的OAuth設定 {#oauth-config-new-ams-users}
 
-在執行此方法中的任何步驟之前，您必須先實作下列專案：
+在執行此程式中的任何步驟之前，您必須先實作下列專案：
 
 ### 先決條件 {#prereqs-config-oauth-onprem}
 
 OAuth設定需要下列先決條件：
 
-* 在[Developer Console](https://developer.adobe.com/console/user/servicesandapis)中建立新的OAuth整合。 在下列步驟中使用`ClientID`、`ClientSecret`、`OrgID`和其他屬性：
-* 下列檔案可在此路徑`/apps/system/config in crx/de`找到：
+* 在[Developer Console](https://developer.adobe.com/console/user/servicesandapis)中建立新的OAuth整合。 在下列步驟中使用`ClientID`、`ClientSecret`、`OrgID`和其他屬性。
+* 在`crx/de`中的這個路徑`/apps/system/config`可以找到下列檔案：
   * `com.**adobe**.granite.auth.oauth.accesstoken.provider.<randomnumbers>.config`
   * `com.adobe.granite.auth.ims.impl.IMSAccessTokenRequestCustomizerImpl.<randomnumber>.config`
 
-### 現有AMS和On Prem使用者的OAuth設定 {#steps-config-oauth-onprem}
+### 現有AMS和內部部署使用者的OAuth設定 {#steps-config-oauth-onprem}
 
-以下步驟可由系統管理員執行。 AMS客戶可以聯絡Adobe代表，或在[支援程式](https://experienceleague.adobe.com/zh-hant?lang=en&support-tab=home#support)後提交支援票證。
+系統管理員可以執行下列步驟。 AMS客戶在執行[支援程式](https://experienceleague.adobe.com/?lang=en&support-tab=home#support)後，請聯絡Adobe代表或提交支援票證。
 
-1. 在`com.adobe.granite.auth.oauth.accesstoken.provider.<randomnumbers>.config`中新增或更新以下屬性：
+1. 在`com.adobe.granite.auth.oauth.accesstoken.provider.<randomnumbers>.config`中新增或更新下列屬性：
 
    * `auth.token.provider.authorization.grants="client_credentials"`
    * `auth.token.provider.orgId="<OrgID>"`
@@ -71,7 +71,7 @@ OAuth設定需要下列先決條件：
    * 將`auth.access.token.request`更新為`"https://ims-na1.adobelogin.com/ims/token/v3"`
 1. 將檔案重新命名為`com.adobe.granite.auth.oauth.accesstoken.provider-<randomnumber>.config`。
 1. 在`com.adobe.granite.auth.ims.impl.IMSAccessTokenRequestCustomizerImpl.<randomnumber>.config`中執行以下步驟：
-   * 透過新的OAuth整合，使用使用者端密碼更新auth.ims.client.secret屬性。
+   * 從新的OAuth整合，以使用者端密碼更新屬性`auth.ims.client.secret`。
    * 將檔案重新命名為`com.adobe.granite.auth.ims.impl.IMSAccessTokenRequestCustomizerImpl-<randomnumber>.config`
 1. 儲存內容存放庫開發主控台中的所有變更，例如CRXDE。
 <!--
@@ -140,9 +140,9 @@ OAuth設定需要下列先決條件：
 
    >[!NOTE]
    >
-   >提供為[!UICONTROL 服務URL]的URL無法透過瀏覽器存取，且會產生404錯誤。 設定在[!UICONTROL 服務URL]引數的相同值下運作正常。 如需整體服務狀態與維護排程，請參閱[https://status.adobe.com/zh-tw](https://status.adobe.com/zh-tw)。
+   >提供為[!UICONTROL 服務URL]的URL無法透過瀏覽器存取，且會產生404錯誤。 設定在[!UICONTROL 服務URL]引數的相同值下運作正常。 如需整體服務狀態與維護排程，請參閱[https://status.adobe.com](https://status.adobe.com)。
 
-1. 按一下&#x200B;**[!UICONTROL 下載OAuth整合的公開憑證]**，然後下載公開憑證檔案`AEM-SmartTags.crt`。 此外，您不再需要在Adobe開發人員控制檯中上傳此憑證。
+1. 按一下&#x200B;**[!UICONTROL 下載OAuth整合的公開憑證]**，然後下載公開憑證檔案`AEM-SmartTags.crt`。 此外，您不再需要在Adobe Developer Console中上傳此憑證。
 
    ![為智慧標籤服務建立的設定表示法](assets/smart-tags-download-public-cert1.png)
 
@@ -152,7 +152,7 @@ OAuth設定需要下列先決條件：
 
 若要使用智慧內容服務API，請在Adobe Developer Console中建立整合，以取得[!DNL Experience Manager]中雲端設定的[!UICONTROL Assets智慧標籤服務設定]的[!UICONTROL API金鑰] （產生於Adobe Developer Console整合的[!UICONTROL 使用者端識別碼]欄位中）、[!UICONTROL 技術帳戶識別碼]、[!UICONTROL 組織識別碼]以及[!UICONTROL 使用者端密碼]。
 
-1. 存取瀏覽器中的[https://developer.adobe.com/console/](https://developer.adobe.com/console/)。 選取適當的帳戶，並確認相關聯的組織角色是系統管理員。
+1. 存取瀏覽器中的[https://developer.adobe.com/console/](https://developer.adobe.com/console/)。 Select適當的帳戶，並確認相關聯的組織角色是系統管理員。
 
 1. 以任何所需的名稱建立專案。 按一下&#x200B;**[!UICONTROL 「新增 API」]**。
 
@@ -162,7 +162,7 @@ OAuth設定需要下列先決條件：
 
 1. 視需要新增/修改&#x200B;**[!UICONTROL 認證名稱]**。 按一下「**[!UICONTROL 下一步]**」。
 
-1. 選取產品設定檔&#x200B;**[!UICONTROL 智慧內容服務]**。 按一下&#x200B;**[!UICONTROL 儲存設定的API]**。 OAuth API會新增至已連線的認證下方，以供進一步使用。 您可以複製[!UICONTROL API金鑰（使用者端識別碼）]或[!UICONTROL 從中產生存取權杖]。
+1. Select產品設定檔&#x200B;**[!UICONTROL 智慧內容服務]**。 按一下&#x200B;**[!UICONTROL 儲存設定的API]**。 OAuth API會新增至已連線的認證下方，以供進一步使用。 您可以複製[!UICONTROL API金鑰（使用者端識別碼）]或[!UICONTROL 從中產生存取權杖]。
 <!--
 1. On the **[!UICONTROL Select product profiles]** page, select **[!UICONTROL Smart Content Services]**. Click **[!UICONTROL Save configured API]**.
 
@@ -181,11 +181,11 @@ OAuth設定需要下列先決條件：
 
 若要設定整合，請使用Adobe Developer Console整合中的[!UICONTROL 技術帳戶ID]、[!UICONTROL 組織識別碼]、[!UICONTROL 使用者端密碼]和[!UICONTROL 使用者端識別碼]欄位值。 建立智慧標籤雲端設定，可驗證來自[!DNL Experience Manager]部署的API要求。
 
-1. 在[!DNL Experience Manager]中，瀏覽至&#x200B;**[!UICONTROL 工具]** > **[!UICONTROL Cloud Service]** > **[!UICONTROL 舊版雲端服務]**&#x200B;以開啟[!UICONTROL 雲端服務]主控台。
+1. 在[!DNL Experience Manager]中，瀏覽至&#x200B;**[!UICONTROL 工具]** > **[!UICONTROL 雲端服務]** > **[!UICONTROL 舊版雲端服務]**&#x200B;以開啟[!UICONTROL 雲端服務]主控台。
 
 1. 在&#x200B;**[!UICONTROL Assets智慧標籤]**&#x200B;底下，開啟上方建立的設定。 在服務設定頁面上，按一下&#x200B;**[!UICONTROL 編輯]**。
 
-1. 在「 **[!UICONTROL AEM Smart Content Service]** 」對話方塊中 **[!UICONTROL ，使用「服務URL」和「授權伺服器」欄位的預先填入值]**&#x200B;**&#x200B;** 。
+1. 在「 **[!UICONTROL AEM Smart Content Service]** 」對話方塊中 **[!UICONTROL ，使用「服務URL」和「授權伺服器」欄位的預先填入值]****** 。
 
 1. 針對欄位[!UICONTROL Api金鑰]、[!UICONTROL 技術帳戶ID]、[!UICONTROL 組織ID]和[!UICONTROL 使用者端密碼]，請複製並使用在[Adobe Developer Console整合](#create-adobe-i-o-integration)中產生的下列值。
 
@@ -200,4 +200,4 @@ OAuth設定需要下列先決條件：
 >
 >* [智慧標籤概觀及訓練方式](enhanced-smart-tags.md)
 >* [設定智慧標籤](config-smart-tagging.md)
->* [有關智慧標籤的教學影片](https://experienceleague.adobe.com/docs/experience-manager-learn/assets/metadata/image-smart-tags.html?lang=zh-Hant)
+>* [有關智慧標籤的教學影片](https://experienceleague.adobe.com/docs/experience-manager-learn/assets/metadata/image-smart-tags.html)
