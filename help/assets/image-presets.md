@@ -25,14 +25,14 @@ role_v2:
     internal-label: User
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
-source-git-commit: 2e690827bfa8f3d8227860de4efb802758ae0095
+source-git-commit: d74a0ca06e91959f1df22afe233214d51dd18eb0
 workflow-type: tm+mt
-source-wordcount: '346'
+source-wordcount: '336'
 ht-degree: 4%
 ---
 # 套用Dynamic Media影像預設集 {#applying-image-presets}
 
-影像預設集可讓資產動態傳送不同大小、不同格式或其他動態產生影像屬性的影像。 您可在匯出影像時選擇預設集。 預設集會根據管理員指定的規格重新格式化影像。
+影像預設集可讓資產以不同大小、格式或其他動態產生的影像屬性動態傳送影像。 您可在匯出影像時選擇預設集。 預設集會根據管理員所設定的規格重新格式化影像。
 
 此外，您可以選擇有回應的影像預設集（在選取後由&#x200B;**[!UICONTROL RESS]**&#x200B;按鈕指定）。
 
@@ -40,7 +40,7 @@ ht-degree: 4%
 
 >[!NOTE]
 >
->智慧型影像可與您現有的影像預設集搭配使用，並在最後毫秒的傳送中使用智慧型功能，根據瀏覽器或網路連線速度進一步縮小影像檔案大小。 如需詳細資訊，請參閱[智慧型影像](imaging-faq.md)。
+>智慧型影像可與您現有的影像預設集搭配使用，並在傳送期間使用智慧型功能，根據瀏覽器或網路連線速度，進一步縮小影像檔案大小。 如需詳細資訊，請參閱[智慧型影像](imaging-faq.md)。
 
 您可以在任何時候預覽影像時，將影像預設集套用至影像。
 
@@ -62,7 +62,7 @@ ht-degree: 4%
 
 1. 執行下列任一項作業：
 
-   * 選取動態轉譯，以便預覽影像預設集。
+   * Select是動態轉譯，可預覽影像預設集。
    * 若要顯示快顯視窗，請選取&#x200B;**[!UICONTROL URL]**、**[!UICONTROL 內嵌]**&#x200B;或&#x200B;**[!UICONTROL RESS]**。
 
    >[!NOTE]
