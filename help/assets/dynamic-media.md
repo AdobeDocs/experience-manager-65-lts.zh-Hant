@@ -27,14 +27,14 @@ role_v2:
     internal-label: User
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
-source-git-commit: 2e690827bfa8f3d8227860de4efb802758ae0095
+source-git-commit: d74a0ca06e91959f1df22afe233214d51dd18eb0
 workflow-type: tm+mt
-source-wordcount: '429'
-ht-degree: 10%
+source-wordcount: '422'
+ht-degree: 9%
 ---
 # 使用 Dynamic Media {#working-with-dynamic-media}
 
-[Dynamic Media](https://business.adobe.com/tw/products/experience-manager/assets/dynamic-media.html)可協助提供豐富的視覺銷售和行銷資產（隨選即用），並根據網路、行動及社交網站的消費自動調整。 使用一組主要來源資產，軟體會透過其全球性、可擴充、效能最佳化的網路，即時產生並傳送多種多樣的豐富內容。
+[Dynamic Media](https://business.adobe.com/products/experience-manager/assets/dynamic-media.html)可協助提供豐富的視覺銷售和行銷資產（隨選即用），並根據網路、行動及社交網站的消費自動調整。 使用一組主要來源資產，軟體會透過其全球性、可擴充、效能最佳化的網路，即時產生並傳送多種多樣的豐富內容。
 
 此軟體提供互動式檢視體驗，包括縮放、360度旋轉和視訊。 它以獨特方式整合Adobe Experience Manager數位資產管理(Assets)解決方案的工作流程，以簡化及簡化數位行銷活動管理流程。
 
@@ -46,7 +46,7 @@ ht-degree: 10%
 
 ## 您可以使用軟體做什麼 {#what-you-can-do-with-dynamic-media}
 
-軟體可讓您在發佈資產之前先管理資產。 [使用數位資產](manage-assets.md)中會詳細說明如何使用一般資產。 一般主題包括上傳、下載、編輯和發佈資產；檢視和編輯屬性以及搜尋資產。
+軟體可讓您在發佈資產之前先管理資產。 [使用數位資產](manage-assets.md)涵蓋如何使用一般資產。 一般主題包括上傳、下載、編輯和發佈資產；檢視和編輯屬性；以及搜尋資產。
 
 僅限Dynamic Media的功能包括：
 
@@ -59,7 +59,7 @@ ht-degree: 10%
 
 * [迴轉集](spin-sets.md)
 * [影片](video.md)
-* [傳遞 Dynamic Media 資產](delivering-dynamic-media-assets.md)
+* [傳送Dynamic Media Assets](delivering-dynamic-media-assets.md)
 * [管理資產](managing-assets.md)
 * [使用 Quickview 建立自訂快顯視窗](custom-pop-ups.md)
 
@@ -71,7 +71,7 @@ ht-degree: 10%
 
 ## Dynamic Media已啟用與Dynamic Media停用 {#dynamic-media-on-versus-dynamic-media-off}
 
-您可以藉由下列特性來判斷軟體是否已啟用（開啟）：
+下列特性表示軟體是否已啟用（開啟）：
 
 * 下載或預覽資產時，可使用動態轉譯。
 * 影像集、迴轉集、混合媒體集可供使用。
@@ -85,7 +85,7 @@ ht-degree: 10%
 
 ![chlimage_1-358](assets/chlimage_1-358.png)
 
-### 影像集、旋轉集、混合媒體集 {#image-sets-spins-sets-mixed-media-sets}
+### 影像集、迴轉集、混合媒體集 {#image-sets-spins-sets-mixed-media-sets}
 
 如果已啟用軟體，則可使用影像集、迴轉集及混合媒體集。
 
@@ -93,13 +93,13 @@ ht-degree: 10%
 
 ### PTIFF轉譯 {#ptiff-renditions}
 
-啟用Dynamic Media的資產包含`pyramid.tiffs`。
+已啟用Dynamic Media的Assets包含`pyramid.tiff`。
 
 ![chlimage_1-360](assets/chlimage_1-360.png)
 
 ### 資產檢視變更 {#asset-views-change}
 
-啟用軟體後，您可以按一下`+`和`-`按鈕來放大和縮小。 您也可以按一下以放大特定區域。 「回覆」會將您帶至原始版本，而且您可以按一下對角線箭頭，讓影像變成全熒幕。 啟用軟體後，看起來像這樣：
+啟用軟體後，您可以按一下`+`和`-`按鈕來放大和縮小。 您也可以按一下「 」以放大特定區域。 「還原」可還原原始版本，您可以按一下對角線箭頭，讓影像變成全熒幕。 啟用軟體後，介面會顯示如下：
 
 ![chlimage_1-361](assets/chlimage_1-361.png)
 

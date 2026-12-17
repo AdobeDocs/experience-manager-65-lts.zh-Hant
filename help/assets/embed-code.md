@@ -25,14 +25,14 @@ role_v2:
     internal-label: User
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
-source-git-commit: 2e690827bfa8f3d8227860de4efb802758ae0095
+source-git-commit: d74a0ca06e91959f1df22afe233214d51dd18eb0
 workflow-type: tm+mt
-source-wordcount: '385'
+source-wordcount: '387'
 ht-degree: 20%
 ---
-# 將Dynamic Media視訊、影像檢視器或維度檢視器內嵌在網頁上 {#embedding-the-video-or-image-viewer-on-a-web-page}
+# 將Dynamic Media視訊、Adobe Image Viewer或維度檢視器內嵌在網頁上 {#embedding-the-video-or-image-viewer-on-a-web-page}
 
-當您想 **&#x200B;**&#x200B;要播放視訊或檢視嵌入在網頁上的資產時，請使用「嵌入代碼」功能。 您可將嵌入代碼複製到剪貼簿，以便貼到網頁中。 「嵌入代碼」對話方塊中不允許編 **[!UICONTROL 輯代碼]** 。
+當您想 **** 要播放視訊或檢視嵌入在網頁上的資產時，請使用「嵌入代碼」功能。 您可將嵌入代碼複製到剪貼簿，以便貼到網頁中。 「嵌入代碼」對話方塊中不允許編 **[!UICONTROL 輯代碼]** 。
 
 只有在您&#x200B;*不是*&#x200B;使用Adobe Experience Manager做為WCM時才內嵌URL。 如果您使用Experience Manager做為WCM，[請直接在頁面上新增資產](adding-dynamic-media-assets-to-pages.md)。
 
@@ -50,7 +50,7 @@ ht-degree: 20%
 >
 >請參閱[發佈影像預設集](managing-image-presets.md#publishing-image-presets)。
 
-**若要將Dynamic Media視訊、影像檢視器或維度檢視器內嵌在網頁上：**
+**若要將Dynamic Media視訊、Adobe Image Viewer或維度檢視器內嵌在網頁上：**
 
 1. 導覽至您要複製其內嵌程式碼的&#x200B;*已發佈*&#x200B;視訊或影像資產。
 
@@ -62,14 +62,14 @@ ht-degree: 20%
 
    請參閱[發佈影像預設集](managing-image-presets.md#publishing-image-presets)。
 
-1. 在左側邊欄中，選取下拉式功能表，然後選取&#x200B;**[!UICONTROL 檢視器]**。
-1. 在左側欄中，選取檢視器預設集名稱。 檢視器預設集已套用至資產。
-1. 選取&#x200B;**[!UICONTROL 內嵌]**。
+1. 在左側導覽列中，選取下拉式功能表，然後選取&#x200B;**[!UICONTROL 檢視器]**。
+1. 在左側導覽中，選取檢視器預設集名稱。 檢視器預設集已套用至資產。
+1. Select **[!UICONTROL 內嵌]**。
 1. 在&#x200B;**[!UICONTROL 內嵌程式碼]**&#x200B;對話方塊中，將整個程式碼複製到剪貼簿，然後選取&#x200B;**[!UICONTROL 關閉]**。
 1. 將內嵌程式碼貼入您的網頁。
 
-## 使用HTTP/2傳送您的Dynamic Media資產 {#using-http-to-deliver-your-dynamic-media-assets}
+## 使用HTTP/2傳遞您的Dynamic Media Assets {#using-http-to-deliver-your-dynamic-media-assets}
 
-HTTP/2是新的、更新的Web通訊協定，可改善瀏覽器和伺服器的通訊方式。 它提供更快速的資訊傳輸，並減少所需的處理能力。 Dynamic Media資產的傳送現在可透過HTTP/2進行，以提供更理想的回應和載入時間。
+HTTP/2是新的、更新的Web通訊協定，可改善瀏覽器和伺服器的通訊方式。 它提供更快速的資訊傳輸，並減少所需的處理能力。 Dynamic Media Assets的傳送現在可透過HTTP/2進行，以提供更理想的回應和載入時間。
 
 請參閱[HTTP2內容傳送](http2.md)，以取得有關透過您的Dynamic Media帳戶開始使用HTTP/2的完整詳細資料。
