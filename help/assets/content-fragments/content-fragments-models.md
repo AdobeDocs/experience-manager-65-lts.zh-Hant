@@ -19,7 +19,7 @@ subfeature_v2:
 role_v2:
   - id: b69b2659-1057-424e-8fc5-ed9e016dc554
     internal-label: User
-source-git-commit: 2e690827bfa8f3d8227860de4efb802758ae0095
+source-git-commit: b26ead64f604d9ff783718de0f2103336d519d89
 workflow-type: tm+mt
 source-wordcount: '2350'
 ht-degree: 6%
@@ -76,7 +76,7 @@ AEM中的內容片段模型定義了您[內容片段，](/help/assets/content-fr
 
    >[!NOTE]
    >
-   >當欄位為&#x200B;**必要**&#x200B;時，左窗格中指示的&#x200B;**標籤**&#x200B;會標示為字元(**&#42;**)。
+   >當欄位為&#x200B;**必要**&#x200B;時，左窗格中指示的&#x200B;**標籤**&#x200B;會以星號(**&#42;**)標示。
 
    ![屬性](assets/cfm-models-03.png)
 
@@ -103,7 +103,7 @@ AEM中的內容片段模型定義了您[內容片段，](/help/assets/content-fr
 
 1. **移除欄位**
 
-   選取必填欄位，然後按一下垃圾桶圖示。 系統會要求您確認動作。
+   Select必填欄位，然後按一下垃圾桶圖示。 系統會要求您確認動作。
 
    ![移除](assets/cfm-models-06.png)
 
@@ -111,7 +111,7 @@ AEM中的內容片段模型定義了您[內容片段，](/help/assets/content-fr
 
    ![儲存](assets/cfm-models-07.png)
 
-1. 選取&#x200B;**儲存**&#x200B;以保留定義。
+1. Select **儲存**&#x200B;以保留定義。
 
 ## 資料類型 {#data-types}
 
@@ -170,12 +170,12 @@ AEM中的內容片段模型定義了您[內容片段，](/help/assets/content-fr
 在片段中實現/轉譯欄位的各種選項。 這通常可讓您定義作者會看到欄位的單一例項，還是允許建立多個例項。
 
 * **欄位標籤**
-輸入&#x200B;**欄位標籤**&#x200B;會自動產生&#x200B;**屬性名稱**，然後可視需要手動更新。
+輸入**欄位標籤**&#x200B;會自動產生&#x200B;**屬性名稱**，然後可視需要手動更新。
 
 * **驗證**
-基本驗證可由機制使用，例如&#x200B;**Required**&#x200B;屬性。 有些資料型別有額外的驗證欄位。 如需詳細資訊，請參閱[驗證](#validation)。
+基本驗證可由機制使用，例如**Required**&#x200B;屬性。 有些資料型別有額外的驗證欄位。 如需詳細資訊，請參閱[驗證](#validation)。
 
-* 對於「多行」 **資料類型** ，可將「預設類型 **&#x200B;**&#x200B;」定義為：
+* 對於「多行」 **資料類型** ，可將「預設類型 **** 」定義為：
 
   * **RTF 文字**
   * **Markdown**
@@ -241,7 +241,7 @@ AEM中的內容片段模型定義了您[內容片段，](/help/assets/content-fr
 
     >[!NOTE]
     >
-    >此方法對於搭配GraphQL[&#128279;](/help/assets/content-fragments/content-fragments-graphql.md)使用內容片段的Headless內容傳遞特別感興趣。
+    >此方法對於搭配GraphQL](/help/assets/content-fragments/content-fragments-graphql.md)使用內容片段的[Headless內容傳遞特別感興趣。
   * 它可以設定為一個參考或多個參考（在產生的片段中）。
 
 >[!NOTE]
@@ -413,7 +413,7 @@ type CompanyModel {
 1. 導覽至&#x200B;**工具**、**Assets**，然後開啟&#x200B;**內容片段模型**。
 
 1. 導覽至容納您的內容片段模式的資料夾。
-1. 選取您的模型，然後從工具列&#x200B;**刪除**。
+1. Select您的模型，然後從工具列&#x200B;**刪除**。
 
    >[!NOTE]
    >
@@ -428,7 +428,7 @@ type CompanyModel {
 1. 導覽至&#x200B;**工具**、**Assets**，然後開啟&#x200B;**內容片段模型**。
 
 1. 導覽至容納您的內容片段模式的資料夾。
-1. 選取您的模型，然後從工具列選取&#x200B;**發佈**。
+1. Select您的模型，接著從工具列&#x200B;**發佈**。
 主控台會指出發佈狀態。
 
    >[!NOTE]
@@ -444,7 +444,7 @@ type CompanyModel {
 1. 導覽至&#x200B;**工具**、**Assets**，然後開啟&#x200B;**內容片段模型**。
 
 1. 導覽至容納您的內容片段模式的資料夾。
-1. 選取您的模型，然後從工具列&#x200B;**取消發佈**。
+1. Select您的模型，然後從工具列&#x200B;**取消發佈**。
 主控台會指出發佈狀態。
 
 ## 內容片段模型 — 屬性 {#content-fragment-model-properties}

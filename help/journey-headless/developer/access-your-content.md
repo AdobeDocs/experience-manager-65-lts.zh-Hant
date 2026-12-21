@@ -33,10 +33,10 @@ role_v2:
     internal-label: Admin
   - id: ff6a42d2-313e-452e-93a6-792e4fad9ff8
     internal-label: Developer
-source-git-commit: 2e690827bfa8f3d8227860de4efb802758ae0095
+source-git-commit: b26ead64f604d9ff783718de0f2103336d519d89
 workflow-type: tm+mt
 source-wordcount: '1352'
-ht-degree: 93%
+ht-degree: 92%
 ---
 # 如何透過 AEM Delivery API 存取您的內容 {#access-your-content}
 
@@ -164,7 +164,7 @@ The use cases for the AEM GraphQL API can depend on the type of AEMenvironment:
 * 可參考另一個片段，取決於特定的內容片段模型。
 * 可讓您建立並接著擷取結構化資料。
 
-  * 當定義為 **multifeed** 時，主片段可以參考 (擷取) 多個子片段。
+  * 定義為&#x200B;**多欄位**&#x200B;時，主要片段可以參考（擷取）多個子片段。
 
 ### JSON 預覽 {#json-preview}
 
@@ -403,8 +403,8 @@ query {
 * [使用內容片段](/help/assets/content-fragments/content-fragments.md)
   * [內容片段模型](/help/assets/content-fragments/content-fragments-models.md)
   * [JSON 輸出](/help/assets/content-fragments/content-fragments-json-preview.md)
-* [了解跨原始資源共用 (CORS)](https://experienceleague.adobe.com/docs/experience-manager-learn/foundation/security/understand-cross-origin-resource-sharing.html?lang=zh-Hant#understand-cross-origin-resource-sharing-(cors))
-* [AEM Headless 快速入門](https://experienceleague.adobe.com/docs/experience-manager-learn/getting-started-with-aem-headless/graphql/overview.html?lang=zh-Hant) - 此為簡短的教學影片系列，概觀如何使用 AEM 的 Headless 功能，包括內容模型和 GraphQL。
+* [了解跨原始資源共用 (CORS)](https://experienceleague.adobe.com/docs/experience-manager-learn/foundation/security/understand-cross-origin-resource-sharing.html#understand-cross-origin-resource-sharing-(cors))
+* [AEM Headless 快速入門](https://experienceleague.adobe.com/docs/experience-manager-learn/getting-started-with-aem-headless/graphql/overview.html) - 此為簡短的教學影片系列，概觀如何使用 AEM 的 Headless 功能，包括內容模型和 GraphQL。
 
 <!--
 * [Generating Access Tokens for Server Side APIs](/help/implementing/developing/introduction/generating-access-tokens-for-server-side-apis.md)

@@ -23,10 +23,10 @@ role_v2:
     internal-label: Admin
   - id: ff6a42d2-313e-452e-93a6-792e4fad9ff8
     internal-label: Developer
-source-git-commit: 2e690827bfa8f3d8227860de4efb802758ae0095
+source-git-commit: b26ead64f604d9ff783718de0f2103336d519d89
 workflow-type: tm+mt
 source-wordcount: '1281'
-ht-degree: 75%
+ht-degree: 68%
 ---
 # 如何使用 AEM 建立單頁應用程式 (SPA) {#create-spa}
 
@@ -87,7 +87,7 @@ AEM SPA 編輯器允許前端開發人員建立可整合到 AEM 網站的 SPA，
 
 SPA變得更快速、順暢，更像原生應用程式，不僅對網頁訪客很有吸引力，也因為SPA的運作方式性質，對行銷人員和開發人員有吸引力。
 
-如需 SPA 的完整說明以及使用它們的原因，請參閱[其他資源](#additional-resources)章節以取得更多深入文件的連結。
+如需SPA的完整說明以及您使用這些SPA的原因，請參閱[其他資源](#additional-resources)一節，以取得更深入檔案的連結。
 
 ## AEM 如何處理 SPA
 
@@ -98,7 +98,7 @@ SPA變得更快速、順暢，更像原生應用程式，不僅對網頁訪客�
 * **動態呈現** - 所有呈現都應該是動態的。
 * **動態路由** - SPA 負責路由，AEM 會偵聽並據此進行擷取。 任何路由也應該是動態的。
 
-如需 AEM 如何處理 SPA 的完整說明，請參閱[其他資源](#additional-resources)章節以取得更多深入文件的連結。
+如需AEM如何處理SPA的完整說明，請參閱[其他資源](#additional-resources)一節，以取得更深入檔案的連結。
 
 ## AEM SPA 編輯器 {#aem-spa-editor}
 
@@ -108,7 +108,7 @@ SPA變得更快速、順暢，更像原生應用程式，不僅對網頁訪客�
 
 AEM 中的 SPA 支援帶入一個薄 JS 層，在頁面編輯器中載入內容時會與 SPA JS 程式碼互動，如此可以傳送事件，可以啟動編輯控制項的位置以允許進行情境式編輯。 此功能是以內容服務 API 端點概念為建置基礎，因為來自 SPA 的內容必須透過內容服務載入。
 
-如需 AEM SPA 編輯器的完整說明，請參閱[其他資源](#additional-resources)章節以取得更多深入文件的連結。
+如需AEM SPA Editor的完整說明，請參閱[其他資源](#additional-resources)區段，以取得更深入檔案的連結。
 
 ## 容納現有的 SPA {#existing-spas}
 
@@ -118,7 +118,7 @@ AEM 中的 SPA 支援帶入一個薄 JS 層，在頁面編輯器中載入內容�
 
 RemotePage 元件允許在 AEM 中呈現外部 SPA。
 
-如需如何讓外部 SPA 可在 AEM 中編輯的完整說明，請參閱[其他資源](#additional-resources)章節以取得更多深入文件的連結。
+如需如何在AEM中讓外部SPA可編輯的完整說明，請參閱[其他資源](#additional-resources)區段，以取得更深入檔案的連結。
 
 ## 下一步 {#what-is-next}
 
@@ -145,4 +145,4 @@ RemotePage 元件允許在 AEM 中呈現外部 SPA。
 * [SPA 編輯器概觀](/help/sites-developing/spa-overview.md) - 詳細說明 SPA 編輯器的運作原理
 * [SPA 參考文件](/help/sites-developing/spa-reference-materials.md) - 開放原始碼 AEM SPA GitHub 專案的 JavaScript API 參考和連結
 * [內容片段](/help/assets/content-fragments/content-fragments.md) - 如何建立內容片段
-* [AEM 專案原型](https://experienceleague.adobe.com/docs/experience-manager-core-components/using/developing/archetype/overview.html?lang=zh-Hant) - 一種 Maven 範本，其依照最佳做法建立簡化的 Adobe Experience Manager (AEM) 專案，作為您網站的起點。
+* [AEM 專案原型](https://experienceleague.adobe.com/docs/experience-manager-core-components/using/developing/archetype/overview.html) - 一種 Maven 範本，其依照最佳做法建立簡化的 Adobe Experience Manager (AEM) 專案，作為您網站的起點。

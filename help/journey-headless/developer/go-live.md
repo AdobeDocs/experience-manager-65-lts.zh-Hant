@@ -33,10 +33,10 @@ role_v2:
     internal-label: Admin
   - id: ff6a42d2-313e-452e-93a6-792e4fad9ff8
     internal-label: Developer
-source-git-commit: 2e690827bfa8f3d8227860de4efb802758ae0095
+source-git-commit: b26ead64f604d9ff783718de0f2103336d519d89
 workflow-type: tm+mt
 source-wordcount: '1909'
-ht-degree: 52%
+ht-degree: 51%
 ---
 # 如何將 Headless 應用程式上線 {#go-live}
 
@@ -119,11 +119,11 @@ Node.js是JavaScript執行階段環境，用來處理AEM專案`ui.frontend`子�
 
 1. AEM專案 — 包含AEM開發人員將處理的所有自訂程式碼、設定和內容
 1. 本機 AEM 執行階段 - AEM 編寫和發佈服務本機版本，用於從 AEM 專案部署程式碼
-1. 本機 Dispatcher 執行階段 - 包含 Dispatcher 模型的 Apache htttpd 網頁伺服器本機版本
+1. 本機Dispatcher執行階段 — 包含Dispatcher模組的Apache httpd Webserver本機版本
 
 設定本機開發環境後，您可以透過在本機部署靜態Node伺服器來模擬提供給React應用程式的內容。
 
-若要更深入瞭解如何設定本機開發環境以及內容預覽所需的所有相依性，請參閱[生產部署檔案](https://experienceleague.adobe.com/docs/experience-manager-learn/getting-started-with-aem-headless/deployments/overview.html?lang=zh-Hant)。
+若要更深入瞭解如何設定本機開發環境以及內容預覽所需的所有相依性，請參閱[生產部署檔案](https://experienceleague.adobe.com/docs/experience-manager-learn/getting-started-with-aem-headless/deployments/overview.html)。
 
 ## 準備您的AEM Headless應用程式以供上線 {#prepare-your-aem-headless-application-for-golive}
 
@@ -170,13 +170,13 @@ Node.js是JavaScript執行階段環境，用來處理AEM專案`ui.frontend`子�
 
 ## 使用Maven部署至生產環境 {#deploy-to-production-maven}
 
-如需使用Maven的&#x200B;*傳統*&#x200B;部署（非AMS），請參閱[WKND教學課程](https://experienceleague.adobe.com/docs/experience-manager-learn/getting-started-wknd-tutorial-develop/project-archetype/project-setup.html?lang=zh-Hant#build)以取得概覽。
+如需使用Maven的&#x200B;*傳統*&#x200B;部署（非AMS），請參閱[WKND教學課程](https://experienceleague.adobe.com/docs/experience-manager-learn/getting-started-wknd-tutorial-develop/project-archetype/project-setup.html#build)以取得概覽。
 
 ## 使用Cloud Manager部署至生產環境 {#deploy-to-production-cloud-manager}
 
-如果您是使用Cloud Manager的AMS客戶，在確認一切都經過測試且正常運作後，您可以將程式碼更新推送到Cloud Manager中的[集中式Git存放庫](https://experienceleague.adobe.com/docs/experience-manager-cloud-manager/content/managing-code/git-integration.html?lang=zh-Hant)。
+如果您是使用Cloud Manager的AMS客戶，在確認一切都經過測試且正常運作後，您可以將程式碼更新推送到Cloud Manager中的[集中式Git存放庫](https://experienceleague.adobe.com/docs/experience-manager-cloud-manager/content/managing-code/git-integration.html)。
 
-將更新上傳到Cloud Manager後，使用[Cloud Manager的CI/CD管道](https://experienceleague.adobe.com/docs/experience-manager-cloud-manager/content/using/code-deployment.html?lang=zh-Hant)將它們部署到AEM。
+將更新上傳到Cloud Manager後，使用[Cloud Manager的CI/CD管道](https://experienceleague.adobe.com/docs/experience-manager-cloud-manager/content/using/code-deployment.html)將它們部署到AEM。
 
 <!-- Cannot find a parallel link -->
 <!--
@@ -239,22 +239,22 @@ You can start deploying your code by using the Cloud Manager CI/CD pipeline, whi
 
 不過，在AEM中無需停止Headless商店。 在歷程的[快速入門部分](getting-started.md#integration-levels)中，它討論了AEM如何不僅支援Headless傳送和傳統的全棧疊模型，還支援結合了兩者優勢的混合模型。
 
-如果您的專案需要這種彈性，請繼續進行[如何使用AEM建立單頁應用程式(SPA) &#x200B;](create-spa.md)歷程中的其他選擇性部分。
+如果您的專案需要這種彈性，請繼續進行[如何使用AEM建立單頁應用程式(SPA) ](create-spa.md)歷程中的其他選擇性部分。
 
 ## 其他資源 {#additional-resources}
 
 * [AEM Developing指南](/help/sites-developing/the-basics.md)
 
-* [WKND教學課程](https://experienceleague.adobe.com/docs/experience-manager-learn/getting-started-wknd-tutorial-develop/overview.html?lang=zh-Hant)
+* [WKND教學課程](https://experienceleague.adobe.com/docs/experience-manager-learn/getting-started-wknd-tutorial-develop/overview.html)
 
-* 適用於AEM的[Cloud Manager](https://experienceleague.adobe.com/docs/experience-manager-cloud-manager/content/introduction.html?lang=zh-Hant)
+* 適用於AEM的[Cloud Manager](https://experienceleague.adobe.com/docs/experience-manager-cloud-manager/content/introduction.html)
 
 * CDN快取
 
-  * [控制CDN快取](https://experienceleague.adobe.com/docs/experience-manager-dispatcher/using/dispatcher.html?lang=zh-Hant#controlling-a-cdn-cache)
+  * [控制CDN快取](https://experienceleague.adobe.com/docs/experience-manager-dispatcher/using/dispatcher.html#controlling-a-cdn-cache)
 
   * 正在設定[CDN重寫程式](/help/sites-deploying/osgi-configuration-settings.md) （*搜尋CDN重寫程式*）
 
 * [AEM as a Headless CMS 簡介](/help/sites-developing/headless/introduction.md)
-* [AEM開發人員入口網站](https://experienceleague.adobe.com/landing/experience-manager/headless/developer.html?lang=zh-Hant)
-* [AEM 中的無周邊教學課程](https://experienceleague.adobe.com/docs/experience-manager-learn/getting-started-with-aem-headless/overview.html?lang=zh-Hant)
+* [AEM開發人員入口網站](https://experienceleague.adobe.com/landing/experience-manager/headless/developer.html)
+* [AEM 中的無周邊教學課程](https://experienceleague.adobe.com/docs/experience-manager-learn/getting-started-with-aem-headless/overview.html)
