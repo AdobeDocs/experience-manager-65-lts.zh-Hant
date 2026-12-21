@@ -21,10 +21,10 @@ role_v2:
     internal-label: Admin
   - id: ff6a42d2-313e-452e-93a6-792e4fad9ff8
     internal-label: Developer
-source-git-commit: 6a7f5a315c4fd9951376b7b777b22a7e18d892f5
+source-git-commit: cfe388250f48e750d824318580bf22e070b6f589
 workflow-type: tm+mt
-source-wordcount: '1503'
-ht-degree: 2%
+source-wordcount: '1768'
+ht-degree: 1%
 ---
 # Adobe Experience Manager Forms 6.5 LTS Hotfix{#aem-form-hotfix}
 
@@ -45,6 +45,29 @@ ht-degree: 2%
     <td><strong>日期</strong></td>
     <td><strong>Hotfix下載連結（AEM Software Distribution連結）</strong></td>
     <td><strong>已修正的問題</strong></td>
+  </tr>
+  <tr>
+    <td>
+      <strong>2026年12月21日</strong><br>
+      <em>套用至：</em> AEM Forms 6.5 LTS Service Pack 3 OSGi部署<br>
+    </td>
+    <td>
+      <p><strong>OSGi上的AEM Forms</strong></p>
+      <ul>
+        <li><a href="https://experience.adobe.com/#/downloads/content/software-distribution/en/aem.html?package=/content/software-distribution/en/details.html/content/dam/aem/public/adobe/packages/cq650/hotfix/AEM-6-5-LTS-SP3-Hotfix-Forms-Add-on/adobe-aemfd-osx-pkg-6.1.298.zip">macOS上AEM Forms 6.5 LTS SP3的Hotfix</a></li>
+        <li><a href="https://experience.adobe.com/#/downloads/content/software-distribution/en/aem.html?package=/content/software-distribution/en/details.html/content/dam/aem/public/adobe/packages/cq650/hotfix/AEM-6-5-LTS-SP3-Hotfix-Forms-Add-on/adobe-aemfd-linux-pkg-6.1.298.zip">Linux上AEM Forms 6.5 LTS SP3的Hotfix</a></li>
+        <li><a href="https://experience.adobe.com/#/downloads/content/software-distribution/en/aem.html?package=/content/software-distribution/en/details.html/content/dam/aem/public/adobe/packages/cq650/hotfix/AEM-6-5-LTS-SP3-Hotfix-Forms-Add-on/adobe-aemfd-win-pkg-6.1.298.zip">Windows上AEM Forms 6.5 LTS SP3的Hotfix</a></li>
+      </ul>
+    </td>
+    <td>
+      <ul>
+        <li><strong>FORMS-30060：</strong>此Hotfix解決將PostScript (.ps)、.eps和.prn檔案轉換成PDF時，因原生轉換程式當機所導致PDF Generator失敗的問題。</li>
+        <li><strong>FORMS-25674：</strong>此Hotfix解決在Agent UI中開啟互動式通訊時，顯示空白頁面而非信件內容的問題。</li>
+        <li><strong>FORMS-25563：</strong>此Hotfix可解決載入時互動式通訊草稿字母持續卡住，或儲存或開啟列印預覽後顯示遺失空格及不想要的「x」字元的問題。</li>
+      </ul>
+      <p>此Hotfix可修正多個安全漏洞。 如需修正的詳細資訊，請參閱Adobe安全性公告。</p>
+      <p>適用的Adobe安全性佈告的連結將在可用時新增。</p>
+    </td>
   </tr>
   <tr>
     <td>

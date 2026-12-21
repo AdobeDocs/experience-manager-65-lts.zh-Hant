@@ -31,10 +31,10 @@ role_v2:
     internal-label: User
   - id: f8a45b24-4be7-4f1b-909b-60d06b483a20
     internal-label: Leader
-source-git-commit: 2e690827bfa8f3d8227860de4efb802758ae0095
+source-git-commit: b26ead64f604d9ff783718de0f2103336d519d89
 workflow-type: tm+mt
 source-wordcount: '1155'
-ht-degree: 88%
+ht-degree: 86%
 ---
 # 設定翻譯整合 {#configure-integration}
 
@@ -133,7 +133,7 @@ AEM 的翻譯整合框架 (TIF) 整合第三方翻譯服務以協調 AEM 內容�
 
 ## 將設定與您的內容相關聯。 {#associate}
 
-AEM 是一種靈活而強大的工具，透過多個連接器和多個設定，支援多個、同時執行的翻譯服務。 設定這類設定不在本歷程的討論範圍內。 然而，這種靈活性表示您必須將此設定與您的內容相關聯，藉此指定應使用哪些連接器和設定來翻譯您的內容。
+AEM 是一種靈活而強大的工具，透過多個連接器和多個設定，支援多個、同時執行的翻譯服務。 設定這類設定不在本歷程的討論範圍內。 不過，此彈性表示您必須將此設定與您的內容建立關聯，指定應使用哪些聯結器和設定來翻譯您的內容。
 
 為此，請導覽至內容的語言根。 基於我們範例的目的，這是
 

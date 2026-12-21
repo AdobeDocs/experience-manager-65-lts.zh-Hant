@@ -23,10 +23,10 @@ role_v2:
     internal-label: User
   - id: ff6a42d2-313e-452e-93a6-792e4fad9ff8
     internal-label: Developer
-source-git-commit: 2e690827bfa8f3d8227860de4efb802758ae0095
+source-git-commit: b26ead64f604d9ff783718de0f2103336d519d89
 workflow-type: tm+mt
 source-wordcount: '697'
-ht-degree: 28%
+ht-degree: 25%
 ---
 # 搭配GraphQL使用內容片段的Headless內容傳送 {#headless-content-delivery-using-content-fragments-with-graphQL}
 
@@ -115,7 +115,7 @@ AEM GraphQL API實作是以[GraphQL Java資料庫](https://graphql.org/code/#jav
 
 * 可讓您擷取結構化資料。
 
-  * 當定義為 **multifeed** 時，主片段可以參考 (擷取) 多個子片段。
+  * 定義為&#x200B;**多欄位**&#x200B;時，主要片段可以參考（擷取）多個子片段。
 
 ### JSON 預覽 {#json-preview}
 

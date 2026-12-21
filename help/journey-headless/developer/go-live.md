@@ -33,10 +33,10 @@ role_v2:
     internal-label: Admin
   - id: ff6a42d2-313e-452e-93a6-792e4fad9ff8
     internal-label: Developer
-source-git-commit: 2e690827bfa8f3d8227860de4efb802758ae0095
+source-git-commit: b26ead64f604d9ff783718de0f2103336d519d89
 workflow-type: tm+mt
 source-wordcount: '1909'
-ht-degree: 52%
+ht-degree: 51%
 ---
 # 如何將 Headless 應用程式上線 {#go-live}
 
@@ -119,7 +119,7 @@ Node.js是JavaScript執行階段環境，用來處理AEM專案`ui.frontend`子�
 
 1. AEM專案 — 包含AEM開發人員將處理的所有自訂程式碼、設定和內容
 1. 本機 AEM 執行階段 - AEM 編寫和發佈服務本機版本，用於從 AEM 專案部署程式碼
-1. 本機 Dispatcher 執行階段 - 包含 Dispatcher 模型的 Apache htttpd 網頁伺服器本機版本
+1. 本機Dispatcher執行階段 — 包含Dispatcher模組的Apache httpd Webserver本機版本
 
 設定本機開發環境後，您可以透過在本機部署靜態Node伺服器來模擬提供給React應用程式的內容。
 
